@@ -9,6 +9,7 @@
   let liveEvents = [];
   let latestState = null;
   let selectedJobId = null;
+  let lastE26Sig = "";
   let stateTimer = null;
   let testTimer = null;
   let configSynced = false;
@@ -16,7 +17,10 @@
   const E26_FACTORS = {
     T19: [{ id: "iterations", label: "iterations per thread", a: 100, b: 400 }],
     T20: [{ id: "timeout_ms", label: "lock timeout (ms)", a: 100, b: 300 }],
-    T21: [{ id: "wait_ms", label: "W(n) duration (ms)", a: 100, b: 250 }],
+    T21: [
+      { id: "job_count", label: "job count (wave packing / efficiency)", a: 12, b: 16 },
+      { id: "wait_ms", label: "W(n) wait duration (ms)", a: 100, b: 250 },
+    ],
     T22: [
       { id: "io_cycles", label: "fsync I/O cycles", a: 6, b: 18 },
       { id: "io_bytes", label: "bytes per fsync cycle", a: 2048, b: 16384 },
@@ -1034,6 +1038,16 @@
     $("btn-run-all").disabled = busy;
     $("btn-run-core").disabled = busy;
     $("btn-run-exp").disabled = busy;
+    if ($("btn-e26-run")) $("btn-e26-run").disabled = busy;
+    const e26Status = $("e26-status");
+    if (e26Status) {
+      if (data.running_test_id && data.running_test_id.startsWith("E26-")) {
+        e26Status.textContent = `Running ${data.running_test_id} (Condition A then Condition B)... this can take 10–35 seconds for multi-trial scaling benchmarks.`;
+        e26Status.classList.remove("hidden");
+      } else {
+        e26Status.classList.add("hidden");
+      }
+    }
 
     const tbody = $("tests-tbody");
     tbody.innerHTML = data.tests
@@ -1109,30 +1123,186 @@
     }
   });
 
+  function renderE26ComparisonChart(x) {
+    const ca = x.condition_a || {};
+    const cb = x.condition_b || {};
+    const sa = ca.summary_rows || [];
+    const sb = cb.summary_rows || [];
+
+    // T21: Grouped SVG charts across 1, 2, 4, 8 workers for Elapsed Time & Parallel Efficiency %
+    if (x.base_test === "T21" && sa.length && sb.length) {
+      const grouped = (title, field, unit) => {
+        const maxV = Math.max(
+          ...sa.map((r) => Number(r[field] || 0)),
+          ...sb.map((r) => Number(r[field] || 0)),
+          field === "efficiency_pct" ? 105 : 0.1
+        );
+        const W = 400, H = 195, lp = 44, rp = 16, tp = 26, bp = 32;
+        const cw = W - lp - rp, ch = H - tp - bp;
+        const gw = cw / sa.length;
+        const bw = Math.min(28, gw * 0.34);
+
+        const bars = sa
+          .map((ra, i) => {
+            const rb = sb[i] || {};
+            const va = Number(ra[field] || 0);
+            const vb = Number(rb[field] || 0);
+            const ha = (va / maxV) * ch;
+            const hb = (vb / maxV) * ch;
+            const cx = lp + i * gw + gw / 2;
+            const ya = tp + ch - ha;
+            const yb = tp + ch - hb;
+            return `
+              <rect x="${(cx - bw - 2).toFixed(1)}" y="${ya.toFixed(1)}" width="${bw.toFixed(1)}" height="${ha.toFixed(1)}" rx="3" fill="#0284c7"/>
+              <text x="${(cx - bw / 2 - 2).toFixed(1)}" y="${(ya - 4).toFixed(1)}" text-anchor="middle" fill="#075985" font-size="9" font-weight="700" font-family="ui-monospace,monospace">${va}${esc(unit)}</text>
+              <rect x="${(cx + 2).toFixed(1)}" y="${yb.toFixed(1)}" width="${bw.toFixed(1)}" height="${hb.toFixed(1)}" rx="3" fill="#007364"/>
+              <text x="${(cx + bw / 2 + 2).toFixed(1)}" y="${(yb - 4).toFixed(1)}" text-anchor="middle" fill="#065f46" font-size="9" font-weight="700" font-family="ui-monospace,monospace">${vb}${esc(unit)}</text>
+              <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#0b2439" font-size="11" font-weight="700" font-family="ui-monospace,monospace">W=${ra.workers}</text>`;
+          })
+          .join("");
+
+        return `
+          <div class="visual-box">
+            <h4>
+              <span>${esc(title)}</span>
+              <span class="legend-row">
+                <span class="legend-item"><span class="swatch" style="background:#0284c7"></span>A (${esc(ca.factor_value)})</span>
+                <span class="legend-item"><span class="swatch" style="background:#007364"></span>B (${esc(cb.factor_value)})</span>
+              </span>
+            </h4>
+            <svg class="svg-chart" viewBox="0 0 ${W} ${H}">
+              <line x1="${lp}" y1="${tp + ch}" x2="${W - rp}" y2="${tp + ch}" stroke="#cbd5e1"/>
+              ${bars}
+            </svg>
+          </div>`;
+      };
+      return `
+        <div class="compare-grid">
+          ${grouped("Parallel Efficiency (%) across 1, 2, 4, 8 Workers", "efficiency_pct", "%")}
+          ${grouped("Speedup (x vs 1 Worker) across 1, 2, 4, 8 Workers", "speedup_vs_1w", "x")}
+          ${grouped("Median Elapsed Time (s)", "median_elapsed_s", "s")}
+        </div>`;
+    }
+
+    // Generic side-by-side two-condition visual bar comparison for T19, T20, T22, T23, T24, T25
+    const va = Number(ca.measured || 0);
+    const vb = Number(cb.measured || 0);
+    const maxV = Math.max(Math.abs(va), Math.abs(vb), 0.001);
+    const pctA = Math.max(6, Math.round((Math.abs(va) / maxV) * 100));
+    const pctB = Math.max(6, Math.round((Math.abs(vb) / maxV) * 100));
+    return `
+      <div class="visual-box">
+        <h4>Headline Metric Comparison: ${esc(x.metric_name)} (${esc(x.metric_unit || "")})</h4>
+        <div class="race-bar-wrap">
+          <div class="race-bar-head"><span>Condition A (${esc(x.factor)}=${esc(ca.factor_value)} ${esc(x.factor_unit || "")})</span><span>${va} ${esc(x.metric_unit || "")}</span></div>
+          <div class="race-track" style="background:#e2e8f0"><div class="race-fill" style="width:${pctA}%;background:#0284c7">${va} ${esc(x.metric_unit || "")}</div></div>
+        </div>
+        <div class="race-bar-wrap" style="margin-bottom:0">
+          <div class="race-bar-head"><span>Condition B (${esc(x.factor)}=${esc(cb.factor_value)} ${esc(x.factor_unit || "")})</span><span>${vb} ${esc(x.metric_unit || "")}</span></div>
+          <div class="race-track" style="background:#e2e8f0"><div class="race-fill" style="width:${pctB}%;background:#007364">${vb} ${esc(x.metric_unit || "")}</div></div>
+        </div>
+      </div>`;
+  }
+
   function renderE26History(items) {
     const el = $("e26-results");
     if (!items.length) {
-      el.innerHTML = `<div class="muted">No E26 runs recorded in this session yet.</div>`;
+      if (lastE26Sig !== "__empty__") {
+        lastE26Sig = "__empty__";
+        el.innerHTML = `<div class="muted">No E26 runs recorded in this session yet. Pick a base experiment (T19–T25) and click Run Two-Condition Experiment.</div>`;
+      }
       return;
     }
+
+    const sig = items.map((x) => x.run_id || x.timestamp).join("|");
+    if (sig === lastE26Sig) return;
+    lastE26Sig = sig;
+
     el.innerHTML = [...items]
       .reverse()
-      .map(
-        (x) => `
-          <div class="e26-card">
-            <div class="card-head" style="margin-bottom:6px">
-              <strong>E26 · ${esc(x.base_test)} · factor=${esc(x.factor)}</strong>
-              <span class="mono muted">${esc(x.trace_ref)}</span>
+      .map((x, idx) => {
+        const rid = x.run_id || "";
+        const ca = x.condition_a || {};
+        const cb = x.condition_b || {};
+        const mUnit = x.metric_unit ? ` ${esc(x.metric_unit)}` : "";
+        const fUnit = x.factor_unit ? ` ${esc(x.factor_unit)}` : "";
+        const exportLinks = rid
+          ? `
+            <a class="btn sm outline" href="/api/e26/export?id=${encodeURIComponent(rid)}&format=json">Export JSON</a>
+            <a class="btn sm outline" href="/api/e26/export?id=${encodeURIComponent(rid)}&format=csv">Export CSV</a>
+            <a class="btn sm primary" href="/api/e26/export?id=${encodeURIComponent(rid)}&format=md">Export E26 Note (.md)</a>`
+          : "";
+
+        return `
+          <div class="e26-report" data-e26-idx="${idx}">
+            <div class="card-head" style="margin-bottom:0">
+              <div>
+                <strong style="font-size:16px">E26 · ${esc(x.base_test)} · factor = <span class="mono">${esc(x.factor)}</span> (${esc(ca.factor_value)}${fUnit} vs ${esc(cb.factor_value)}${fUnit})</strong>
+                <div class="mono muted">Trace: ${esc(x.trace_ref)} · ${esc(x.timestamp)}</div>
+              </div>
+              <div class="btn-row">
+                ${exportLinks}
+                <button type="button" class="btn sm secondary" data-copy-e26="${idx}">Copy JSON</button>
+              </div>
             </div>
-            <div class="mono">
-              Condition A (${esc(x.factor)}=${x.condition_a.factor_value}): ${esc(x.metric_name)} = <strong>${x.condition_a.measured}</strong><br>
-              Condition B (${esc(x.factor)}=${x.condition_b.factor_value}): ${esc(x.metric_name)} = <strong>${x.condition_b.measured}</strong><br>
-              Delta (B - A): <strong>${x.delta}</strong>
+
+            <div class="visual-kpi-row">
+              <div class="v-kpi"><span>Condition A (${esc(x.factor)}=${esc(ca.factor_value)})</span><strong>${esc(ca.measured)}${mUnit}</strong></div>
+              <div class="v-kpi"><span>Condition B (${esc(x.factor)}=${esc(cb.factor_value)})</span><strong>${esc(cb.measured)}${mUnit}</strong></div>
+              <div class="v-kpi"><span>Delta (B &minus; A)</span><strong>${Number(x.delta) >= 0 ? "+" : ""}${esc(x.delta)}${mUnit}</strong></div>
+              <div class="v-kpi"><span>Relative Change</span><strong>${Number(x.pct_change || 0) >= 0 ? "+" : ""}${esc(x.pct_change ?? 0)}%</strong></div>
             </div>
-            <div class="muted" style="margin-top:6px">A: ${esc(x.condition_a.observed)}<br>B: ${esc(x.condition_b.observed)}</div>
-          </div>`
-      )
+
+            <div class="e26-summary-box">
+              <p><strong>Controlled conditions:</strong> ${esc(x.controlled_conditions || "-")}</p>
+              <p><strong>Condition A summary:</strong> ${esc(ca.narrative || ca.observed)}</p>
+              <p><strong>Condition B summary:</strong> ${esc(cb.narrative || cb.observed)}</p>
+              <div class="e26-highlight">Summary &amp; efficiency finding: ${esc(x.comparison_summary || "")}</div>
+              <p><strong>Interpretation:</strong> ${esc(x.interpretation || "")}</p>
+              <p><strong>Limitation:</strong> ${esc(x.limitation || "")}</p>
+            </div>
+
+            ${renderE26ComparisonChart(x)}
+
+            <div class="compare-grid">
+              <div>
+                <h3>Condition A Summary (${esc(x.factor)}=${esc(ca.factor_value)}${fUnit})</h3>
+                ${buildAutoTable(ca.summary_rows || [])}
+              </div>
+              <div>
+                <h3>Condition B Summary (${esc(x.factor)}=${esc(cb.factor_value)}${fUnit})</h3>
+                ${buildAutoTable(cb.summary_rows || [])}
+              </div>
+            </div>
+
+            <details class="e26-details" open>
+              <summary>Raw Trial Results (Condition A: ${(ca.raw_runs || []).length} rows · Condition B: ${(cb.raw_runs || []).length} rows)</summary>
+              <div class="compare-grid" style="margin-top:8px">
+                <div>
+                  <h4 style="margin:4px 0 6px;font-size:12px">Condition A Raw Runs</h4>
+                  ${buildAutoTable(ca.raw_runs || [])}
+                </div>
+                <div>
+                  <h4 style="margin:4px 0 6px;font-size:12px">Condition B Raw Runs</h4>
+                  ${buildAutoTable(cb.raw_runs || [])}
+                </div>
+              </div>
+            </details>
+
+            <details class="e26-details">
+              <summary>Raw E26 Trace JSON</summary>
+              <pre class="json-pre compact" id="e26-json-${idx}">${esc(JSON.stringify(x, null, 2))}</pre>
+            </details>
+          </div>`;
+      })
       .join("");
+
+    el.querySelectorAll("[data-copy-e26]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pre = $("e26-json-" + btn.dataset.copyE26);
+        if (pre) copyText(pre.textContent, "E26 JSON");
+      });
+    });
   }
 
   // ---------------- Boot ----------------

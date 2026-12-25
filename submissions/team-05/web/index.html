@@ -315,14 +315,14 @@
       <div class="card">
         <div class="card-head">
           <h2>E26 Parameterized Experiment Runner (T19–T25)</h2>
-          <span class="muted">Change one factor, collect two measured values with trace reference</span>
+          <span class="muted">Change one factor, compare full per-setting summaries, efficiency, raw trials, and export JSON / CSV / Markdown note</span>
         </div>
         <form id="e26-form" class="inline-form">
           <label>Base Experiment
             <select id="e26-base">
               <option value="T19">T19 · Race Condition (iterations / thread)</option>
               <option value="T20">T20 · Deadlock Timeout (timeout ms)</option>
-              <option value="T21">T21 · Scaling Benchmark (wait ms)</option>
+              <option value="T21" selected>T21 · Scaling Benchmark (1, 2, 4, 8 workers)</option>
               <option value="T22">T22 · CPU vs File I/O (fsync cycles or bytes)</option>
               <option value="T23">T23 · Memory Budget (budget MiB)</option>
               <option value="T24">T24 · Fault Injection (repeat cycles)</option>
@@ -331,13 +331,14 @@
           </label>
           <label>Factor
             <select id="e26-factor">
-              <option value="iterations">iterations</option>
+              <option value="job_count">job count (wave packing / efficiency)</option>
             </select>
           </label>
-          <label>Condition A <input type="number" id="e26-a" value="100"></label>
-          <label>Condition B <input type="number" id="e26-b" value="400"></label>
-          <button type="submit" class="btn primary">Run Two-Condition Experiment</button>
+          <label>Condition A <input type="number" id="e26-a" value="12"></label>
+          <label>Condition B <input type="number" id="e26-b" value="16"></label>
+          <button type="submit" id="btn-e26-run" class="btn primary">Run Two-Condition Experiment</button>
         </form>
+        <div id="e26-status" class="test-summary hidden" style="margin-top:12px"></div>
         <div id="e26-results" class="e26-list"></div>
       </div>
     </section>

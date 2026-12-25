@@ -642,3 +642,47 @@ tr.clickable-row.selected-row { background: #dff4ee; }
 .race-fill.unlocked { background: #d97706; }
 .race-fill.locked { background: #059669; }
 
+/* ---------------- Enhanced E26 Experiment Cards ---------------- */
+.e26-report {
+  border: 1px solid #c6d7e5;
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.e26-summary-box {
+  background: #f5faf8;
+  border: 1px solid #bfe3d8;
+  border-left: 4px solid var(--teal);
+  border-radius: 7px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+}
+.e26-summary-box p { margin: 0; }
+.e26-highlight {
+  background: #e1f4ee;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #0b4a40;
+}
+.e26-details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f8fafc;
+}
+.e26-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+

@@ -142,6 +142,29 @@ class WorkbenchRequestHandler(BaseHTTPRequestHandler):
                 self._send_json({"error": f"Trace '{name}' not found"}, status=404)
             return
 
+        if path == "/api/e26/export":
+            run_id = (qs.get("id", [""])[0]).strip()
+            fmt = (qs.get("format", ["json"])[0]).lower()
+            run = self.server.test_center.get_e26_run(run_id)
+            if not run:
+                self._send_json({"error": f"E26 run '{run_id}' not found"}, status=404)
+                return
+            safe_id = Path(run_id).name.removesuffix(".json")
+            if fmt == "csv":
+                csv_text = self.server.test_center.export_e26_csv(safe_id) or ""
+                self._send_text(csv_text, "text/csv; charset=utf-8", filename=f"{safe_id}.csv")
+                return
+            if fmt in ("md", "markdown"):
+                md_text = self.server.test_center.export_e26_markdown(safe_id) or ""
+                self._send_text(md_text, "text/markdown; charset=utf-8", filename=f"{safe_id}_note.md")
+                return
+            self._send_text(
+                json.dumps(run, indent=2),
+                "application/json; charset=utf-8",
+                filename=f"{safe_id}.json",
+            )
+            return
+
         # Static web UI
         self._serve_static(path)
 
