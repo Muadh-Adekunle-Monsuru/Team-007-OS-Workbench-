@@ -1,0 +1,53 @@
+{
+  "description": "Synthetic sample job payloads for manual dashboard submission and live demo replay.",
+  "presets": [
+    {
+      "label": "Timed wait W(250)",
+      "type": "wait",
+      "priority": 5,
+      "params": { "duration_ms": 250 }
+    },
+    {
+      "label": "Invalid wait W(-1) (expect rejection)",
+      "type": "wait",
+      "priority": 5,
+      "params": { "duration_ms": -1 }
+    },
+    {
+      "label": "CPU shared counter (+10,000)",
+      "type": "cpu",
+      "priority": 3,
+      "params": { "increments": 10000 }
+    },
+    {
+      "label": "File JSONL append (OK)",
+      "type": "file_append",
+      "priority": 4,
+      "params": { "text": "OK", "filename": "records.jsonl" }
+    },
+    {
+      "label": "File I/O sync cycle (12 x 4 KiB)",
+      "type": "file_io",
+      "priority": 5,
+      "params": { "cycles": 12, "bytes": 4096 }
+    },
+    {
+      "label": "Dual-lock pair (B then A -> ordered A then B)",
+      "type": "lock_pair",
+      "priority": 2,
+      "params": { "order": ["B", "A"], "hold_ms": 50 }
+    },
+    {
+      "label": "IPC child sum (7 + 5 = 12)",
+      "type": "ipc_sum",
+      "priority": 2,
+      "params": { "a": 7, "b": 5, "fail_exit_code": 0 }
+    },
+    {
+      "label": "IPC child failure (exit code 2)",
+      "type": "ipc_sum",
+      "priority": 2,
+      "params": { "a": 7, "b": 5, "fail_exit_code": 2 }
+    }
+  ]
+}

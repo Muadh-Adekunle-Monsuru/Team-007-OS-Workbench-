@@ -1,0 +1,908 @@
+{
+  "test_id": "T24",
+  "pattern": [
+    0,
+    2,
+    0,
+    0,
+    2,
+    0
+  ],
+  "sums_12": 4,
+  "exits_code_2": 2,
+  "end_stats": {
+    "total_accepted": 6,
+    "waiting": 0,
+    "running": 0,
+    "completed": 4,
+    "failed": 2,
+    "rejected": 0,
+    "peak_running": 3,
+    "peak_waiting": 6,
+    "shared_counter": 0,
+    "open_files": 0,
+    "active_children": 0,
+    "budget_used": 0,
+    "budget_peak": 0,
+    "budget_limit": 0,
+    "budget_unit": "units",
+    "dispatch_paused": false,
+    "stopping": false,
+    "stopped": false,
+    "started": true
+  },
+  "jobs": [
+    {
+      "id": "J0001",
+      "seq": 1,
+      "type": "ipc_sum",
+      "params": {
+        "a": 7,
+        "b": 5,
+        "fail_exit_code": 0
+      },
+      "priority": 5,
+      "client_tag": "F1-code0",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W1",
+      "worker_tid": 2132899,
+      "submitted_at": "2026-12-25T08:06:32.115Z",
+      "submitted_ms": 0.874,
+      "started_at": "2026-12-25T08:06:32.115Z",
+      "started_ms": 1.092,
+      "finished_at": "2026-12-25T08:06:32.199Z",
+      "finished_ms": 85.018,
+      "queue_wait_ms": 0.218,
+      "exec_ms": 83.926,
+      "result": {
+        "parent_pid": 3232,
+        "child_pid": 3753,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      },
+      "error": null
+    },
+    {
+      "id": "J0002",
+      "seq": 2,
+      "type": "ipc_sum",
+      "params": {
+        "a": 7,
+        "b": 5,
+        "fail_exit_code": 2
+      },
+      "priority": 5,
+      "client_tag": "F2-code2",
+      "resource_units": 0,
+      "state": "Failed",
+      "worker_id": "W2",
+      "worker_tid": 2132900,
+      "submitted_at": "2026-12-25T08:06:32.115Z",
+      "submitted_ms": 0.927,
+      "started_at": "2026-12-25T08:06:32.115Z",
+      "started_ms": 1.23,
+      "finished_at": "2026-12-25T08:06:32.195Z",
+      "finished_ms": 81.495,
+      "queue_wait_ms": 0.303,
+      "exec_ms": 80.265,
+      "result": {
+        "parent_pid": 3232,
+        "child_pid": 3754,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "exit_code": 2,
+        "reaped": true,
+        "stderr": "intentional helper failure with exit code 2 (pid=3754)"
+      },
+      "error": "Helper exited with code 2: intentional helper failure with exit code 2 (pid=3754)"
+    },
+    {
+      "id": "J0003",
+      "seq": 3,
+      "type": "ipc_sum",
+      "params": {
+        "a": 7,
+        "b": 5,
+        "fail_exit_code": 0
+      },
+      "priority": 5,
+      "client_tag": "F3-code0",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W3",
+      "worker_tid": 2132901,
+      "submitted_at": "2026-12-25T08:06:32.115Z",
+      "submitted_ms": 0.958,
+      "started_at": "2026-12-25T08:06:32.115Z",
+      "started_ms": 1.299,
+      "finished_at": "2026-12-25T08:06:32.202Z",
+      "finished_ms": 88.026,
+      "queue_wait_ms": 0.341,
+      "exec_ms": 86.727,
+      "result": {
+        "parent_pid": 3232,
+        "child_pid": 3755,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      },
+      "error": null
+    },
+    {
+      "id": "J0004",
+      "seq": 4,
+      "type": "ipc_sum",
+      "params": {
+        "a": 7,
+        "b": 5,
+        "fail_exit_code": 0
+      },
+      "priority": 5,
+      "client_tag": "F4-code0",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W2",
+      "worker_tid": 2132900,
+      "submitted_at": "2026-12-25T08:06:32.115Z",
+      "submitted_ms": 0.986,
+      "started_at": "2026-12-25T08:06:32.195Z",
+      "started_ms": 81.588,
+      "finished_at": "2026-12-25T08:06:32.257Z",
+      "finished_ms": 143.823,
+      "queue_wait_ms": 80.602,
+      "exec_ms": 62.235,
+      "result": {
+        "parent_pid": 3232,
+        "child_pid": 3778,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      },
+      "error": null
+    },
+    {
+      "id": "J0005",
+      "seq": 5,
+      "type": "ipc_sum",
+      "params": {
+        "a": 7,
+        "b": 5,
+        "fail_exit_code": 2
+      },
+      "priority": 5,
+      "client_tag": "F5-code2",
+      "resource_units": 0,
+      "state": "Failed",
+      "worker_id": "W1",
+      "worker_tid": 2132899,
+      "submitted_at": "2026-12-25T08:06:32.115Z",
+      "submitted_ms": 1.02,
+      "started_at": "2026-12-25T08:06:32.199Z",
+      "started_ms": 85.172,
+      "finished_at": "2026-12-25T08:06:32.257Z",
+      "finished_ms": 143.692,
+      "queue_wait_ms": 84.152,
+      "exec_ms": 58.52,
+      "result": {
+        "parent_pid": 3232,
+        "child_pid": 3779,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "exit_code": 2,
+        "reaped": true,
+        "stderr": "intentional helper failure with exit code 2 (pid=3779)"
+      },
+      "error": "Helper exited with code 2: intentional helper failure with exit code 2 (pid=3779)"
+    },
+    {
+      "id": "J0006",
+      "seq": 6,
+      "type": "ipc_sum",
+      "params": {
+        "a": 7,
+        "b": 5,
+        "fail_exit_code": 0
+      },
+      "priority": 5,
+      "client_tag": "F6-code0",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W3",
+      "worker_tid": 2132901,
+      "submitted_at": "2026-12-25T08:06:32.115Z",
+      "submitted_ms": 1.046,
+      "started_at": "2026-12-25T08:06:32.202Z",
+      "started_ms": 88.107,
+      "finished_at": "2026-12-25T08:06:32.257Z",
+      "finished_ms": 143.307,
+      "queue_wait_ms": 87.061,
+      "exec_ms": 55.2,
+      "result": {
+        "parent_pid": 3232,
+        "child_pid": 3780,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      },
+      "error": null
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "timestamp": "2026-12-25T08:06:32.114Z",
+      "monotonic_ms": 0.845,
+      "event": "pool_started",
+      "job_id": null,
+      "worker_id": null,
+      "details": {
+        "worker_count": 3,
+        "queue_capacity": 100,
+        "policy": "fcfs",
+        "resource_budget": 0,
+        "budget_unit": "units"
+      }
+    },
+    {
+      "seq": 2,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 0.908,
+      "event": "job_queued",
+      "job_id": "J0001",
+      "worker_id": null,
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F1-code0",
+        "resource_units": 0,
+        "params": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "seq": 3,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 0.943,
+      "event": "job_queued",
+      "job_id": "J0002",
+      "worker_id": null,
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F2-code2",
+        "resource_units": 0,
+        "params": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 2
+        },
+        "waiting": 2
+      }
+    },
+    {
+      "seq": 4,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 0.971,
+      "event": "job_queued",
+      "job_id": "J0003",
+      "worker_id": null,
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F3-code0",
+        "resource_units": 0,
+        "params": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        },
+        "waiting": 3
+      }
+    },
+    {
+      "seq": 5,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 0.998,
+      "event": "job_queued",
+      "job_id": "J0004",
+      "worker_id": null,
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F4-code0",
+        "resource_units": 0,
+        "params": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        },
+        "waiting": 4
+      }
+    },
+    {
+      "seq": 6,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 1.032,
+      "event": "job_queued",
+      "job_id": "J0005",
+      "worker_id": null,
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F5-code2",
+        "resource_units": 0,
+        "params": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 2
+        },
+        "waiting": 5
+      }
+    },
+    {
+      "seq": 7,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 1.059,
+      "event": "job_queued",
+      "job_id": "J0006",
+      "worker_id": null,
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F6-code0",
+        "resource_units": 0,
+        "params": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        },
+        "waiting": 6
+      }
+    },
+    {
+      "seq": 8,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 1.108,
+      "event": "job_dispatched",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F1-code0",
+        "policy": "fcfs",
+        "worker_tid": 2132899,
+        "queue_wait_ms": 0.218,
+        "waiting": 5,
+        "running": 1,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 9,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 1.242,
+      "event": "job_dispatched",
+      "job_id": "J0002",
+      "worker_id": "W2",
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F2-code2",
+        "policy": "fcfs",
+        "worker_tid": 2132900,
+        "queue_wait_ms": 0.303,
+        "waiting": 4,
+        "running": 2,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 10,
+      "timestamp": "2026-12-25T08:06:32.115Z",
+      "monotonic_ms": 1.31,
+      "event": "job_dispatched",
+      "job_id": "J0003",
+      "worker_id": "W3",
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F3-code0",
+        "policy": "fcfs",
+        "worker_tid": 2132901,
+        "queue_wait_ms": 0.341,
+        "waiting": 3,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 11,
+      "timestamp": "2026-12-25T08:06:32.123Z",
+      "monotonic_ms": 9.294,
+      "event": "ipc_spawn",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3753,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "payload": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "timestamp": "2026-12-25T08:06:32.128Z",
+      "monotonic_ms": 14.521,
+      "event": "ipc_spawn",
+      "job_id": "J0002",
+      "worker_id": "W2",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3754,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "payload": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 2
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "timestamp": "2026-12-25T08:06:32.129Z",
+      "monotonic_ms": 15.39,
+      "event": "ipc_spawn",
+      "job_id": "J0003",
+      "worker_id": "W3",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3755,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "payload": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "timestamp": "2026-12-25T08:06:32.195Z",
+      "monotonic_ms": 81.408,
+      "event": "ipc_exit",
+      "job_id": "J0002",
+      "worker_id": "W2",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3754,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "exit_code": 2,
+        "reaped": true,
+        "stderr": "intentional helper failure with exit code 2 (pid=3754)"
+      }
+    },
+    {
+      "seq": 15,
+      "timestamp": "2026-12-25T08:06:32.195Z",
+      "monotonic_ms": 81.562,
+      "event": "job_failed",
+      "job_id": "J0002",
+      "worker_id": "W2",
+      "details": {
+        "state": "Failed",
+        "exec_ms": 80.265,
+        "result": {
+          "parent_pid": 3232,
+          "child_pid": 3754,
+          "ipc_channel": "anonymous stdin/stdout pipes",
+          "exit_code": 2,
+          "reaped": true,
+          "stderr": "intentional helper failure with exit code 2 (pid=3754)"
+        },
+        "error": "Helper exited with code 2: intentional helper failure with exit code 2 (pid=3754)",
+        "waiting": 3,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 16,
+      "timestamp": "2026-12-25T08:06:32.195Z",
+      "monotonic_ms": 81.601,
+      "event": "job_dispatched",
+      "job_id": "J0004",
+      "worker_id": "W2",
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F4-code0",
+        "policy": "fcfs",
+        "worker_tid": 2132900,
+        "queue_wait_ms": 80.602,
+        "waiting": 2,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 17,
+      "timestamp": "2026-12-25T08:06:32.198Z",
+      "monotonic_ms": 84.817,
+      "event": "ipc_exit",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3753,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      }
+    },
+    {
+      "seq": 18,
+      "timestamp": "2026-12-25T08:06:32.199Z",
+      "monotonic_ms": 85.145,
+      "event": "job_completed",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 83.926,
+        "result": {
+          "parent_pid": 3232,
+          "child_pid": 3753,
+          "ipc_channel": "anonymous stdin/stdout pipes",
+          "reply": 12,
+          "exit_code": 0,
+          "reaped": true
+        },
+        "error": null,
+        "waiting": 2,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 19,
+      "timestamp": "2026-12-25T08:06:32.199Z",
+      "monotonic_ms": 85.183,
+      "event": "job_dispatched",
+      "job_id": "J0005",
+      "worker_id": "W1",
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F5-code2",
+        "policy": "fcfs",
+        "worker_tid": 2132899,
+        "queue_wait_ms": 84.152,
+        "waiting": 1,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 20,
+      "timestamp": "2026-12-25T08:06:32.199Z",
+      "monotonic_ms": 85.296,
+      "event": "ipc_spawn",
+      "job_id": "J0004",
+      "worker_id": "W2",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3778,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "payload": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "timestamp": "2026-12-25T08:06:32.201Z",
+      "monotonic_ms": 87.601,
+      "event": "ipc_exit",
+      "job_id": "J0003",
+      "worker_id": "W3",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3755,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      }
+    },
+    {
+      "seq": 22,
+      "timestamp": "2026-12-25T08:06:32.202Z",
+      "monotonic_ms": 88.084,
+      "event": "job_completed",
+      "job_id": "J0003",
+      "worker_id": "W3",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 86.727,
+        "result": {
+          "parent_pid": 3232,
+          "child_pid": 3755,
+          "ipc_channel": "anonymous stdin/stdout pipes",
+          "reply": 12,
+          "exit_code": 0,
+          "reaped": true
+        },
+        "error": null,
+        "waiting": 1,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 23,
+      "timestamp": "2026-12-25T08:06:32.202Z",
+      "monotonic_ms": 88.13,
+      "event": "job_dispatched",
+      "job_id": "J0006",
+      "worker_id": "W3",
+      "details": {
+        "type": "ipc_sum",
+        "priority": 5,
+        "client_tag": "F6-code0",
+        "policy": "fcfs",
+        "worker_tid": 2132901,
+        "queue_wait_ms": 87.061,
+        "waiting": 0,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 24,
+      "timestamp": "2026-12-25T08:06:32.202Z",
+      "monotonic_ms": 88.375,
+      "event": "ipc_spawn",
+      "job_id": "J0005",
+      "worker_id": "W1",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3779,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "payload": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 2
+        }
+      }
+    },
+    {
+      "seq": 25,
+      "timestamp": "2026-12-25T08:06:32.204Z",
+      "monotonic_ms": 90.797,
+      "event": "ipc_spawn",
+      "job_id": "J0006",
+      "worker_id": "W3",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3780,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "payload": {
+          "a": 7,
+          "b": 5,
+          "fail_exit_code": 0
+        }
+      }
+    },
+    {
+      "seq": 26,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.235,
+      "event": "ipc_exit",
+      "job_id": "J0006",
+      "worker_id": "W3",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3780,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      }
+    },
+    {
+      "seq": 27,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.357,
+      "event": "job_completed",
+      "job_id": "J0006",
+      "worker_id": "W3",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 55.2,
+        "result": {
+          "parent_pid": 3232,
+          "child_pid": 3780,
+          "ipc_channel": "anonymous stdin/stdout pipes",
+          "reply": 12,
+          "exit_code": 0,
+          "reaped": true
+        },
+        "error": null,
+        "waiting": 0,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 28,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.381,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W3",
+      "details": {
+        "tid": 2132901,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 29,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.64,
+      "event": "ipc_exit",
+      "job_id": "J0005",
+      "worker_id": "W1",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3779,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "exit_code": 2,
+        "reaped": true,
+        "stderr": "intentional helper failure with exit code 2 (pid=3779)"
+      }
+    },
+    {
+      "seq": 30,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.726,
+      "event": "job_failed",
+      "job_id": "J0005",
+      "worker_id": "W1",
+      "details": {
+        "state": "Failed",
+        "exec_ms": 58.52,
+        "result": {
+          "parent_pid": 3232,
+          "child_pid": 3779,
+          "ipc_channel": "anonymous stdin/stdout pipes",
+          "exit_code": 2,
+          "reaped": true,
+          "stderr": "intentional helper failure with exit code 2 (pid=3779)"
+        },
+        "error": "Helper exited with code 2: intentional helper failure with exit code 2 (pid=3779)",
+        "waiting": 0,
+        "running": 1,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 31,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.763,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W1",
+      "details": {
+        "tid": 2132899,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 32,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.804,
+      "event": "ipc_exit",
+      "job_id": "J0004",
+      "worker_id": "W2",
+      "details": {
+        "parent_pid": 3232,
+        "child_pid": 3778,
+        "ipc_channel": "anonymous stdin/stdout pipes",
+        "reply": 12,
+        "exit_code": 0,
+        "reaped": true
+      }
+    },
+    {
+      "seq": 33,
+      "timestamp": "2026-12-25T08:06:32.257Z",
+      "monotonic_ms": 143.865,
+      "event": "job_completed",
+      "job_id": "J0004",
+      "worker_id": "W2",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 62.235,
+        "result": {
+          "parent_pid": 3232,
+          "child_pid": 3778,
+          "ipc_channel": "anonymous stdin/stdout pipes",
+          "reply": 12,
+          "exit_code": 0,
+          "reaped": true
+        },
+        "error": null,
+        "waiting": 0,
+        "running": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 34,
+      "timestamp": "2026-12-25T08:06:32.258Z",
+      "monotonic_ms": 143.879,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W2",
+      "details": {
+        "tid": 2132900,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 35,
+      "timestamp": "2026-12-25T08:06:32.258Z",
+      "monotonic_ms": 143.918,
+      "event": "worker_wakeup",
+      "job_id": null,
+      "worker_id": "W3",
+      "details": {
+        "tid": 2132901,
+        "idle_wait_ms": 0.531,
+        "wake_reason": "job_finished:J0004"
+      }
+    },
+    {
+      "seq": 36,
+      "timestamp": "2026-12-25T08:06:32.258Z",
+      "monotonic_ms": 143.942,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W3",
+      "details": {
+        "tid": 2132901,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    }
+  ]
+}

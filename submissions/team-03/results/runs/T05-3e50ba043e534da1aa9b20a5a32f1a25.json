@@ -1,0 +1,53 @@
+{
+ "test_id": "T05",
+ "execution_id": "T05-3e50ba043e534da1aa9b20a5a32f1a25",
+ "title": "Six jobs on three workers",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "count": 6,
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 300
+   }
+  }
+ },
+ "expected": "Peak running reaches 3 and never exceeds it. All finish.",
+ "observed": {
+  "completed": 6,
+  "peak_running": 3,
+  "peak_overlap_from_timestamps": 3,
+  "elapsed_ms": 601,
+  "worker_of_each_job": {
+   "T05-J1": "W3",
+   "T05-J2": "W2",
+   "T05-J3": "W1",
+   "T05-J4": "W3",
+   "T05-J5": "W2",
+   "T05-J6": "W1"
+  }
+ },
+ "checks": [
+  {
+   "check": "all six completed",
+   "ok": true
+  },
+  {
+   "check": "peak running count is 3",
+   "ok": true
+  },
+  {
+   "check": "timestamps agree: at most 3 at once",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T05-3e50ba043e534da1aa9b20a5a32f1a25.jsonl#L1-L41",
+ "started": "2026-12-25T09:17:08.939+00:00",
+ "duration_s": 0.6,
+ "tables": {}
+}

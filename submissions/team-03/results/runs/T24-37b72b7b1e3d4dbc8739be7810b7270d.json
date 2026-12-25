@@ -1,0 +1,63 @@
+{
+ "test_id": "T24",
+ "execution_id": "T24-37b72b7b1e3d4dbc8739be7810b7270d",
+ "title": "Fault injection",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS",
+  "budget": 4
+ },
+ "input": {
+  "pattern": [
+   0,
+   2,
+   0
+  ],
+  "repeat": 2,
+  "a": 7,
+  "b": 5,
+  "units": 1
+ },
+ "expected": "Four sums of 12, two exits with code 2, usage returns to 0.",
+ "observed": {
+  "states": [
+   "Completed",
+   "Failed",
+   "Completed",
+   "Completed",
+   "Failed",
+   "Completed"
+  ],
+  "sums": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "failed_exit_codes": [
+   2,
+   2
+  ],
+  "final_units": 0
+ },
+ "checks": [
+  {
+   "check": "four sums of 12",
+   "ok": true
+  },
+  {
+   "check": "two exits with code 2",
+   "ok": true
+  },
+  {
+   "check": "resource usage returned to 0",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T24-37b72b7b1e3d4dbc8739be7810b7270d.jsonl#L1-L53",
+ "started": "2026-12-25T09:17:53.570+00:00",
+ "duration_s": 0.04,
+ "tables": {}
+}

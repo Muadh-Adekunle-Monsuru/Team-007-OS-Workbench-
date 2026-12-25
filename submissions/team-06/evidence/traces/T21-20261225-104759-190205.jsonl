@@ -1,0 +1,593 @@
+{"seq": 9383, "run": 105, "t": 2203751.714, "wall": 1798184879.1901991, "type": "test_started", "job": null, "worker": null, "data": {"test": "T21", "title": "Scaling to 8 workers"}}
+{"seq": 9384, "run": 105, "t": 2203751.836, "wall": 1798184879.190324, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9385, "run": 105, "t": 2203751.853, "wall": 1798184879.1903381, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9386, "run": 105, "t": 2203751.911, "wall": 1798184879.190398, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9387, "run": 105, "t": 2203751.925, "wall": 1798184879.19041, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9388, "run": 106, "t": 2203752.65, "wall": 1798184879.191137, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 1, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9389, "run": 106, "t": 2203752.88, "wall": 1798184879.191366, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9390, "run": 106, "t": 2203752.939, "wall": 1798184879.191424, "type": "job_queued", "job": "J1622", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9391, "run": 106, "t": 2203752.969, "wall": 1798184879.191454, "type": "job_queued", "job": "J1623", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9392, "run": 106, "t": 2203752.994, "wall": 1798184879.191478, "type": "job_queued", "job": "J1624", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9393, "run": 106, "t": 2203753.018, "wall": 1798184879.191503, "type": "job_queued", "job": "J1625", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9394, "run": 106, "t": 2203753.044, "wall": 1798184879.19153, "type": "job_queued", "job": "J1626", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9395, "run": 106, "t": 2203753.071, "wall": 1798184879.191556, "type": "job_queued", "job": "J1627", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9396, "run": 106, "t": 2203753.112, "wall": 1798184879.191597, "type": "job_queued", "job": "J1628", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9397, "run": 106, "t": 2203753.14, "wall": 1798184879.1916249, "type": "job_queued", "job": "J1629", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9398, "run": 106, "t": 2203753.167, "wall": 1798184879.191651, "type": "job_queued", "job": "J1630", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9399, "run": 106, "t": 2203753.191, "wall": 1798184879.191676, "type": "job_queued", "job": "J1631", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9400, "run": 106, "t": 2203753.216, "wall": 1798184879.191701, "type": "job_queued", "job": "J1632", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9401, "run": 106, "t": 2203753.242, "wall": 1798184879.191726, "type": "job_queued", "job": "J1633", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9402, "run": 106, "t": 2203753.253, "wall": 1798184879.1917381, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9403, "run": 106, "t": 2203753.312, "wall": 1798184879.191798, "type": "job_started", "job": "J1622", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9404, "run": 106, "t": 2204008.614, "wall": 1798184879.447097, "type": "job_completed", "job": "J1622", "worker": "W1", "data": {"run_ms": 255.205}}
+{"seq": 9405, "run": 106, "t": 2204008.752, "wall": 1798184879.447231, "type": "job_started", "job": "J1623", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9406, "run": 106, "t": 2204264.042, "wall": 1798184879.702523, "type": "job_completed", "job": "J1623", "worker": "W1", "data": {"run_ms": 255.224}}
+{"seq": 9407, "run": 106, "t": 2204264.198, "wall": 1798184879.70267, "type": "job_started", "job": "J1624", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9409, "run": 106, "t": 2204515.083, "wall": 1798184879.9535491, "type": "job_completed", "job": "J1624", "worker": "W1", "data": {"run_ms": 250.82}}
+{"seq": 9410, "run": 106, "t": 2204515.208, "wall": 1798184879.9536698, "type": "job_started", "job": "J1625", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9411, "run": 106, "t": 2204770.533, "wall": 1798184880.208991, "type": "job_completed", "job": "J1625", "worker": "W1", "data": {"run_ms": 255.234}}
+{"seq": 9412, "run": 106, "t": 2204770.689, "wall": 1798184880.209145, "type": "job_started", "job": "J1626", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9413, "run": 106, "t": 2205022.0, "wall": 1798184880.460458, "type": "job_completed", "job": "J1626", "worker": "W1", "data": {"run_ms": 251.207}}
+{"seq": 9414, "run": 106, "t": 2205022.119, "wall": 1798184880.460566, "type": "job_started", "job": "J1627", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9415, "run": 106, "t": 2205272.774, "wall": 1798184880.7112162, "type": "job_completed", "job": "J1627", "worker": "W1", "data": {"run_ms": 250.611}}
+{"seq": 9416, "run": 106, "t": 2205272.878, "wall": 1798184880.711319, "type": "job_started", "job": "J1628", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9418, "run": 106, "t": 2205528.213, "wall": 1798184880.96665, "type": "job_completed", "job": "J1628", "worker": "W1", "data": {"run_ms": 255.261}}
+{"seq": 9419, "run": 106, "t": 2205528.372, "wall": 1798184880.966805, "type": "job_started", "job": "J1629", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9420, "run": 106, "t": 2205783.677, "wall": 1798184881.222112, "type": "job_completed", "job": "J1629", "worker": "W1", "data": {"run_ms": 255.221}}
+{"seq": 9421, "run": 106, "t": 2205783.816, "wall": 1798184881.222241, "type": "job_started", "job": "J1630", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9422, "run": 106, "t": 2206039.086, "wall": 1798184881.477507, "type": "job_completed", "job": "J1630", "worker": "W1", "data": {"run_ms": 255.209}}
+{"seq": 9423, "run": 106, "t": 2206039.228, "wall": 1798184881.477646, "type": "job_started", "job": "J1631", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9424, "run": 106, "t": 2206294.325, "wall": 1798184881.732736, "type": "job_completed", "job": "J1631", "worker": "W1", "data": {"run_ms": 255.043}}
+{"seq": 9425, "run": 106, "t": 2206294.436, "wall": 1798184881.732849, "type": "job_started", "job": "J1632", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9427, "run": 106, "t": 2206547.435, "wall": 1798184881.9858391, "type": "job_completed", "job": "J1632", "worker": "W1", "data": {"run_ms": 252.946}}
+{"seq": 9428, "run": 106, "t": 2206547.553, "wall": 1798184881.985955, "type": "job_started", "job": "J1633", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9429, "run": 106, "t": 2206802.28, "wall": 1798184882.24068, "type": "job_completed", "job": "J1633", "worker": "W1", "data": {"run_ms": 254.685}}
+{"seq": 9430, "run": 106, "t": 2206802.366, "wall": 1798184882.24076, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9431, "run": 106, "t": 2206802.888, "wall": 1798184882.2412841, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9432, "run": 106, "t": 2206802.907, "wall": 1798184882.2412999, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9433, "run": 107, "t": 2206804.302, "wall": 1798184882.242701, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 1, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9434, "run": 107, "t": 2206804.553, "wall": 1798184882.242949, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9435, "run": 107, "t": 2206804.649, "wall": 1798184882.2430432, "type": "job_queued", "job": "J1634", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9436, "run": 107, "t": 2206804.687, "wall": 1798184882.24308, "type": "job_queued", "job": "J1635", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9437, "run": 107, "t": 2206804.719, "wall": 1798184882.2431202, "type": "job_queued", "job": "J1636", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9438, "run": 107, "t": 2206804.761, "wall": 1798184882.2431538, "type": "job_queued", "job": "J1637", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9439, "run": 107, "t": 2206804.793, "wall": 1798184882.243186, "type": "job_queued", "job": "J1638", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9440, "run": 107, "t": 2206804.825, "wall": 1798184882.243218, "type": "job_queued", "job": "J1639", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9441, "run": 107, "t": 2206804.882, "wall": 1798184882.243275, "type": "job_queued", "job": "J1640", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9442, "run": 107, "t": 2206804.913, "wall": 1798184882.243306, "type": "job_queued", "job": "J1641", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9443, "run": 107, "t": 2206804.944, "wall": 1798184882.243337, "type": "job_queued", "job": "J1642", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9444, "run": 107, "t": 2206804.981, "wall": 1798184882.243375, "type": "job_queued", "job": "J1643", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9445, "run": 107, "t": 2206805.095, "wall": 1798184882.2434912, "type": "job_queued", "job": "J1644", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9446, "run": 107, "t": 2206805.144, "wall": 1798184882.243538, "type": "job_queued", "job": "J1645", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9447, "run": 107, "t": 2206805.162, "wall": 1798184882.243555, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9448, "run": 107, "t": 2206805.628, "wall": 1798184882.244027, "type": "job_started", "job": "J1634", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9449, "run": 107, "t": 2207060.964, "wall": 1798184882.4993541, "type": "job_completed", "job": "J1634", "worker": "W1", "data": {"run_ms": 255.286}}
+{"seq": 9450, "run": 107, "t": 2207061.075, "wall": 1798184882.4994612, "type": "job_started", "job": "J1635", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9451, "run": 107, "t": 2207315.039, "wall": 1798184882.7534232, "type": "job_completed", "job": "J1635", "worker": "W1", "data": {"run_ms": 253.915}}
+{"seq": 9452, "run": 107, "t": 2207315.143, "wall": 1798184882.753521, "type": "job_started", "job": "J1636", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9454, "run": 107, "t": 2207566.156, "wall": 1798184883.004529, "type": "job_completed", "job": "J1636", "worker": "W1", "data": {"run_ms": 250.967}}
+{"seq": 9455, "run": 107, "t": 2207566.264, "wall": 1798184883.0046349, "type": "job_started", "job": "J1637", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9456, "run": 107, "t": 2207817.865, "wall": 1798184883.2562299, "type": "job_completed", "job": "J1637", "worker": "W1", "data": {"run_ms": 251.567}}
+{"seq": 9457, "run": 107, "t": 2207817.945, "wall": 1798184883.256308, "type": "job_started", "job": "J1638", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9458, "run": 107, "t": 2208071.676, "wall": 1798184883.510036, "type": "job_completed", "job": "J1638", "worker": "W1", "data": {"run_ms": 253.64}}
+{"seq": 9459, "run": 107, "t": 2208071.816, "wall": 1798184883.510172, "type": "job_started", "job": "J1639", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9460, "run": 107, "t": 2208327.061, "wall": 1798184883.7654111, "type": "job_completed", "job": "J1639", "worker": "W1", "data": {"run_ms": 255.202}}
+{"seq": 9461, "run": 107, "t": 2208327.17, "wall": 1798184883.7655182, "type": "job_started", "job": "J1640", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9463, "run": 107, "t": 2208580.706, "wall": 1798184884.019048, "type": "job_completed", "job": "J1640", "worker": "W1", "data": {"run_ms": 253.495}}
+{"seq": 9464, "run": 107, "t": 2208580.798, "wall": 1798184884.019138, "type": "job_started", "job": "J1641", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9465, "run": 107, "t": 2208832.713, "wall": 1798184884.2710478, "type": "job_completed", "job": "J1641", "worker": "W1", "data": {"run_ms": 251.852}}
+{"seq": 9466, "run": 107, "t": 2208832.825, "wall": 1798184884.271158, "type": "job_started", "job": "J1642", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9467, "run": 107, "t": 2209083.689, "wall": 1798184884.522015, "type": "job_completed", "job": "J1642", "worker": "W1", "data": {"run_ms": 250.816}}
+{"seq": 9468, "run": 107, "t": 2209083.782, "wall": 1798184884.522107, "type": "job_started", "job": "J1643", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9469, "run": 107, "t": 2209336.915, "wall": 1798184884.7752352, "type": "job_completed", "job": "J1643", "worker": "W1", "data": {"run_ms": 253.07}}
+{"seq": 9470, "run": 107, "t": 2209337.043, "wall": 1798184884.775361, "type": "job_started", "job": "J1644", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9472, "run": 107, "t": 2209592.385, "wall": 1798184885.0307012, "type": "job_completed", "job": "J1644", "worker": "W1", "data": {"run_ms": 255.198}}
+{"seq": 9473, "run": 107, "t": 2209592.614, "wall": 1798184885.030925, "type": "job_started", "job": "J1645", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9474, "run": 107, "t": 2209846.979, "wall": 1798184885.285284, "type": "job_completed", "job": "J1645", "worker": "W1", "data": {"run_ms": 254.31}}
+{"seq": 9475, "run": 107, "t": 2209847.07, "wall": 1798184885.285373, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9476, "run": 107, "t": 2209847.766, "wall": 1798184885.286071, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9477, "run": 107, "t": 2209847.792, "wall": 1798184885.2860951, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9478, "run": 108, "t": 2209849.005, "wall": 1798184885.287314, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 1, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9479, "run": 108, "t": 2209849.235, "wall": 1798184885.28754, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9480, "run": 108, "t": 2209849.314, "wall": 1798184885.287616, "type": "job_queued", "job": "J1646", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9481, "run": 108, "t": 2209849.368, "wall": 1798184885.287671, "type": "job_queued", "job": "J1647", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9482, "run": 108, "t": 2209849.41, "wall": 1798184885.287712, "type": "job_queued", "job": "J1648", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9483, "run": 108, "t": 2209849.448, "wall": 1798184885.28775, "type": "job_queued", "job": "J1649", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9484, "run": 108, "t": 2209849.486, "wall": 1798184885.287788, "type": "job_queued", "job": "J1650", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9485, "run": 108, "t": 2209849.524, "wall": 1798184885.2878258, "type": "job_queued", "job": "J1651", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9486, "run": 108, "t": 2209849.561, "wall": 1798184885.287863, "type": "job_queued", "job": "J1652", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9487, "run": 108, "t": 2209849.599, "wall": 1798184885.287901, "type": "job_queued", "job": "J1653", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9488, "run": 108, "t": 2209849.637, "wall": 1798184885.287939, "type": "job_queued", "job": "J1654", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9489, "run": 108, "t": 2209849.675, "wall": 1798184885.287977, "type": "job_queued", "job": "J1655", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9490, "run": 108, "t": 2209849.712, "wall": 1798184885.288013, "type": "job_queued", "job": "J1656", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9491, "run": 108, "t": 2209849.748, "wall": 1798184885.28805, "type": "job_queued", "job": "J1657", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9492, "run": 108, "t": 2209849.765, "wall": 1798184885.2880661, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9493, "run": 108, "t": 2209850.146, "wall": 1798184885.28845, "type": "job_started", "job": "J1646", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9494, "run": 108, "t": 2210104.397, "wall": 1798184885.542696, "type": "job_completed", "job": "J1646", "worker": "W1", "data": {"run_ms": 254.169}}
+{"seq": 9495, "run": 108, "t": 2210104.53, "wall": 1798184885.542825, "type": "job_started", "job": "J1647", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9496, "run": 108, "t": 2210357.56, "wall": 1798184885.795852, "type": "job_completed", "job": "J1647", "worker": "W1", "data": {"run_ms": 252.968}}
+{"seq": 9497, "run": 108, "t": 2210357.685, "wall": 1798184885.795972, "type": "job_started", "job": "J1648", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9499, "run": 108, "t": 2210610.127, "wall": 1798184886.048408, "type": "job_completed", "job": "J1648", "worker": "W1", "data": {"run_ms": 252.405}}
+{"seq": 9500, "run": 108, "t": 2210610.221, "wall": 1798184886.0485, "type": "job_started", "job": "J1649", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9501, "run": 108, "t": 2210862.013, "wall": 1798184886.30029, "type": "job_completed", "job": "J1649", "worker": "W1", "data": {"run_ms": 251.749}}
+{"seq": 9502, "run": 108, "t": 2210862.098, "wall": 1798184886.3003688, "type": "job_started", "job": "J1650", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9503, "run": 108, "t": 2211112.586, "wall": 1798184886.550852, "type": "job_completed", "job": "J1650", "worker": "W1", "data": {"run_ms": 250.425}}
+{"seq": 9504, "run": 108, "t": 2211112.705, "wall": 1798184886.5509682, "type": "job_started", "job": "J1651", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9505, "run": 108, "t": 2211367.943, "wall": 1798184886.8062038, "type": "job_completed", "job": "J1651", "worker": "W1", "data": {"run_ms": 255.172}}
+{"seq": 9506, "run": 108, "t": 2211368.066, "wall": 1798184886.8063219, "type": "job_started", "job": "J1652", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9508, "run": 108, "t": 2211623.305, "wall": 1798184887.061558, "type": "job_completed", "job": "J1652", "worker": "W1", "data": {"run_ms": 255.168}}
+{"seq": 9509, "run": 108, "t": 2211623.436, "wall": 1798184887.061685, "type": "job_started", "job": "J1653", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9510, "run": 108, "t": 2211878.599, "wall": 1798184887.316841, "type": "job_completed", "job": "J1653", "worker": "W1", "data": {"run_ms": 255.153}}
+{"seq": 9511, "run": 108, "t": 2211878.666, "wall": 1798184887.316906, "type": "job_started", "job": "J1654", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9512, "run": 108, "t": 2212133.504, "wall": 1798184887.57174, "type": "job_completed", "job": "J1654", "worker": "W1", "data": {"run_ms": 254.777}}
+{"seq": 9513, "run": 108, "t": 2212133.62, "wall": 1798184887.5718532, "type": "job_started", "job": "J1655", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9514, "run": 108, "t": 2212384.889, "wall": 1798184887.8231192, "type": "job_completed", "job": "J1655", "worker": "W1", "data": {"run_ms": 251.202}}
+{"seq": 9515, "run": 108, "t": 2212385.015, "wall": 1798184887.823245, "type": "job_started", "job": "J1656", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9517, "run": 108, "t": 2212638.365, "wall": 1798184888.076585, "type": "job_completed", "job": "J1656", "worker": "W1", "data": {"run_ms": 253.287}}
+{"seq": 9518, "run": 108, "t": 2212638.527, "wall": 1798184888.076746, "type": "job_started", "job": "J1657", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9519, "run": 108, "t": 2212892.322, "wall": 1798184888.330538, "type": "job_completed", "job": "J1657", "worker": "W1", "data": {"run_ms": 253.749}}
+{"seq": 9520, "run": 108, "t": 2212892.406, "wall": 1798184888.330616, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9521, "run": 108, "t": 2212892.982, "wall": 1798184888.331193, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9522, "run": 108, "t": 2212892.997, "wall": 1798184888.3312058, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9523, "run": 109, "t": 2212894.378, "wall": 1798184888.3325949, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 2, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9524, "run": 109, "t": 2212894.77, "wall": 1798184888.332982, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9525, "run": 109, "t": 2212894.892, "wall": 1798184888.3331032, "type": "job_queued", "job": "J1658", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9526, "run": 109, "t": 2212894.958, "wall": 1798184888.333168, "type": "job_queued", "job": "J1659", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9527, "run": 109, "t": 2212894.992, "wall": 1798184888.333201, "type": "job_queued", "job": "J1660", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9528, "run": 109, "t": 2212895.024, "wall": 1798184888.3332338, "type": "job_queued", "job": "J1661", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9529, "run": 109, "t": 2212895.057, "wall": 1798184888.333266, "type": "job_queued", "job": "J1662", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9530, "run": 109, "t": 2212895.088, "wall": 1798184888.333298, "type": "job_queued", "job": "J1663", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9531, "run": 109, "t": 2212895.12, "wall": 1798184888.333332, "type": "job_queued", "job": "J1664", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9532, "run": 109, "t": 2212895.154, "wall": 1798184888.333363, "type": "job_queued", "job": "J1665", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9533, "run": 109, "t": 2212895.185, "wall": 1798184888.333395, "type": "job_queued", "job": "J1666", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9534, "run": 109, "t": 2212895.217, "wall": 1798184888.333426, "type": "job_queued", "job": "J1667", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9535, "run": 109, "t": 2212895.248, "wall": 1798184888.333458, "type": "job_queued", "job": "J1668", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9536, "run": 109, "t": 2212895.28, "wall": 1798184888.3334908, "type": "job_queued", "job": "J1669", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9537, "run": 109, "t": 2212895.3, "wall": 1798184888.33351, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9538, "run": 109, "t": 2212895.694, "wall": 1798184888.333906, "type": "job_started", "job": "J1658", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9539, "run": 109, "t": 2212895.772, "wall": 1798184888.333982, "type": "job_started", "job": "J1659", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9540, "run": 109, "t": 2213149.885, "wall": 1798184888.588088, "type": "job_completed", "job": "J1658", "worker": "W1", "data": {"run_ms": 254.16}}
+{"seq": 9541, "run": 109, "t": 2213149.958, "wall": 1798184888.58816, "type": "job_started", "job": "J1660", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9542, "run": 109, "t": 2213150.031, "wall": 1798184888.588233, "type": "job_completed", "job": "J1659", "worker": "W2", "data": {"run_ms": 254.259}}
+{"seq": 9543, "run": 109, "t": 2213150.061, "wall": 1798184888.5882628, "type": "job_started", "job": "J1661", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9544, "run": 109, "t": 2213404.784, "wall": 1798184888.8429818, "type": "job_completed", "job": "J1661", "worker": "W2", "data": {"run_ms": 254.65}}
+{"seq": 9545, "run": 109, "t": 2213404.903, "wall": 1798184888.8430982, "type": "job_started", "job": "J1662", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9546, "run": 109, "t": 2213405.316, "wall": 1798184888.843512, "type": "job_completed", "job": "J1660", "worker": "W1", "data": {"run_ms": 255.353}}
+{"seq": 9547, "run": 109, "t": 2213405.359, "wall": 1798184888.843553, "type": "job_started", "job": "J1663", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9549, "run": 109, "t": 2213660.108, "wall": 1798184889.098297, "type": "job_completed", "job": "J1662", "worker": "W2", "data": {"run_ms": 255.167}}
+{"seq": 9550, "run": 109, "t": 2213660.203, "wall": 1798184889.098389, "type": "job_started", "job": "J1664", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9551, "run": 109, "t": 2213660.492, "wall": 1798184889.098679, "type": "job_completed", "job": "J1663", "worker": "W1", "data": {"run_ms": 255.131}}
+{"seq": 9552, "run": 109, "t": 2213660.525, "wall": 1798184889.098711, "type": "job_started", "job": "J1665", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9553, "run": 109, "t": 2213915.474, "wall": 1798184889.353657, "type": "job_completed", "job": "J1664", "worker": "W2", "data": {"run_ms": 255.195}}
+{"seq": 9554, "run": 109, "t": 2213915.61, "wall": 1798184889.353791, "type": "job_started", "job": "J1666", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9555, "run": 109, "t": 2213916.014, "wall": 1798184889.354194, "type": "job_completed", "job": "J1665", "worker": "W1", "data": {"run_ms": 255.47}}
+{"seq": 9556, "run": 109, "t": 2213916.066, "wall": 1798184889.354246, "type": "job_started", "job": "J1667", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9557, "run": 109, "t": 2214170.875, "wall": 1798184889.609051, "type": "job_completed", "job": "J1666", "worker": "W2", "data": {"run_ms": 255.194}}
+{"seq": 9558, "run": 109, "t": 2214171.022, "wall": 1798184889.609195, "type": "job_started", "job": "J1668", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9559, "run": 109, "t": 2214171.138, "wall": 1798184889.60931, "type": "job_completed", "job": "J1667", "worker": "W1", "data": {"run_ms": 255.059}}
+{"seq": 9560, "run": 109, "t": 2214171.192, "wall": 1798184889.609364, "type": "job_started", "job": "J1669", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9561, "run": 109, "t": 2214425.09, "wall": 1798184889.863255, "type": "job_completed", "job": "J1668", "worker": "W2", "data": {"run_ms": 254.036}}
+{"seq": 9562, "run": 109, "t": 2214425.161, "wall": 1798184889.8633249, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9563, "run": 109, "t": 2214426.28, "wall": 1798184889.864444, "type": "job_completed", "job": "J1669", "worker": "W1", "data": {"run_ms": 255.091}}
+{"seq": 9564, "run": 109, "t": 2214426.315, "wall": 1798184889.8644779, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9565, "run": 109, "t": 2214426.673, "wall": 1798184889.8648372, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9566, "run": 109, "t": 2214426.684, "wall": 1798184889.8648472, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9567, "run": 109, "t": 2214426.76, "wall": 1798184889.864925, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9568, "run": 109, "t": 2214426.775, "wall": 1798184889.864938, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9569, "run": 110, "t": 2214427.864, "wall": 1798184889.866034, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 2, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9570, "run": 110, "t": 2214428.12, "wall": 1798184889.866285, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9571, "run": 110, "t": 2214428.194, "wall": 1798184889.866358, "type": "job_queued", "job": "J1670", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9572, "run": 110, "t": 2214428.226, "wall": 1798184889.866389, "type": "job_queued", "job": "J1671", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9573, "run": 110, "t": 2214428.252, "wall": 1798184889.866415, "type": "job_queued", "job": "J1672", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9574, "run": 110, "t": 2214428.278, "wall": 1798184889.866441, "type": "job_queued", "job": "J1673", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9575, "run": 110, "t": 2214428.303, "wall": 1798184889.866466, "type": "job_queued", "job": "J1674", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9576, "run": 110, "t": 2214428.328, "wall": 1798184889.8664908, "type": "job_queued", "job": "J1675", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9577, "run": 110, "t": 2214428.353, "wall": 1798184889.8665159, "type": "job_queued", "job": "J1676", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9578, "run": 110, "t": 2214428.379, "wall": 1798184889.866542, "type": "job_queued", "job": "J1677", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9579, "run": 110, "t": 2214428.404, "wall": 1798184889.866567, "type": "job_queued", "job": "J1678", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9580, "run": 110, "t": 2214428.428, "wall": 1798184889.866591, "type": "job_queued", "job": "J1679", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9581, "run": 110, "t": 2214428.453, "wall": 1798184889.866616, "type": "job_queued", "job": "J1680", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9582, "run": 110, "t": 2214428.478, "wall": 1798184889.8666408, "type": "job_queued", "job": "J1681", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9583, "run": 110, "t": 2214428.491, "wall": 1798184889.866654, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9584, "run": 110, "t": 2214428.796, "wall": 1798184889.866961, "type": "job_started", "job": "J1670", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9585, "run": 110, "t": 2214428.842, "wall": 1798184889.867006, "type": "job_started", "job": "J1671", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9587, "run": 110, "t": 2214680.959, "wall": 1798184890.11912, "type": "job_completed", "job": "J1671", "worker": "W2", "data": {"run_ms": 252.034}}
+{"seq": 9588, "run": 110, "t": 2214681.101, "wall": 1798184890.1192589, "type": "job_started", "job": "J1672", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9589, "run": 110, "t": 2214683.924, "wall": 1798184890.122082, "type": "job_completed", "job": "J1670", "worker": "W1", "data": {"run_ms": 255.105}}
+{"seq": 9590, "run": 110, "t": 2214684.001, "wall": 1798184890.122158, "type": "job_started", "job": "J1673", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9591, "run": 110, "t": 2214934.565, "wall": 1798184890.372716, "type": "job_completed", "job": "J1672", "worker": "W2", "data": {"run_ms": 253.441}}
+{"seq": 9592, "run": 110, "t": 2214934.654, "wall": 1798184890.372802, "type": "job_started", "job": "J1674", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9593, "run": 110, "t": 2214938.313, "wall": 1798184890.376461, "type": "job_completed", "job": "J1673", "worker": "W1", "data": {"run_ms": 254.314}}
+{"seq": 9594, "run": 110, "t": 2214938.364, "wall": 1798184890.376512, "type": "job_started", "job": "J1675", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9595, "run": 110, "t": 2215188.896, "wall": 1798184890.627043, "type": "job_completed", "job": "J1675", "worker": "W1", "data": {"run_ms": 250.478}}
+{"seq": 9596, "run": 110, "t": 2215188.995, "wall": 1798184890.627136, "type": "job_started", "job": "J1676", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9597, "run": 110, "t": 2215189.786, "wall": 1798184890.627927, "type": "job_completed", "job": "J1674", "worker": "W2", "data": {"run_ms": 255.127}}
+{"seq": 9598, "run": 110, "t": 2215189.828, "wall": 1798184890.627969, "type": "job_started", "job": "J1677", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9599, "run": 110, "t": 2215443.805, "wall": 1798184890.881939, "type": "job_completed", "job": "J1677", "worker": "W2", "data": {"run_ms": 253.926}}
+{"seq": 9600, "run": 110, "t": 2215443.941, "wall": 1798184890.88209, "type": "job_started", "job": "J1678", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9601, "run": 110, "t": 2215444.023, "wall": 1798184890.8821561, "type": "job_completed", "job": "J1676", "worker": "W1", "data": {"run_ms": 255.03}}
+{"seq": 9602, "run": 110, "t": 2215444.049, "wall": 1798184890.8821812, "type": "job_started", "job": "J1679", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9604, "run": 110, "t": 2215696.786, "wall": 1798184891.134915, "type": "job_completed", "job": "J1678", "worker": "W2", "data": {"run_ms": 252.817}}
+{"seq": 9605, "run": 110, "t": 2215698.175, "wall": 1798184891.13631, "type": "job_started", "job": "J1680", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9606, "run": 110, "t": 2215698.281, "wall": 1798184891.136406, "type": "job_completed", "job": "J1679", "worker": "W1", "data": {"run_ms": 254.223}}
+{"seq": 9607, "run": 110, "t": 2215698.31, "wall": 1798184891.136435, "type": "job_started", "job": "J1681", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9608, "run": 110, "t": 2215953.493, "wall": 1798184891.391615, "type": "job_completed", "job": "J1681", "worker": "W1", "data": {"run_ms": 255.09}}
+{"seq": 9609, "run": 110, "t": 2215953.597, "wall": 1798184891.391716, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9610, "run": 110, "t": 2215953.701, "wall": 1798184891.39182, "type": "job_completed", "job": "J1680", "worker": "W2", "data": {"run_ms": 256.822}}
+{"seq": 9611, "run": 110, "t": 2215953.737, "wall": 1798184891.3918562, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9612, "run": 110, "t": 2215954.592, "wall": 1798184891.392715, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9613, "run": 110, "t": 2215954.618, "wall": 1798184891.392737, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9614, "run": 110, "t": 2215954.718, "wall": 1798184891.39284, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9615, "run": 110, "t": 2215954.742, "wall": 1798184891.39286, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9616, "run": 111, "t": 2215956.188, "wall": 1798184891.394312, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 2, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9617, "run": 111, "t": 2215956.591, "wall": 1798184891.39471, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9618, "run": 111, "t": 2215956.684, "wall": 1798184891.3948019, "type": "job_queued", "job": "J1682", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9619, "run": 111, "t": 2215956.731, "wall": 1798184891.394849, "type": "job_queued", "job": "J1683", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9620, "run": 111, "t": 2215956.771, "wall": 1798184891.3948889, "type": "job_queued", "job": "J1684", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9621, "run": 111, "t": 2215956.811, "wall": 1798184891.3949282, "type": "job_queued", "job": "J1685", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9622, "run": 111, "t": 2215956.85, "wall": 1798184891.394968, "type": "job_queued", "job": "J1686", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9623, "run": 111, "t": 2215956.889, "wall": 1798184891.395006, "type": "job_queued", "job": "J1687", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9624, "run": 111, "t": 2215956.938, "wall": 1798184891.395056, "type": "job_queued", "job": "J1688", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9625, "run": 111, "t": 2215956.978, "wall": 1798184891.395096, "type": "job_queued", "job": "J1689", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9626, "run": 111, "t": 2215957.016, "wall": 1798184891.395135, "type": "job_queued", "job": "J1690", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9627, "run": 111, "t": 2215957.055, "wall": 1798184891.395173, "type": "job_queued", "job": "J1691", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9628, "run": 111, "t": 2215957.092, "wall": 1798184891.39521, "type": "job_queued", "job": "J1692", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9629, "run": 111, "t": 2215957.13, "wall": 1798184891.3952472, "type": "job_queued", "job": "J1693", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9630, "run": 111, "t": 2215957.148, "wall": 1798184891.395265, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9631, "run": 111, "t": 2215957.585, "wall": 1798184891.395704, "type": "job_started", "job": "J1682", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9632, "run": 111, "t": 2215957.669, "wall": 1798184891.395788, "type": "job_started", "job": "J1683", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9633, "run": 111, "t": 2216212.825, "wall": 1798184891.65094, "type": "job_completed", "job": "J1682", "worker": "W1", "data": {"run_ms": 255.163}}
+{"seq": 9634, "run": 111, "t": 2216212.967, "wall": 1798184891.651078, "type": "job_started", "job": "J1684", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9635, "run": 111, "t": 2216213.089, "wall": 1798184891.6512, "type": "job_completed", "job": "J1683", "worker": "W2", "data": {"run_ms": 255.396}}
+{"seq": 9636, "run": 111, "t": 2216213.147, "wall": 1798184891.6512582, "type": "job_started", "job": "J1685", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9637, "run": 111, "t": 2216468.252, "wall": 1798184891.906358, "type": "job_completed", "job": "J1684", "worker": "W1", "data": {"run_ms": 255.226}}
+{"seq": 9638, "run": 111, "t": 2216468.397, "wall": 1798184891.9065, "type": "job_started", "job": "J1686", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9639, "run": 111, "t": 2216468.529, "wall": 1798184891.906633, "type": "job_completed", "job": "J1685", "worker": "W2", "data": {"run_ms": 255.369}}
+{"seq": 9640, "run": 111, "t": 2216468.589, "wall": 1798184891.906699, "type": "job_started", "job": "J1687", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9642, "run": 111, "t": 2216720.148, "wall": 1798184892.158249, "type": "job_completed", "job": "J1687", "worker": "W2", "data": {"run_ms": 251.486}}
+{"seq": 9643, "run": 111, "t": 2216720.286, "wall": 1798184892.1583831, "type": "job_started", "job": "J1688", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9644, "run": 111, "t": 2216723.559, "wall": 1798184892.1616561, "type": "job_completed", "job": "J1686", "worker": "W1", "data": {"run_ms": 255.155}}
+{"seq": 9645, "run": 111, "t": 2216723.642, "wall": 1798184892.161737, "type": "job_started", "job": "J1689", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9646, "run": 111, "t": 2216975.595, "wall": 1798184892.413686, "type": "job_completed", "job": "J1688", "worker": "W2", "data": {"run_ms": 255.242}}
+{"seq": 9647, "run": 111, "t": 2216975.737, "wall": 1798184892.413826, "type": "job_started", "job": "J1690", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9648, "run": 111, "t": 2216978.774, "wall": 1798184892.416863, "type": "job_completed", "job": "J1689", "worker": "W1", "data": {"run_ms": 255.122}}
+{"seq": 9649, "run": 111, "t": 2216978.849, "wall": 1798184892.4169369, "type": "job_started", "job": "J1691", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9650, "run": 111, "t": 2217230.984, "wall": 1798184892.669066, "type": "job_completed", "job": "J1691", "worker": "W1", "data": {"run_ms": 252.077}}
+{"seq": 9651, "run": 111, "t": 2217231.113, "wall": 1798184892.669194, "type": "job_started", "job": "J1692", "worker": "W1", "data": {"priority": 5, "running": 2}}
+{"seq": 9652, "run": 111, "t": 2217231.232, "wall": 1798184892.669313, "type": "job_completed", "job": "J1690", "worker": "W2", "data": {"run_ms": 255.495}}
+{"seq": 9653, "run": 111, "t": 2217231.288, "wall": 1798184892.669367, "type": "job_started", "job": "J1693", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9654, "run": 111, "t": 2217486.402, "wall": 1798184892.9244769, "type": "job_completed", "job": "J1692", "worker": "W1", "data": {"run_ms": 255.219}}
+{"seq": 9655, "run": 111, "t": 2217486.511, "wall": 1798184892.924584, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9656, "run": 111, "t": 2217486.667, "wall": 1798184892.92474, "type": "job_completed", "job": "J1693", "worker": "W2", "data": {"run_ms": 255.308}}
+{"seq": 9657, "run": 111, "t": 2217486.694, "wall": 1798184892.924767, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9658, "run": 111, "t": 2217487.614, "wall": 1798184892.925691, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9659, "run": 111, "t": 2217487.645, "wall": 1798184892.9257169, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9660, "run": 111, "t": 2217487.736, "wall": 1798184892.925811, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9661, "run": 111, "t": 2217487.759, "wall": 1798184892.9258308, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9662, "run": 112, "t": 2217489.273, "wall": 1798184892.927352, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 4, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9663, "run": 112, "t": 2217489.895, "wall": 1798184892.927968, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9664, "run": 112, "t": 2217489.99, "wall": 1798184892.928062, "type": "job_queued", "job": "J1694", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9665, "run": 112, "t": 2217490.043, "wall": 1798184892.928115, "type": "job_queued", "job": "J1695", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9666, "run": 112, "t": 2217490.093, "wall": 1798184892.9281652, "type": "job_queued", "job": "J1696", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9667, "run": 112, "t": 2217490.133, "wall": 1798184892.928205, "type": "job_queued", "job": "J1697", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9668, "run": 112, "t": 2217490.172, "wall": 1798184892.9282439, "type": "job_queued", "job": "J1698", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9669, "run": 112, "t": 2217490.211, "wall": 1798184892.928282, "type": "job_queued", "job": "J1699", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9670, "run": 112, "t": 2217490.249, "wall": 1798184892.9283211, "type": "job_queued", "job": "J1700", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9671, "run": 112, "t": 2217490.287, "wall": 1798184892.9283578, "type": "job_queued", "job": "J1701", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9672, "run": 112, "t": 2217490.324, "wall": 1798184892.928395, "type": "job_queued", "job": "J1702", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9673, "run": 112, "t": 2217490.361, "wall": 1798184892.928433, "type": "job_queued", "job": "J1703", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9674, "run": 112, "t": 2217490.399, "wall": 1798184892.9284701, "type": "job_queued", "job": "J1704", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9675, "run": 112, "t": 2217490.437, "wall": 1798184892.9285078, "type": "job_queued", "job": "J1705", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9676, "run": 112, "t": 2217490.455, "wall": 1798184892.9285262, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9677, "run": 112, "t": 2217490.838, "wall": 1798184892.9289112, "type": "job_started", "job": "J1694", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9678, "run": 112, "t": 2217490.91, "wall": 1798184892.928982, "type": "job_started", "job": "J1695", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9679, "run": 112, "t": 2217490.947, "wall": 1798184892.929019, "type": "job_started", "job": "J1696", "worker": "W3", "data": {"priority": 5, "running": 3}}
+{"seq": 9680, "run": 112, "t": 2217490.982, "wall": 1798184892.9290528, "type": "job_started", "job": "J1697", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9682, "run": 112, "t": 2217746.122, "wall": 1798184893.184191, "type": "job_completed", "job": "J1696", "worker": "W3", "data": {"run_ms": 255.09}}
+{"seq": 9683, "run": 112, "t": 2217746.246, "wall": 1798184893.18431, "type": "job_started", "job": "J1698", "worker": "W3", "data": {"priority": 5, "running": 4}}
+{"seq": 9684, "run": 112, "t": 2217746.349, "wall": 1798184893.184413, "type": "job_completed", "job": "J1694", "worker": "W1", "data": {"run_ms": 255.5}}
+{"seq": 9685, "run": 112, "t": 2217746.396, "wall": 1798184893.18446, "type": "job_started", "job": "J1699", "worker": "W1", "data": {"priority": 5, "running": 4}}
+{"seq": 9686, "run": 112, "t": 2217746.468, "wall": 1798184893.184531, "type": "job_completed", "job": "J1695", "worker": "W2", "data": {"run_ms": 255.549}}
+{"seq": 9687, "run": 112, "t": 2217746.506, "wall": 1798184893.18457, "type": "job_started", "job": "J1700", "worker": "W2", "data": {"priority": 5, "running": 4}}
+{"seq": 9688, "run": 112, "t": 2217746.571, "wall": 1798184893.1846359, "type": "job_completed", "job": "J1697", "worker": "W4", "data": {"run_ms": 255.578}}
+{"seq": 9689, "run": 112, "t": 2217746.611, "wall": 1798184893.184675, "type": "job_started", "job": "J1701", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9690, "run": 112, "t": 2217997.691, "wall": 1798184893.435752, "type": "job_completed", "job": "J1698", "worker": "W3", "data": {"run_ms": 251.361}}
+{"seq": 9691, "run": 112, "t": 2217997.834, "wall": 1798184893.435891, "type": "job_started", "job": "J1702", "worker": "W3", "data": {"priority": 5, "running": 4}}
+{"seq": 9692, "run": 112, "t": 2217999.615, "wall": 1798184893.437672, "type": "job_completed", "job": "J1699", "worker": "W1", "data": {"run_ms": 253.197}}
+{"seq": 9693, "run": 112, "t": 2217999.698, "wall": 1798184893.4377549, "type": "job_started", "job": "J1703", "worker": "W1", "data": {"priority": 5, "running": 4}}
+{"seq": 9694, "run": 112, "t": 2217999.777, "wall": 1798184893.437834, "type": "job_completed", "job": "J1700", "worker": "W2", "data": {"run_ms": 253.269}}
+{"seq": 9695, "run": 112, "t": 2217999.816, "wall": 1798184893.4378722, "type": "job_started", "job": "J1704", "worker": "W2", "data": {"priority": 5, "running": 4}}
+{"seq": 9696, "run": 112, "t": 2217999.882, "wall": 1798184893.437941, "type": "job_completed", "job": "J1701", "worker": "W4", "data": {"run_ms": 253.271}}
+{"seq": 9697, "run": 112, "t": 2217999.925, "wall": 1798184893.4379818, "type": "job_started", "job": "J1705", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9698, "run": 112, "t": 2218253.145, "wall": 1798184893.691199, "type": "job_completed", "job": "J1702", "worker": "W3", "data": {"run_ms": 255.24}}
+{"seq": 9699, "run": 112, "t": 2218253.264, "wall": 1798184893.6913128, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 9700, "run": 112, "t": 2218254.839, "wall": 1798184893.692889, "type": "job_completed", "job": "J1703", "worker": "W1", "data": {"run_ms": 255.127}}
+{"seq": 9701, "run": 112, "t": 2218254.884, "wall": 1798184893.6929338, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9702, "run": 112, "t": 2218254.949, "wall": 1798184893.692998, "type": "job_completed", "job": "J1704", "worker": "W2", "data": {"run_ms": 255.131}}
+{"seq": 9703, "run": 112, "t": 2218254.97, "wall": 1798184893.693019, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9704, "run": 112, "t": 2218255.027, "wall": 1798184893.693076, "type": "job_completed", "job": "J1705", "worker": "W4", "data": {"run_ms": 255.1}}
+{"seq": 9705, "run": 112, "t": 2218255.052, "wall": 1798184893.6931, "type": "worker_waiting", "job": null, "worker": "W4", "data": {"call": "Condition.wait()"}}
+{"seq": 9706, "run": 112, "t": 2218255.73, "wall": 1798184893.693784, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9707, "run": 112, "t": 2218255.761, "wall": 1798184893.69381, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9708, "run": 112, "t": 2218255.861, "wall": 1798184893.6939142, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 9709, "run": 112, "t": 2218255.904, "wall": 1798184893.693953, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 9710, "run": 112, "t": 2218255.965, "wall": 1798184893.694017, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9711, "run": 112, "t": 2218255.987, "wall": 1798184893.694035, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9712, "run": 112, "t": 2218256.061, "wall": 1798184893.6941152, "type": "worker_woken", "job": null, "worker": "W4", "data": {}}
+{"seq": 9713, "run": 112, "t": 2218256.084, "wall": 1798184893.694133, "type": "worker_exited", "job": null, "worker": "W4", "data": {}}
+{"seq": 9714, "run": 113, "t": 2218257.879, "wall": 1798184893.695939, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 4, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9715, "run": 113, "t": 2218259.091, "wall": 1798184893.697149, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9716, "run": 113, "t": 2218259.255, "wall": 1798184893.6973052, "type": "job_queued", "job": "J1706", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9717, "run": 113, "t": 2218259.311, "wall": 1798184893.6973598, "type": "job_queued", "job": "J1707", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9718, "run": 113, "t": 2218259.357, "wall": 1798184893.697406, "type": "job_queued", "job": "J1708", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9719, "run": 113, "t": 2218259.397, "wall": 1798184893.6974452, "type": "job_queued", "job": "J1709", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9720, "run": 113, "t": 2218259.438, "wall": 1798184893.6974878, "type": "job_queued", "job": "J1710", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9721, "run": 113, "t": 2218259.48, "wall": 1798184893.697529, "type": "job_queued", "job": "J1711", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9722, "run": 113, "t": 2218259.521, "wall": 1798184893.6975691, "type": "job_queued", "job": "J1712", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9723, "run": 113, "t": 2218259.559, "wall": 1798184893.6976068, "type": "job_queued", "job": "J1713", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9724, "run": 113, "t": 2218259.597, "wall": 1798184893.6976461, "type": "job_queued", "job": "J1714", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9725, "run": 113, "t": 2218259.635, "wall": 1798184893.697684, "type": "job_queued", "job": "J1715", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9726, "run": 113, "t": 2218259.676, "wall": 1798184893.6977239, "type": "job_queued", "job": "J1716", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9727, "run": 113, "t": 2218259.714, "wall": 1798184893.697763, "type": "job_queued", "job": "J1717", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9728, "run": 113, "t": 2218259.733, "wall": 1798184893.697781, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9729, "run": 113, "t": 2218259.824, "wall": 1798184893.6978738, "type": "job_started", "job": "J1706", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9730, "run": 113, "t": 2218259.919, "wall": 1798184893.697969, "type": "job_started", "job": "J1707", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9731, "run": 113, "t": 2218260.029, "wall": 1798184893.6980789, "type": "job_started", "job": "J1708", "worker": "W3", "data": {"priority": 5, "running": 3}}
+{"seq": 9732, "run": 113, "t": 2218260.087, "wall": 1798184893.698136, "type": "job_started", "job": "J1709", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9733, "run": 113, "t": 2218514.374, "wall": 1798184893.95242, "type": "job_completed", "job": "J1708", "worker": "W3", "data": {"run_ms": 254.297}}
+{"seq": 9734, "run": 113, "t": 2218514.517, "wall": 1798184893.952558, "type": "job_started", "job": "J1710", "worker": "W3", "data": {"priority": 5, "running": 4}}
+{"seq": 9735, "run": 113, "t": 2218514.646, "wall": 1798184893.9526882, "type": "job_completed", "job": "J1709", "worker": "W4", "data": {"run_ms": 254.539}}
+{"seq": 9736, "run": 113, "t": 2218514.706, "wall": 1798184893.952752, "type": "job_started", "job": "J1711", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9737, "run": 113, "t": 2218515.346, "wall": 1798184893.953387, "type": "job_completed", "job": "J1706", "worker": "W1", "data": {"run_ms": 255.514}}
+{"seq": 9738, "run": 113, "t": 2218515.404, "wall": 1798184893.9534452, "type": "job_started", "job": "J1712", "worker": "W1", "data": {"priority": 5, "running": 4}}
+{"seq": 9739, "run": 113, "t": 2218515.512, "wall": 1798184893.953554, "type": "job_completed", "job": "J1707", "worker": "W2", "data": {"run_ms": 255.561}}
+{"seq": 9740, "run": 113, "t": 2218515.552, "wall": 1798184893.953593, "type": "job_started", "job": "J1713", "worker": "W2", "data": {"priority": 5, "running": 4}}
+{"seq": 9742, "run": 113, "t": 2218767.915, "wall": 1798184894.205952, "type": "job_completed", "job": "J1712", "worker": "W1", "data": {"run_ms": 252.45}}
+{"seq": 9743, "run": 113, "t": 2218768.043, "wall": 1798184894.2060769, "type": "job_started", "job": "J1714", "worker": "W1", "data": {"priority": 5, "running": 4}}
+{"seq": 9744, "run": 113, "t": 2218768.171, "wall": 1798184894.206205, "type": "job_completed", "job": "J1713", "worker": "W2", "data": {"run_ms": 252.601}}
+{"seq": 9745, "run": 113, "t": 2218768.23, "wall": 1798184894.206264, "type": "job_started", "job": "J1715", "worker": "W2", "data": {"priority": 5, "running": 4}}
+{"seq": 9746, "run": 113, "t": 2218769.654, "wall": 1798184894.2076879, "type": "job_completed", "job": "J1710", "worker": "W3", "data": {"run_ms": 255.135}}
+{"seq": 9747, "run": 113, "t": 2218769.724, "wall": 1798184894.2077582, "type": "job_started", "job": "J1716", "worker": "W3", "data": {"priority": 5, "running": 4}}
+{"seq": 9748, "run": 113, "t": 2218769.811, "wall": 1798184894.2078452, "type": "job_completed", "job": "J1711", "worker": "W4", "data": {"run_ms": 255.105}}
+{"seq": 9749, "run": 113, "t": 2218769.859, "wall": 1798184894.207893, "type": "job_started", "job": "J1717", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9750, "run": 113, "t": 2219018.771, "wall": 1798184894.456801, "type": "job_completed", "job": "J1714", "worker": "W1", "data": {"run_ms": 250.658}}
+{"seq": 9751, "run": 113, "t": 2219018.883, "wall": 1798184894.4569101, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9752, "run": 113, "t": 2219020.248, "wall": 1798184894.4582741, "type": "job_completed", "job": "J1716", "worker": "W3", "data": {"run_ms": 250.522}}
+{"seq": 9753, "run": 113, "t": 2219020.293, "wall": 1798184894.45832, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 9754, "run": 113, "t": 2219023.368, "wall": 1798184894.4613929, "type": "job_completed", "job": "J1715", "worker": "W2", "data": {"run_ms": 255.125}}
+{"seq": 9755, "run": 113, "t": 2219023.408, "wall": 1798184894.4614332, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9756, "run": 113, "t": 2219023.46, "wall": 1798184894.4614851, "type": "job_completed", "job": "J1717", "worker": "W4", "data": {"run_ms": 253.604}}
+{"seq": 9757, "run": 113, "t": 2219023.479, "wall": 1798184894.461504, "type": "worker_waiting", "job": null, "worker": "W4", "data": {"call": "Condition.wait()"}}
+{"seq": 9758, "run": 113, "t": 2219024.06, "wall": 1798184894.4620879, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9759, "run": 113, "t": 2219024.08, "wall": 1798184894.462105, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9760, "run": 113, "t": 2219024.163, "wall": 1798184894.462192, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9761, "run": 113, "t": 2219024.183, "wall": 1798184894.462208, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9762, "run": 113, "t": 2219024.239, "wall": 1798184894.4622679, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 9763, "run": 113, "t": 2219024.275, "wall": 1798184894.462301, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 9764, "run": 113, "t": 2219024.336, "wall": 1798184894.4623628, "type": "worker_woken", "job": null, "worker": "W4", "data": {}}
+{"seq": 9765, "run": 113, "t": 2219024.354, "wall": 1798184894.462378, "type": "worker_exited", "job": null, "worker": "W4", "data": {}}
+{"seq": 9766, "run": 114, "t": 2219026.404, "wall": 1798184894.4644392, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 4, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9767, "run": 114, "t": 2219026.982, "wall": 1798184894.465009, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9768, "run": 114, "t": 2219027.083, "wall": 1798184894.465109, "type": "job_queued", "job": "J1718", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9769, "run": 114, "t": 2219027.127, "wall": 1798184894.465154, "type": "job_queued", "job": "J1719", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9770, "run": 114, "t": 2219027.168, "wall": 1798184894.465194, "type": "job_queued", "job": "J1720", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9771, "run": 114, "t": 2219027.212, "wall": 1798184894.465237, "type": "job_queued", "job": "J1721", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9772, "run": 114, "t": 2219027.246, "wall": 1798184894.465271, "type": "job_queued", "job": "J1722", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9773, "run": 114, "t": 2219027.289, "wall": 1798184894.465315, "type": "job_queued", "job": "J1723", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9774, "run": 114, "t": 2219027.322, "wall": 1798184894.465347, "type": "job_queued", "job": "J1724", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9775, "run": 114, "t": 2219027.355, "wall": 1798184894.465379, "type": "job_queued", "job": "J1725", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9776, "run": 114, "t": 2219027.388, "wall": 1798184894.465413, "type": "job_queued", "job": "J1726", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9777, "run": 114, "t": 2219027.421, "wall": 1798184894.465445, "type": "job_queued", "job": "J1727", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9778, "run": 114, "t": 2219027.452, "wall": 1798184894.4654772, "type": "job_queued", "job": "J1728", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9779, "run": 114, "t": 2219027.485, "wall": 1798184894.46551, "type": "job_queued", "job": "J1729", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9780, "run": 114, "t": 2219027.503, "wall": 1798184894.465528, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9781, "run": 114, "t": 2219027.924, "wall": 1798184894.465951, "type": "job_started", "job": "J1718", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9782, "run": 114, "t": 2219028.013, "wall": 1798184894.466038, "type": "job_started", "job": "J1719", "worker": "W3", "data": {"priority": 5, "running": 2}}
+{"seq": 9783, "run": 114, "t": 2219028.074, "wall": 1798184894.4661, "type": "job_started", "job": "J1720", "worker": "W2", "data": {"priority": 5, "running": 3}}
+{"seq": 9784, "run": 114, "t": 2219028.13, "wall": 1798184894.466155, "type": "job_started", "job": "J1721", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9785, "run": 114, "t": 2219281.037, "wall": 1798184894.719058, "type": "job_completed", "job": "J1721", "worker": "W4", "data": {"run_ms": 252.814}}
+{"seq": 9786, "run": 114, "t": 2219281.175, "wall": 1798184894.7191942, "type": "job_started", "job": "J1722", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9787, "run": 114, "t": 2219281.309, "wall": 1798184894.719328, "type": "job_completed", "job": "J1719", "worker": "W3", "data": {"run_ms": 253.281}}
+{"seq": 9788, "run": 114, "t": 2219281.371, "wall": 1798184894.71939, "type": "job_started", "job": "J1723", "worker": "W3", "data": {"priority": 5, "running": 4}}
+{"seq": 9789, "run": 114, "t": 2219283.033, "wall": 1798184894.721051, "type": "job_completed", "job": "J1718", "worker": "W1", "data": {"run_ms": 255.098}}
+{"seq": 9790, "run": 114, "t": 2219283.101, "wall": 1798184894.72112, "type": "job_started", "job": "J1724", "worker": "W1", "data": {"priority": 5, "running": 4}}
+{"seq": 9791, "run": 114, "t": 2219283.406, "wall": 1798184894.7214231, "type": "job_completed", "job": "J1720", "worker": "W2", "data": {"run_ms": 255.323}}
+{"seq": 9792, "run": 114, "t": 2219283.454, "wall": 1798184894.721472, "type": "job_started", "job": "J1725", "worker": "W2", "data": {"priority": 5, "running": 4}}
+{"seq": 9793, "run": 114, "t": 2219536.495, "wall": 1798184894.974507, "type": "job_completed", "job": "J1725", "worker": "W2", "data": {"run_ms": 252.962}}
+{"seq": 9794, "run": 114, "t": 2219536.656, "wall": 1798184894.974667, "type": "job_started", "job": "J1726", "worker": "W2", "data": {"priority": 5, "running": 4}}
+{"seq": 9795, "run": 114, "t": 2219536.802, "wall": 1798184894.974813, "type": "job_completed", "job": "J1722", "worker": "W4", "data": {"run_ms": 255.601}}
+{"seq": 9796, "run": 114, "t": 2219536.86, "wall": 1798184894.97487, "type": "job_started", "job": "J1727", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9797, "run": 114, "t": 2219536.944, "wall": 1798184894.974954, "type": "job_completed", "job": "J1723", "worker": "W3", "data": {"run_ms": 255.573}}
+{"seq": 9798, "run": 114, "t": 2219536.991, "wall": 1798184894.975001, "type": "job_started", "job": "J1728", "worker": "W3", "data": {"priority": 5, "running": 4}}
+{"seq": 9799, "run": 114, "t": 2219538.205, "wall": 1798184894.9762151, "type": "job_completed", "job": "J1724", "worker": "W1", "data": {"run_ms": 255.1}}
+{"seq": 9800, "run": 114, "t": 2219538.268, "wall": 1798184894.976279, "type": "job_started", "job": "J1729", "worker": "W1", "data": {"priority": 5, "running": 4}}
+{"seq": 9802, "run": 114, "t": 2219788.646, "wall": 1798184895.226651, "type": "job_completed", "job": "J1727", "worker": "W4", "data": {"run_ms": 251.724}}
+{"seq": 9803, "run": 114, "t": 2219788.729, "wall": 1798184895.226732, "type": "worker_waiting", "job": null, "worker": "W4", "data": {"call": "Condition.wait()"}}
+{"seq": 9804, "run": 114, "t": 2219788.783, "wall": 1798184895.226784, "type": "job_completed", "job": "J1728", "worker": "W3", "data": {"run_ms": 251.798}}
+{"seq": 9805, "run": 114, "t": 2219788.799, "wall": 1798184895.2268002, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 9806, "run": 114, "t": 2219791.748, "wall": 1798184895.22975, "type": "job_completed", "job": "J1726", "worker": "W2", "data": {"run_ms": 255.089}}
+{"seq": 9807, "run": 114, "t": 2219791.791, "wall": 1798184895.229794, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9808, "run": 114, "t": 2219792.449, "wall": 1798184895.2304509, "type": "job_completed", "job": "J1729", "worker": "W1", "data": {"run_ms": 254.183}}
+{"seq": 9809, "run": 114, "t": 2219792.476, "wall": 1798184895.230478, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9810, "run": 114, "t": 2219792.939, "wall": 1798184895.230943, "type": "worker_woken", "job": null, "worker": "W4", "data": {}}
+{"seq": 9811, "run": 114, "t": 2219792.957, "wall": 1798184895.230958, "type": "worker_exited", "job": null, "worker": "W4", "data": {}}
+{"seq": 9812, "run": 114, "t": 2219793.02, "wall": 1798184895.231025, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 9813, "run": 114, "t": 2219793.036, "wall": 1798184895.231037, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 9814, "run": 114, "t": 2219793.103, "wall": 1798184895.231106, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9815, "run": 114, "t": 2219793.114, "wall": 1798184895.231116, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9816, "run": 114, "t": 2219793.153, "wall": 1798184895.231157, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9817, "run": 114, "t": 2219793.169, "wall": 1798184895.23117, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9818, "run": 115, "t": 2219794.54, "wall": 1798184895.23255, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 8, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9819, "run": 115, "t": 2219795.958, "wall": 1798184895.233968, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9820, "run": 115, "t": 2219796.085, "wall": 1798184895.234088, "type": "job_queued", "job": "J1730", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9821, "run": 115, "t": 2219796.136, "wall": 1798184895.234139, "type": "job_queued", "job": "J1731", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9822, "run": 115, "t": 2219796.2, "wall": 1798184895.234205, "type": "job_queued", "job": "J1732", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9823, "run": 115, "t": 2219796.257, "wall": 1798184895.234259, "type": "job_queued", "job": "J1733", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9824, "run": 115, "t": 2219796.299, "wall": 1798184895.2343, "type": "job_queued", "job": "J1734", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9825, "run": 115, "t": 2219796.336, "wall": 1798184895.234338, "type": "job_queued", "job": "J1735", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9826, "run": 115, "t": 2219796.396, "wall": 1798184895.234399, "type": "job_queued", "job": "J1736", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9827, "run": 115, "t": 2219796.444, "wall": 1798184895.234446, "type": "job_queued", "job": "J1737", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9828, "run": 115, "t": 2219796.479, "wall": 1798184895.2344809, "type": "job_queued", "job": "J1738", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9829, "run": 115, "t": 2219796.511, "wall": 1798184895.2345128, "type": "job_queued", "job": "J1739", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9830, "run": 115, "t": 2219796.542, "wall": 1798184895.234544, "type": "job_queued", "job": "J1740", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9831, "run": 115, "t": 2219796.573, "wall": 1798184895.234574, "type": "job_queued", "job": "J1741", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9832, "run": 115, "t": 2219796.587, "wall": 1798184895.234588, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9833, "run": 115, "t": 2219796.637, "wall": 1798184895.2346392, "type": "job_started", "job": "J1730", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9834, "run": 115, "t": 2219796.718, "wall": 1798184895.234721, "type": "job_started", "job": "J1731", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9835, "run": 115, "t": 2219796.775, "wall": 1798184895.234777, "type": "job_started", "job": "J1732", "worker": "W4", "data": {"priority": 5, "running": 3}}
+{"seq": 9836, "run": 115, "t": 2219796.823, "wall": 1798184895.234825, "type": "job_started", "job": "J1733", "worker": "W6", "data": {"priority": 5, "running": 4}}
+{"seq": 9837, "run": 115, "t": 2219796.872, "wall": 1798184895.234874, "type": "job_started", "job": "J1734", "worker": "W8", "data": {"priority": 5, "running": 5}}
+{"seq": 9838, "run": 115, "t": 2219797.333, "wall": 1798184895.235345, "type": "job_started", "job": "J1735", "worker": "W5", "data": {"priority": 5, "running": 6}}
+{"seq": 9839, "run": 115, "t": 2219797.505, "wall": 1798184895.235507, "type": "job_started", "job": "J1736", "worker": "W7", "data": {"priority": 5, "running": 7}}
+{"seq": 9840, "run": 115, "t": 2219797.568, "wall": 1798184895.23557, "type": "job_started", "job": "J1737", "worker": "W3", "data": {"priority": 5, "running": 8}}
+{"seq": 9841, "run": 115, "t": 2220047.74, "wall": 1798184895.485738, "type": "job_completed", "job": "J1730", "worker": "W1", "data": {"run_ms": 251.039}}
+{"seq": 9842, "run": 115, "t": 2220047.867, "wall": 1798184895.4858618, "type": "job_started", "job": "J1738", "worker": "W1", "data": {"priority": 5, "running": 8}}
+{"seq": 9843, "run": 115, "t": 2220048.037, "wall": 1798184895.4860349, "type": "job_completed", "job": "J1734", "worker": "W8", "data": {"run_ms": 251.093}}
+{"seq": 9844, "run": 115, "t": 2220048.09, "wall": 1798184895.486084, "type": "job_started", "job": "J1739", "worker": "W8", "data": {"priority": 5, "running": 8}}
+{"seq": 9845, "run": 115, "t": 2220048.182, "wall": 1798184895.4861782, "type": "job_completed", "job": "J1735", "worker": "W5", "data": {"run_ms": 250.828}}
+{"seq": 9846, "run": 115, "t": 2220048.238, "wall": 1798184895.486233, "type": "job_started", "job": "J1740", "worker": "W5", "data": {"priority": 5, "running": 8}}
+{"seq": 9847, "run": 115, "t": 2220048.319, "wall": 1798184895.486314, "type": "job_completed", "job": "J1736", "worker": "W7", "data": {"run_ms": 250.801}}
+{"seq": 9848, "run": 115, "t": 2220048.363, "wall": 1798184895.486357, "type": "job_started", "job": "J1741", "worker": "W7", "data": {"priority": 5, "running": 8}}
+{"seq": 9849, "run": 115, "t": 2220048.436, "wall": 1798184895.486431, "type": "job_completed", "job": "J1732", "worker": "W4", "data": {"run_ms": 251.647}}
+{"seq": 9850, "run": 115, "t": 2220048.472, "wall": 1798184895.4864671, "type": "worker_waiting", "job": null, "worker": "W4", "data": {"call": "Condition.wait()"}}
+{"seq": 9851, "run": 115, "t": 2220048.551, "wall": 1798184895.4865458, "type": "job_completed", "job": "J1733", "worker": "W6", "data": {"run_ms": 251.713}}
+{"seq": 9852, "run": 115, "t": 2220048.577, "wall": 1798184895.486572, "type": "worker_waiting", "job": null, "worker": "W6", "data": {"call": "Condition.wait()"}}
+{"seq": 9853, "run": 115, "t": 2220051.42, "wall": 1798184895.489415, "type": "job_completed", "job": "J1737", "worker": "W3", "data": {"run_ms": 253.838}}
+{"seq": 9854, "run": 115, "t": 2220051.46, "wall": 1798184895.4894552, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 9855, "run": 115, "t": 2220051.846, "wall": 1798184895.489842, "type": "job_completed", "job": "J1731", "worker": "W2", "data": {"run_ms": 255.11}}
+{"seq": 9856, "run": 115, "t": 2220051.987, "wall": 1798184895.489984, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9857, "run": 115, "t": 2220303.119, "wall": 1798184895.741108, "type": "job_completed", "job": "J1739", "worker": "W8", "data": {"run_ms": 254.979}}
+{"seq": 9858, "run": 115, "t": 2220303.2, "wall": 1798184895.741187, "type": "worker_waiting", "job": null, "worker": "W8", "data": {"call": "Condition.wait()"}}
+{"seq": 9859, "run": 115, "t": 2220303.263, "wall": 1798184895.741249, "type": "job_completed", "job": "J1738", "worker": "W1", "data": {"run_ms": 255.403}}
+{"seq": 9860, "run": 115, "t": 2220303.291, "wall": 1798184895.741277, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9861, "run": 115, "t": 2220303.745, "wall": 1798184895.741733, "type": "job_completed", "job": "J1740", "worker": "W5", "data": {"run_ms": 255.501}}
+{"seq": 9862, "run": 115, "t": 2220303.786, "wall": 1798184895.741774, "type": "worker_waiting", "job": null, "worker": "W5", "data": {"call": "Condition.wait()"}}
+{"seq": 9863, "run": 115, "t": 2220303.863, "wall": 1798184895.7418509, "type": "job_completed", "job": "J1741", "worker": "W7", "data": {"run_ms": 255.494}}
+{"seq": 9864, "run": 115, "t": 2220303.89, "wall": 1798184895.741877, "type": "worker_waiting", "job": null, "worker": "W7", "data": {"call": "Condition.wait()"}}
+{"seq": 9865, "run": 115, "t": 2220304.566, "wall": 1798184895.7425559, "type": "worker_woken", "job": null, "worker": "W4", "data": {}}
+{"seq": 9866, "run": 115, "t": 2220304.588, "wall": 1798184895.7425752, "type": "worker_exited", "job": null, "worker": "W4", "data": {}}
+{"seq": 9867, "run": 115, "t": 2220304.678, "wall": 1798184895.742668, "type": "worker_woken", "job": null, "worker": "W6", "data": {}}
+{"seq": 9868, "run": 115, "t": 2220304.7, "wall": 1798184895.742687, "type": "worker_exited", "job": null, "worker": "W6", "data": {}}
+{"seq": 9869, "run": 115, "t": 2220304.769, "wall": 1798184895.742759, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 9870, "run": 115, "t": 2220304.823, "wall": 1798184895.742814, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 9871, "run": 115, "t": 2220304.88, "wall": 1798184895.742867, "type": "worker_woken", "job": null, "worker": "W8", "data": {}}
+{"seq": 9872, "run": 115, "t": 2220304.889, "wall": 1798184895.7428749, "type": "worker_exited", "job": null, "worker": "W8", "data": {}}
+{"seq": 9873, "run": 115, "t": 2220304.934, "wall": 1798184895.742922, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9874, "run": 115, "t": 2220304.945, "wall": 1798184895.74293, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9875, "run": 115, "t": 2220304.976, "wall": 1798184895.7429628, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9876, "run": 115, "t": 2220304.99, "wall": 1798184895.742975, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9877, "run": 115, "t": 2220305.026, "wall": 1798184895.7430122, "type": "worker_woken", "job": null, "worker": "W5", "data": {}}
+{"seq": 9878, "run": 115, "t": 2220305.036, "wall": 1798184895.743021, "type": "worker_exited", "job": null, "worker": "W5", "data": {}}
+{"seq": 9879, "run": 115, "t": 2220305.067, "wall": 1798184895.743055, "type": "worker_woken", "job": null, "worker": "W7", "data": {}}
+{"seq": 9880, "run": 115, "t": 2220305.079, "wall": 1798184895.7430642, "type": "worker_exited", "job": null, "worker": "W7", "data": {}}
+{"seq": 9881, "run": 116, "t": 2220306.229, "wall": 1798184895.744221, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 8, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9882, "run": 116, "t": 2220307.088, "wall": 1798184895.745078, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9883, "run": 116, "t": 2220307.153, "wall": 1798184895.745139, "type": "job_queued", "job": "J1742", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9884, "run": 116, "t": 2220307.186, "wall": 1798184895.745172, "type": "job_queued", "job": "J1743", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9885, "run": 116, "t": 2220307.216, "wall": 1798184895.7452018, "type": "job_queued", "job": "J1744", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9886, "run": 116, "t": 2220307.244, "wall": 1798184895.7452302, "type": "job_queued", "job": "J1745", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9887, "run": 116, "t": 2220307.272, "wall": 1798184895.745258, "type": "job_queued", "job": "J1746", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9888, "run": 116, "t": 2220307.302, "wall": 1798184895.745288, "type": "job_queued", "job": "J1747", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9889, "run": 116, "t": 2220307.331, "wall": 1798184895.7453172, "type": "job_queued", "job": "J1748", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9890, "run": 116, "t": 2220307.357, "wall": 1798184895.745343, "type": "job_queued", "job": "J1749", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9891, "run": 116, "t": 2220307.382, "wall": 1798184895.745368, "type": "job_queued", "job": "J1750", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9892, "run": 116, "t": 2220307.407, "wall": 1798184895.7453928, "type": "job_queued", "job": "J1751", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9893, "run": 116, "t": 2220307.432, "wall": 1798184895.745418, "type": "job_queued", "job": "J1752", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9894, "run": 116, "t": 2220307.456, "wall": 1798184895.7454422, "type": "job_queued", "job": "J1753", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9895, "run": 116, "t": 2220307.468, "wall": 1798184895.745454, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9896, "run": 116, "t": 2220307.73, "wall": 1798184895.745717, "type": "job_started", "job": "J1742", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9897, "run": 116, "t": 2220307.798, "wall": 1798184895.745785, "type": "job_started", "job": "J1743", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9898, "run": 116, "t": 2220307.871, "wall": 1798184895.745858, "type": "job_started", "job": "J1744", "worker": "W4", "data": {"priority": 5, "running": 3}}
+{"seq": 9899, "run": 116, "t": 2220307.926, "wall": 1798184895.745913, "type": "job_started", "job": "J1745", "worker": "W6", "data": {"priority": 5, "running": 4}}
+{"seq": 9900, "run": 116, "t": 2220307.974, "wall": 1798184895.74596, "type": "job_started", "job": "J1746", "worker": "W8", "data": {"priority": 5, "running": 5}}
+{"seq": 9901, "run": 116, "t": 2220308.019, "wall": 1798184895.746005, "type": "job_started", "job": "J1747", "worker": "W3", "data": {"priority": 5, "running": 6}}
+{"seq": 9902, "run": 116, "t": 2220308.062, "wall": 1798184895.746048, "type": "job_started", "job": "J1748", "worker": "W7", "data": {"priority": 5, "running": 7}}
+{"seq": 9903, "run": 116, "t": 2220308.104, "wall": 1798184895.746091, "type": "job_started", "job": "J1749", "worker": "W5", "data": {"priority": 5, "running": 8}}
+{"seq": 9905, "run": 116, "t": 2220559.289, "wall": 1798184895.99727, "type": "job_completed", "job": "J1744", "worker": "W4", "data": {"run_ms": 251.373}}
+{"seq": 9906, "run": 116, "t": 2220559.381, "wall": 1798184895.997361, "type": "job_started", "job": "J1750", "worker": "W4", "data": {"priority": 5, "running": 8}}
+{"seq": 9907, "run": 116, "t": 2220559.467, "wall": 1798184895.9974458, "type": "job_completed", "job": "J1746", "worker": "W8", "data": {"run_ms": 251.484}}
+{"seq": 9908, "run": 116, "t": 2220559.506, "wall": 1798184895.9974852, "type": "job_started", "job": "J1751", "worker": "W8", "data": {"priority": 5, "running": 8}}
+{"seq": 9909, "run": 116, "t": 2220559.621, "wall": 1798184895.9976058, "type": "job_completed", "job": "J1742", "worker": "W1", "data": {"run_ms": 251.843}}
+{"seq": 9910, "run": 116, "t": 2220559.686, "wall": 1798184895.9976661, "type": "job_started", "job": "J1752", "worker": "W1", "data": {"priority": 5, "running": 8}}
+{"seq": 9911, "run": 116, "t": 2220559.852, "wall": 1798184895.997836, "type": "job_completed", "job": "J1748", "worker": "W7", "data": {"run_ms": 251.701}}
+{"seq": 9912, "run": 116, "t": 2220559.912, "wall": 1798184895.9978921, "type": "job_started", "job": "J1753", "worker": "W7", "data": {"priority": 5, "running": 8}}
+{"seq": 9913, "run": 116, "t": 2220562.936, "wall": 1798184896.000915, "type": "job_completed", "job": "J1743", "worker": "W2", "data": {"run_ms": 255.119}}
+{"seq": 9914, "run": 116, "t": 2220562.988, "wall": 1798184896.000968, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9915, "run": 116, "t": 2220563.059, "wall": 1798184896.001038, "type": "job_completed", "job": "J1745", "worker": "W6", "data": {"run_ms": 255.128}}
+{"seq": 9916, "run": 116, "t": 2220563.086, "wall": 1798184896.001065, "type": "worker_waiting", "job": null, "worker": "W6", "data": {"call": "Condition.wait()"}}
+{"seq": 9917, "run": 116, "t": 2220563.169, "wall": 1798184896.001149, "type": "job_completed", "job": "J1747", "worker": "W3", "data": {"run_ms": 255.133}}
+{"seq": 9918, "run": 116, "t": 2220563.198, "wall": 1798184896.001177, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 9919, "run": 116, "t": 2220563.266, "wall": 1798184896.001246, "type": "job_completed", "job": "J1749", "worker": "W5", "data": {"run_ms": 255.148}}
+{"seq": 9920, "run": 116, "t": 2220563.29, "wall": 1798184896.001269, "type": "worker_waiting", "job": null, "worker": "W5", "data": {"call": "Condition.wait()"}}
+{"seq": 9921, "run": 116, "t": 2220810.754, "wall": 1798184896.248729, "type": "job_completed", "job": "J1752", "worker": "W1", "data": {"run_ms": 251.028}}
+{"seq": 9922, "run": 116, "t": 2220810.819, "wall": 1798184896.24879, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9923, "run": 116, "t": 2220813.173, "wall": 1798184896.251144, "type": "job_completed", "job": "J1750", "worker": "W4", "data": {"run_ms": 253.794}}
+{"seq": 9924, "run": 116, "t": 2220813.202, "wall": 1798184896.251173, "type": "worker_waiting", "job": null, "worker": "W4", "data": {"call": "Condition.wait()"}}
+{"seq": 9925, "run": 116, "t": 2220813.238, "wall": 1798184896.251209, "type": "job_completed", "job": "J1751", "worker": "W8", "data": {"run_ms": 253.741}}
+{"seq": 9926, "run": 116, "t": 2220813.25, "wall": 1798184896.251221, "type": "worker_waiting", "job": null, "worker": "W8", "data": {"call": "Condition.wait()"}}
+{"seq": 9927, "run": 116, "t": 2220813.282, "wall": 1798184896.251253, "type": "job_completed", "job": "J1753", "worker": "W7", "data": {"run_ms": 253.385}}
+{"seq": 9928, "run": 116, "t": 2220813.295, "wall": 1798184896.251265, "type": "worker_waiting", "job": null, "worker": "W7", "data": {"call": "Condition.wait()"}}
+{"seq": 9929, "run": 116, "t": 2220813.741, "wall": 1798184896.251713, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 9930, "run": 116, "t": 2220813.755, "wall": 1798184896.251725, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 9931, "run": 116, "t": 2220813.815, "wall": 1798184896.251789, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 9932, "run": 116, "t": 2220813.833, "wall": 1798184896.2518048, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 9933, "run": 116, "t": 2220813.876, "wall": 1798184896.25185, "type": "worker_woken", "job": null, "worker": "W6", "data": {}}
+{"seq": 9934, "run": 116, "t": 2220813.894, "wall": 1798184896.251864, "type": "worker_exited", "job": null, "worker": "W6", "data": {}}
+{"seq": 9935, "run": 116, "t": 2220813.937, "wall": 1798184896.251909, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 9936, "run": 116, "t": 2220813.949, "wall": 1798184896.25192, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 9937, "run": 116, "t": 2220813.996, "wall": 1798184896.251968, "type": "worker_woken", "job": null, "worker": "W5", "data": {}}
+{"seq": 9938, "run": 116, "t": 2220814.008, "wall": 1798184896.251979, "type": "worker_exited", "job": null, "worker": "W5", "data": {}}
+{"seq": 9939, "run": 116, "t": 2220814.053, "wall": 1798184896.2520251, "type": "worker_woken", "job": null, "worker": "W4", "data": {}}
+{"seq": 9940, "run": 116, "t": 2220814.064, "wall": 1798184896.252034, "type": "worker_exited", "job": null, "worker": "W4", "data": {}}
+{"seq": 9941, "run": 116, "t": 2220814.116, "wall": 1798184896.252088, "type": "worker_woken", "job": null, "worker": "W8", "data": {}}
+{"seq": 9942, "run": 116, "t": 2220814.128, "wall": 1798184896.252099, "type": "worker_exited", "job": null, "worker": "W8", "data": {}}
+{"seq": 9943, "run": 116, "t": 2220814.174, "wall": 1798184896.252146, "type": "worker_woken", "job": null, "worker": "W7", "data": {}}
+{"seq": 9944, "run": 116, "t": 2220814.186, "wall": 1798184896.252157, "type": "worker_exited", "job": null, "worker": "W7", "data": {}}
+{"seq": 9945, "run": 117, "t": 2220817.462, "wall": 1798184896.255445, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 8, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T21"}}
+{"seq": 9946, "run": 117, "t": 2220818.531, "wall": 1798184896.2565088, "type": "dispatch_held", "job": null, "worker": null, "data": {}}
+{"seq": 9947, "run": 117, "t": 2220818.616, "wall": 1798184896.256587, "type": "job_queued", "job": "J1754", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 9948, "run": 117, "t": 2220818.653, "wall": 1798184896.2566242, "type": "job_queued", "job": "J1755", "worker": null, "data": {"priority": 5, "waiting": 2}}
+{"seq": 9949, "run": 117, "t": 2220818.684, "wall": 1798184896.256654, "type": "job_queued", "job": "J1756", "worker": null, "data": {"priority": 5, "waiting": 3}}
+{"seq": 9950, "run": 117, "t": 2220818.713, "wall": 1798184896.256684, "type": "job_queued", "job": "J1757", "worker": null, "data": {"priority": 5, "waiting": 4}}
+{"seq": 9951, "run": 117, "t": 2220818.742, "wall": 1798184896.256713, "type": "job_queued", "job": "J1758", "worker": null, "data": {"priority": 5, "waiting": 5}}
+{"seq": 9952, "run": 117, "t": 2220818.772, "wall": 1798184896.256742, "type": "job_queued", "job": "J1759", "worker": null, "data": {"priority": 5, "waiting": 6}}
+{"seq": 9953, "run": 117, "t": 2220818.8, "wall": 1798184896.256771, "type": "job_queued", "job": "J1760", "worker": null, "data": {"priority": 5, "waiting": 7}}
+{"seq": 9954, "run": 117, "t": 2220818.827, "wall": 1798184896.2567968, "type": "job_queued", "job": "J1761", "worker": null, "data": {"priority": 5, "waiting": 8}}
+{"seq": 9955, "run": 117, "t": 2220818.853, "wall": 1798184896.256823, "type": "job_queued", "job": "J1762", "worker": null, "data": {"priority": 5, "waiting": 9}}
+{"seq": 9956, "run": 117, "t": 2220818.878, "wall": 1798184896.2568488, "type": "job_queued", "job": "J1763", "worker": null, "data": {"priority": 5, "waiting": 10}}
+{"seq": 9957, "run": 117, "t": 2220818.904, "wall": 1798184896.256875, "type": "job_queued", "job": "J1764", "worker": null, "data": {"priority": 5, "waiting": 11}}
+{"seq": 9958, "run": 117, "t": 2220818.93, "wall": 1798184896.256901, "type": "job_queued", "job": "J1765", "worker": null, "data": {"priority": 5, "waiting": 12}}
+{"seq": 9959, "run": 117, "t": 2220818.944, "wall": 1798184896.256914, "type": "dispatch_released", "job": null, "worker": null, "data": {"waiting": 12}}
+{"seq": 9960, "run": 117, "t": 2220819.014, "wall": 1798184896.256984, "type": "job_started", "job": "J1754", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 9961, "run": 117, "t": 2220819.332, "wall": 1798184896.257304, "type": "job_started", "job": "J1755", "worker": "W2", "data": {"priority": 5, "running": 2}}
+{"seq": 9962, "run": 117, "t": 2220819.383, "wall": 1798184896.257355, "type": "job_started", "job": "J1756", "worker": "W3", "data": {"priority": 5, "running": 3}}
+{"seq": 9963, "run": 117, "t": 2220819.42, "wall": 1798184896.2573912, "type": "job_started", "job": "J1757", "worker": "W4", "data": {"priority": 5, "running": 4}}
+{"seq": 9964, "run": 117, "t": 2220819.934, "wall": 1798184896.257905, "type": "job_started", "job": "J1758", "worker": "W5", "data": {"priority": 5, "running": 5}}
+{"seq": 9965, "run": 117, "t": 2220819.966, "wall": 1798184896.2579358, "type": "job_started", "job": "J1759", "worker": "W6", "data": {"priority": 5, "running": 6}}
+{"seq": 9966, "run": 117, "t": 2220819.996, "wall": 1798184896.257966, "type": "job_started", "job": "J1760", "worker": "W7", "data": {"priority": 5, "running": 7}}
+{"seq": 9967, "run": 117, "t": 2220820.022, "wall": 1798184896.257993, "type": "job_started", "job": "J1761", "worker": "W8", "data": {"priority": 5, "running": 8}}
+{"seq": 9968, "run": 117, "t": 2221069.69, "wall": 1798184896.507657, "type": "job_completed", "job": "J1755", "worker": "W2", "data": {"run_ms": 250.299}}
+{"seq": 9969, "run": 117, "t": 2221069.798, "wall": 1798184896.507761, "type": "job_started", "job": "J1762", "worker": "W2", "data": {"priority": 5, "running": 8}}
+{"seq": 9970, "run": 117, "t": 2221074.116, "wall": 1798184896.512079, "type": "job_completed", "job": "J1754", "worker": "W1", "data": {"run_ms": 255.089}}
+{"seq": 9971, "run": 117, "t": 2221074.173, "wall": 1798184896.512137, "type": "job_started", "job": "J1763", "worker": "W1", "data": {"priority": 5, "running": 8}}
+{"seq": 9972, "run": 117, "t": 2221074.463, "wall": 1798184896.512426, "type": "job_completed", "job": "J1757", "worker": "W4", "data": {"run_ms": 255.035}}
+{"seq": 9973, "run": 117, "t": 2221074.498, "wall": 1798184896.512461, "type": "job_started", "job": "J1764", "worker": "W4", "data": {"priority": 5, "running": 8}}
+{"seq": 9974, "run": 117, "t": 2221074.918, "wall": 1798184896.512882, "type": "job_completed", "job": "J1758", "worker": "W5", "data": {"run_ms": 255.425}}
+{"seq": 9975, "run": 117, "t": 2221074.954, "wall": 1798184896.512917, "type": "job_started", "job": "J1765", "worker": "W5", "data": {"priority": 5, "running": 8}}
+{"seq": 9976, "run": 117, "t": 2221074.999, "wall": 1798184896.512962, "type": "job_completed", "job": "J1759", "worker": "W6", "data": {"run_ms": 255.028}}
+{"seq": 9977, "run": 117, "t": 2221075.016, "wall": 1798184896.512979, "type": "worker_waiting", "job": null, "worker": "W6", "data": {"call": "Condition.wait()"}}
+{"seq": 9978, "run": 117, "t": 2221075.063, "wall": 1798184896.513026, "type": "job_completed", "job": "J1760", "worker": "W7", "data": {"run_ms": 255.061}}
+{"seq": 9979, "run": 117, "t": 2221075.104, "wall": 1798184896.51307, "type": "worker_waiting", "job": null, "worker": "W7", "data": {"call": "Condition.wait()"}}
+{"seq": 9980, "run": 117, "t": 2221075.157, "wall": 1798184896.51312, "type": "job_completed", "job": "J1761", "worker": "W8", "data": {"run_ms": 255.127}}
+{"seq": 9981, "run": 117, "t": 2221075.172, "wall": 1798184896.5131352, "type": "worker_waiting", "job": null, "worker": "W8", "data": {"call": "Condition.wait()"}}
+{"seq": 9982, "run": 117, "t": 2221075.208, "wall": 1798184896.513171, "type": "job_completed", "job": "J1756", "worker": "W3", "data": {"run_ms": 255.827}}
+{"seq": 9983, "run": 117, "t": 2221075.223, "wall": 1798184896.513186, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 9984, "run": 117, "t": 2221324.149, "wall": 1798184896.7621062, "type": "job_completed", "job": "J1762", "worker": "W2", "data": {"run_ms": 254.308}}
+{"seq": 9985, "run": 117, "t": 2221324.23, "wall": 1798184896.7621849, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 9986, "run": 117, "t": 2221329.26, "wall": 1798184896.7672162, "type": "job_completed", "job": "J1763", "worker": "W1", "data": {"run_ms": 255.077}}
+{"seq": 9987, "run": 117, "t": 2221329.287, "wall": 1798184896.767242, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 9988, "run": 117, "t": 2221329.328, "wall": 1798184896.767283, "type": "job_completed", "job": "J1765", "worker": "W5", "data": {"run_ms": 254.372}}
+{"seq": 9989, "run": 117, "t": 2221329.345, "wall": 1798184896.7673001, "type": "worker_waiting", "job": null, "worker": "W5", "data": {"call": "Condition.wait()"}}
+{"seq": 9990, "run": 117, "t": 2221329.563, "wall": 1798184896.767518, "type": "job_completed", "job": "J1764", "worker": "W4", "data": {"run_ms": 255.067}}
+{"seq": 9991, "run": 117, "t": 2221329.581, "wall": 1798184896.7675362, "type": "worker_waiting", "job": null, "worker": "W4", "data": {"call": "Condition.wait()"}}
+{"seq": 9992, "run": 117, "t": 2221329.964, "wall": 1798184896.76792, "type": "test_verdict", "job": null, "worker": null, "data": {"test": "T21", "result": "pass"}}

@@ -1,0 +1,249 @@
+{"seq": 1, "t": 1822.620012, "event": "run_started", "run": "T13", "workers": 3, "capacity": 100, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 1822.621503, "event": "dispatch_paused"}
+{"seq": 3, "t": 1822.621765, "event": "queued", "job": "J0001", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 4, "t": 1822.621926, "event": "queued", "job": "J0002", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 5, "t": 1822.622034, "event": "worker_blocked", "worker": 1}
+{"seq": 6, "t": 1822.622438, "event": "worker_blocked", "worker": 2}
+{"seq": 7, "t": 1822.622558, "event": "worker_blocked", "worker": 3}
+{"seq": 8, "t": 1822.622646, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 9, "t": 1822.622775, "event": "worker_woke", "worker": 2}
+{"seq": 10, "t": 1822.622908, "event": "dispatched", "job": "J0001", "worker": 2, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 11, "t": 1822.623082, "event": "locks_requested", "job": "J0001", "requested": ["A", "B"]}
+{"seq": 12, "t": 1822.623225, "event": "lock_acquired", "job": "J0001", "lock": "A"}
+{"seq": 13, "t": 1822.623312, "event": "lock_acquired", "job": "J0001", "lock": "B"}
+{"seq": 14, "t": 1822.623394, "event": "worker_woke", "worker": 3}
+{"seq": 15, "t": 1822.623471, "event": "dispatched", "job": "J0002", "worker": 3, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 16, "t": 1822.623542, "event": "locks_requested", "job": "J0002", "requested": ["B", "A"]}
+{"seq": 17, "t": 1822.623627, "event": "worker_woke", "worker": 1}
+{"seq": 18, "t": 1822.623679, "event": "worker_blocked", "worker": 1}
+{"seq": 19, "t": 1822.674432, "event": "lock_released", "job": "J0001", "lock": "B"}
+{"seq": 20, "t": 1822.674535, "event": "lock_released", "job": "J0001", "lock": "A"}
+{"seq": 21, "t": 1822.67461, "event": "completed", "job": "J0001", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 22, "t": 1822.674702, "event": "worker_blocked", "worker": 2}
+{"seq": 23, "t": 1822.674766, "event": "lock_acquired", "job": "J0002", "lock": "A"}
+{"seq": 24, "t": 1822.6748, "event": "lock_acquired", "job": "J0002", "lock": "B"}
+{"seq": 25, "t": 1822.727414, "event": "lock_released", "job": "J0002", "lock": "B"}
+{"seq": 26, "t": 1822.727528, "event": "lock_released", "job": "J0002", "lock": "A"}
+{"seq": 27, "t": 1822.727709, "event": "completed", "job": "J0002", "worker": 3, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 28, "t": 1822.727838, "event": "worker_blocked", "worker": 3}
+{"seq": 29, "t": 1822.727985, "event": "dispatch_paused"}
+{"seq": 30, "t": 1822.728126, "event": "queued", "job": "J0003", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 31, "t": 1822.728231, "event": "queued", "job": "J0004", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 32, "t": 1822.728279, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 33, "t": 1822.728411, "event": "worker_woke", "worker": 2}
+{"seq": 34, "t": 1822.728469, "event": "dispatched", "job": "J0003", "worker": 2, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 35, "t": 1822.728554, "event": "locks_requested", "job": "J0003", "requested": ["A", "B"]}
+{"seq": 36, "t": 1822.72859, "event": "lock_acquired", "job": "J0003", "lock": "A"}
+{"seq": 37, "t": 1822.728616, "event": "lock_acquired", "job": "J0003", "lock": "B"}
+{"seq": 38, "t": 1822.728697, "event": "worker_woke", "worker": 3}
+{"seq": 39, "t": 1822.728726, "event": "dispatched", "job": "J0004", "worker": 3, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 40, "t": 1822.728768, "event": "locks_requested", "job": "J0004", "requested": ["B", "A"]}
+{"seq": 41, "t": 1822.729059, "event": "worker_woke", "worker": 1}
+{"seq": 42, "t": 1822.729875, "event": "worker_blocked", "worker": 1}
+{"seq": 43, "t": 1822.779209, "event": "lock_released", "job": "J0003", "lock": "B"}
+{"seq": 44, "t": 1822.779441, "event": "lock_released", "job": "J0003", "lock": "A"}
+{"seq": 45, "t": 1822.779627, "event": "completed", "job": "J0003", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 46, "t": 1822.779781, "event": "worker_blocked", "worker": 2}
+{"seq": 47, "t": 1822.779898, "event": "lock_acquired", "job": "J0004", "lock": "A"}
+{"seq": 48, "t": 1822.779926, "event": "lock_acquired", "job": "J0004", "lock": "B"}
+{"seq": 49, "t": 1822.830048, "event": "lock_released", "job": "J0004", "lock": "B"}
+{"seq": 50, "t": 1822.830142, "event": "lock_released", "job": "J0004", "lock": "A"}
+{"seq": 51, "t": 1822.830186, "event": "completed", "job": "J0004", "worker": 3, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 52, "t": 1822.830226, "event": "worker_blocked", "worker": 3}
+{"seq": 53, "t": 1822.830312, "event": "dispatch_paused"}
+{"seq": 54, "t": 1822.830438, "event": "queued", "job": "J0005", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 55, "t": 1822.830502, "event": "queued", "job": "J0006", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 56, "t": 1822.830541, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 57, "t": 1822.830639, "event": "worker_woke", "worker": 1}
+{"seq": 58, "t": 1822.830716, "event": "dispatched", "job": "J0005", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 59, "t": 1822.830785, "event": "locks_requested", "job": "J0005", "requested": ["A", "B"]}
+{"seq": 60, "t": 1822.830831, "event": "lock_acquired", "job": "J0005", "lock": "A"}
+{"seq": 61, "t": 1822.830858, "event": "lock_acquired", "job": "J0005", "lock": "B"}
+{"seq": 62, "t": 1822.830928, "event": "worker_woke", "worker": 2}
+{"seq": 63, "t": 1822.830962, "event": "dispatched", "job": "J0006", "worker": 2, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 64, "t": 1822.830996, "event": "locks_requested", "job": "J0006", "requested": ["B", "A"]}
+{"seq": 65, "t": 1822.831033, "event": "worker_woke", "worker": 3}
+{"seq": 66, "t": 1822.83107, "event": "worker_blocked", "worker": 3}
+{"seq": 67, "t": 1822.881026, "event": "lock_released", "job": "J0005", "lock": "B"}
+{"seq": 68, "t": 1822.881243, "event": "lock_released", "job": "J0005", "lock": "A"}
+{"seq": 69, "t": 1822.881449, "event": "completed", "job": "J0005", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 70, "t": 1822.881484, "event": "worker_blocked", "worker": 1}
+{"seq": 71, "t": 1822.881615, "event": "lock_acquired", "job": "J0006", "lock": "A"}
+{"seq": 72, "t": 1822.881778, "event": "lock_acquired", "job": "J0006", "lock": "B"}
+{"seq": 73, "t": 1822.932103, "event": "lock_released", "job": "J0006", "lock": "B"}
+{"seq": 74, "t": 1822.932314, "event": "lock_released", "job": "J0006", "lock": "A"}
+{"seq": 75, "t": 1822.932434, "event": "completed", "job": "J0006", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 76, "t": 1822.932545, "event": "worker_blocked", "worker": 2}
+{"seq": 77, "t": 1822.932699, "event": "dispatch_paused"}
+{"seq": 78, "t": 1822.932828, "event": "queued", "job": "J0007", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 79, "t": 1822.932875, "event": "queued", "job": "J0008", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 80, "t": 1822.932903, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 81, "t": 1822.933035, "event": "worker_woke", "worker": 1}
+{"seq": 82, "t": 1822.933137, "event": "dispatched", "job": "J0007", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 83, "t": 1822.933199, "event": "locks_requested", "job": "J0007", "requested": ["A", "B"]}
+{"seq": 84, "t": 1822.933249, "event": "lock_acquired", "job": "J0007", "lock": "A"}
+{"seq": 85, "t": 1822.933319, "event": "lock_acquired", "job": "J0007", "lock": "B"}
+{"seq": 86, "t": 1822.933364, "event": "worker_woke", "worker": 2}
+{"seq": 87, "t": 1822.933387, "event": "dispatched", "job": "J0008", "worker": 2, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 88, "t": 1822.933418, "event": "locks_requested", "job": "J0008", "requested": ["B", "A"]}
+{"seq": 89, "t": 1822.933457, "event": "worker_woke", "worker": 3}
+{"seq": 90, "t": 1822.933473, "event": "worker_blocked", "worker": 3}
+{"seq": 91, "t": 1822.983951, "event": "lock_released", "job": "J0007", "lock": "B"}
+{"seq": 92, "t": 1822.984132, "event": "lock_released", "job": "J0007", "lock": "A"}
+{"seq": 93, "t": 1822.984248, "event": "completed", "job": "J0007", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 94, "t": 1822.984322, "event": "worker_blocked", "worker": 1}
+{"seq": 95, "t": 1822.984447, "event": "lock_acquired", "job": "J0008", "lock": "A"}
+{"seq": 96, "t": 1822.984581, "event": "lock_acquired", "job": "J0008", "lock": "B"}
+{"seq": 97, "t": 1823.058514, "event": "lock_released", "job": "J0008", "lock": "B"}
+{"seq": 98, "t": 1823.058636, "event": "lock_released", "job": "J0008", "lock": "A"}
+{"seq": 99, "t": 1823.058681, "event": "completed", "job": "J0008", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 100, "t": 1823.058717, "event": "worker_blocked", "worker": 2}
+{"seq": 101, "t": 1823.072934, "event": "dispatch_paused"}
+{"seq": 102, "t": 1823.073155, "event": "queued", "job": "J0009", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 103, "t": 1823.073233, "event": "queued", "job": "J0010", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 104, "t": 1823.073345, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 105, "t": 1823.073459, "event": "worker_woke", "worker": 1}
+{"seq": 106, "t": 1823.073567, "event": "dispatched", "job": "J0009", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 107, "t": 1823.073661, "event": "locks_requested", "job": "J0009", "requested": ["A", "B"]}
+{"seq": 108, "t": 1823.073713, "event": "lock_acquired", "job": "J0009", "lock": "A"}
+{"seq": 109, "t": 1823.073737, "event": "lock_acquired", "job": "J0009", "lock": "B"}
+{"seq": 110, "t": 1823.073791, "event": "worker_woke", "worker": 3}
+{"seq": 111, "t": 1823.073837, "event": "dispatched", "job": "J0010", "worker": 3, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 112, "t": 1823.073876, "event": "locks_requested", "job": "J0010", "requested": ["B", "A"]}
+{"seq": 113, "t": 1823.073938, "event": "worker_woke", "worker": 2}
+{"seq": 114, "t": 1823.073989, "event": "worker_blocked", "worker": 2}
+{"seq": 115, "t": 1823.127428, "event": "lock_released", "job": "J0009", "lock": "B"}
+{"seq": 116, "t": 1823.127559, "event": "lock_released", "job": "J0009", "lock": "A"}
+{"seq": 117, "t": 1823.127618, "event": "completed", "job": "J0009", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 118, "t": 1823.127668, "event": "worker_blocked", "worker": 1}
+{"seq": 119, "t": 1823.127811, "event": "lock_acquired", "job": "J0010", "lock": "A"}
+{"seq": 120, "t": 1823.127923, "event": "lock_acquired", "job": "J0010", "lock": "B"}
+{"seq": 121, "t": 1823.178394, "event": "lock_released", "job": "J0010", "lock": "B"}
+{"seq": 122, "t": 1823.178496, "event": "lock_released", "job": "J0010", "lock": "A"}
+{"seq": 123, "t": 1823.178545, "event": "completed", "job": "J0010", "worker": 3, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 124, "t": 1823.17859, "event": "worker_blocked", "worker": 3}
+{"seq": 125, "t": 1823.178658, "event": "dispatch_paused"}
+{"seq": 126, "t": 1823.178753, "event": "queued", "job": "J0011", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 127, "t": 1823.178826, "event": "queued", "job": "J0012", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 128, "t": 1823.178879, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 129, "t": 1823.178959, "event": "worker_woke", "worker": 1}
+{"seq": 130, "t": 1823.179019, "event": "dispatched", "job": "J0011", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 131, "t": 1823.179066, "event": "locks_requested", "job": "J0011", "requested": ["A", "B"]}
+{"seq": 132, "t": 1823.179141, "event": "lock_acquired", "job": "J0011", "lock": "A"}
+{"seq": 133, "t": 1823.179187, "event": "lock_acquired", "job": "J0011", "lock": "B"}
+{"seq": 134, "t": 1823.17923, "event": "worker_woke", "worker": 2}
+{"seq": 135, "t": 1823.179275, "event": "dispatched", "job": "J0012", "worker": 2, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 136, "t": 1823.179325, "event": "locks_requested", "job": "J0012", "requested": ["B", "A"]}
+{"seq": 137, "t": 1823.179382, "event": "worker_woke", "worker": 3}
+{"seq": 138, "t": 1823.179471, "event": "worker_blocked", "worker": 3}
+{"seq": 139, "t": 1823.229493, "event": "lock_released", "job": "J0011", "lock": "B"}
+{"seq": 140, "t": 1823.229663, "event": "lock_released", "job": "J0011", "lock": "A"}
+{"seq": 141, "t": 1823.229776, "event": "completed", "job": "J0011", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 142, "t": 1823.229849, "event": "worker_blocked", "worker": 1}
+{"seq": 143, "t": 1823.229947, "event": "lock_acquired", "job": "J0012", "lock": "A"}
+{"seq": 144, "t": 1823.230094, "event": "lock_acquired", "job": "J0012", "lock": "B"}
+{"seq": 145, "t": 1823.2804, "event": "lock_released", "job": "J0012", "lock": "B"}
+{"seq": 146, "t": 1823.2805, "event": "lock_released", "job": "J0012", "lock": "A"}
+{"seq": 147, "t": 1823.280552, "event": "completed", "job": "J0012", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 148, "t": 1823.280595, "event": "worker_blocked", "worker": 2}
+{"seq": 149, "t": 1823.280653, "event": "dispatch_paused"}
+{"seq": 150, "t": 1823.280766, "event": "queued", "job": "J0013", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 151, "t": 1823.280832, "event": "queued", "job": "J0014", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 152, "t": 1823.280896, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 153, "t": 1823.280961, "event": "worker_woke", "worker": 3}
+{"seq": 154, "t": 1823.281006, "event": "dispatched", "job": "J0013", "worker": 3, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 155, "t": 1823.281046, "event": "locks_requested", "job": "J0013", "requested": ["A", "B"]}
+{"seq": 156, "t": 1823.281071, "event": "lock_acquired", "job": "J0013", "lock": "A"}
+{"seq": 157, "t": 1823.281091, "event": "lock_acquired", "job": "J0013", "lock": "B"}
+{"seq": 158, "t": 1823.281195, "event": "worker_woke", "worker": 1}
+{"seq": 159, "t": 1823.281229, "event": "dispatched", "job": "J0014", "worker": 1, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 160, "t": 1823.281258, "event": "locks_requested", "job": "J0014", "requested": ["B", "A"]}
+{"seq": 161, "t": 1823.281356, "event": "worker_woke", "worker": 2}
+{"seq": 162, "t": 1823.281391, "event": "worker_blocked", "worker": 2}
+{"seq": 163, "t": 1823.331531, "event": "lock_released", "job": "J0013", "lock": "B"}
+{"seq": 164, "t": 1823.331698, "event": "lock_released", "job": "J0013", "lock": "A"}
+{"seq": 165, "t": 1823.331809, "event": "completed", "job": "J0013", "worker": 3, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 166, "t": 1823.331863, "event": "worker_blocked", "worker": 3}
+{"seq": 167, "t": 1823.332001, "event": "lock_acquired", "job": "J0014", "lock": "A"}
+{"seq": 168, "t": 1823.332114, "event": "lock_acquired", "job": "J0014", "lock": "B"}
+{"seq": 169, "t": 1823.382559, "event": "lock_released", "job": "J0014", "lock": "B"}
+{"seq": 170, "t": 1823.38267, "event": "lock_released", "job": "J0014", "lock": "A"}
+{"seq": 171, "t": 1823.382732, "event": "completed", "job": "J0014", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 172, "t": 1823.382785, "event": "worker_blocked", "worker": 1}
+{"seq": 173, "t": 1823.382827, "event": "dispatch_paused"}
+{"seq": 174, "t": 1823.382895, "event": "queued", "job": "J0015", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 175, "t": 1823.382938, "event": "queued", "job": "J0016", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 176, "t": 1823.382962, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 177, "t": 1823.382994, "event": "worker_woke", "worker": 1}
+{"seq": 178, "t": 1823.383091, "event": "dispatched", "job": "J0015", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 179, "t": 1823.383137, "event": "locks_requested", "job": "J0015", "requested": ["A", "B"]}
+{"seq": 180, "t": 1823.383155, "event": "lock_acquired", "job": "J0015", "lock": "A"}
+{"seq": 181, "t": 1823.383257, "event": "lock_acquired", "job": "J0015", "lock": "B"}
+{"seq": 182, "t": 1823.383293, "event": "worker_woke", "worker": 3}
+{"seq": 183, "t": 1823.383458, "event": "dispatched", "job": "J0016", "worker": 3, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 184, "t": 1823.383523, "event": "locks_requested", "job": "J0016", "requested": ["B", "A"]}
+{"seq": 185, "t": 1823.383572, "event": "worker_woke", "worker": 2}
+{"seq": 186, "t": 1823.3836, "event": "worker_blocked", "worker": 2}
+{"seq": 187, "t": 1823.433768, "event": "lock_released", "job": "J0015", "lock": "B"}
+{"seq": 188, "t": 1823.433846, "event": "lock_released", "job": "J0015", "lock": "A"}
+{"seq": 189, "t": 1823.433917, "event": "completed", "job": "J0015", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 190, "t": 1823.433951, "event": "worker_blocked", "worker": 1}
+{"seq": 191, "t": 1823.433997, "event": "lock_acquired", "job": "J0016", "lock": "A"}
+{"seq": 192, "t": 1823.434014, "event": "lock_acquired", "job": "J0016", "lock": "B"}
+{"seq": 193, "t": 1823.484247, "event": "lock_released", "job": "J0016", "lock": "B"}
+{"seq": 194, "t": 1823.484335, "event": "lock_released", "job": "J0016", "lock": "A"}
+{"seq": 195, "t": 1823.484378, "event": "completed", "job": "J0016", "worker": 3, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 196, "t": 1823.484416, "event": "worker_blocked", "worker": 3}
+{"seq": 197, "t": 1823.48448, "event": "dispatch_paused"}
+{"seq": 198, "t": 1823.484559, "event": "queued", "job": "J0017", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 199, "t": 1823.48461, "event": "queued", "job": "J0018", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 200, "t": 1823.484673, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 201, "t": 1823.484765, "event": "worker_woke", "worker": 1}
+{"seq": 202, "t": 1823.484889, "event": "dispatched", "job": "J0017", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 203, "t": 1823.484931, "event": "locks_requested", "job": "J0017", "requested": ["A", "B"]}
+{"seq": 204, "t": 1823.484954, "event": "lock_acquired", "job": "J0017", "lock": "A"}
+{"seq": 205, "t": 1823.485002, "event": "lock_acquired", "job": "J0017", "lock": "B"}
+{"seq": 206, "t": 1823.485091, "event": "worker_woke", "worker": 2}
+{"seq": 207, "t": 1823.485136, "event": "dispatched", "job": "J0018", "worker": 2, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 208, "t": 1823.485192, "event": "locks_requested", "job": "J0018", "requested": ["B", "A"]}
+{"seq": 209, "t": 1823.48526, "event": "worker_woke", "worker": 3}
+{"seq": 210, "t": 1823.485293, "event": "worker_blocked", "worker": 3}
+{"seq": 211, "t": 1823.535786, "event": "lock_released", "job": "J0017", "lock": "B"}
+{"seq": 212, "t": 1823.535902, "event": "lock_released", "job": "J0017", "lock": "A"}
+{"seq": 213, "t": 1823.535988, "event": "completed", "job": "J0017", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 214, "t": 1823.536061, "event": "worker_blocked", "worker": 1}
+{"seq": 215, "t": 1823.53615, "event": "lock_acquired", "job": "J0018", "lock": "A"}
+{"seq": 216, "t": 1823.536187, "event": "lock_acquired", "job": "J0018", "lock": "B"}
+{"seq": 217, "t": 1823.586779, "event": "lock_released", "job": "J0018", "lock": "B"}
+{"seq": 218, "t": 1823.586918, "event": "lock_released", "job": "J0018", "lock": "A"}
+{"seq": 219, "t": 1823.58698, "event": "completed", "job": "J0018", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 220, "t": 1823.587045, "event": "worker_blocked", "worker": 2}
+{"seq": 221, "t": 1823.587146, "event": "dispatch_paused"}
+{"seq": 222, "t": 1823.587268, "event": "queued", "job": "J0019", "type": "wait", "params": {"ms": 50, "locks": ["A", "B"]}, "priority": 0, "client_tag": "A then B", "queued": 1, "running": 0}
+{"seq": 223, "t": 1823.587367, "event": "queued", "job": "J0020", "type": "wait", "params": {"ms": 50, "locks": ["B", "A"]}, "priority": 0, "client_tag": "B then A", "queued": 2, "running": 0}
+{"seq": 224, "t": 1823.587439, "event": "dispatch_released", "queued": 2, "running": 0}
+{"seq": 225, "t": 1823.587533, "event": "worker_woke", "worker": 1}
+{"seq": 226, "t": 1823.587594, "event": "dispatched", "job": "J0019", "worker": 1, "priority": 0, "client_tag": "A then B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 227, "t": 1823.587664, "event": "locks_requested", "job": "J0019", "requested": ["A", "B"]}
+{"seq": 228, "t": 1823.587711, "event": "lock_acquired", "job": "J0019", "lock": "A"}
+{"seq": 229, "t": 1823.58776, "event": "lock_acquired", "job": "J0019", "lock": "B"}
+{"seq": 230, "t": 1823.587843, "event": "worker_woke", "worker": 2}
+{"seq": 231, "t": 1823.587896, "event": "dispatched", "job": "J0020", "worker": 2, "priority": 0, "client_tag": "B then A", "policy": "fcfs", "queued": 0, "running": 2}
+{"seq": 232, "t": 1823.587957, "event": "locks_requested", "job": "J0020", "requested": ["B", "A"]}
+{"seq": 233, "t": 1823.58802, "event": "worker_woke", "worker": 3}
+{"seq": 234, "t": 1823.588087, "event": "worker_blocked", "worker": 3}
+{"seq": 235, "t": 1823.638065, "event": "lock_released", "job": "J0019", "lock": "B"}
+{"seq": 236, "t": 1823.638198, "event": "lock_released", "job": "J0019", "lock": "A"}
+{"seq": 237, "t": 1823.638291, "event": "completed", "job": "J0019", "worker": 1, "result": "waited 50 ms", "error": null, "queued": 0, "running": 1}
+{"seq": 238, "t": 1823.638363, "event": "worker_blocked", "worker": 1}
+{"seq": 239, "t": 1823.638463, "event": "lock_acquired", "job": "J0020", "lock": "A"}
+{"seq": 240, "t": 1823.638501, "event": "lock_acquired", "job": "J0020", "lock": "B"}
+{"seq": 241, "t": 1823.689013, "event": "lock_released", "job": "J0020", "lock": "B"}
+{"seq": 242, "t": 1823.689163, "event": "lock_released", "job": "J0020", "lock": "A"}
+{"seq": 243, "t": 1823.689228, "event": "completed", "job": "J0020", "worker": 2, "result": "waited 50 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 244, "t": 1823.689312, "event": "worker_blocked", "worker": 2}
+{"seq": 245, "t": 1823.691129, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 246, "t": 1823.691341, "event": "worker_woke", "worker": 1}
+{"seq": 247, "t": 1823.691794, "event": "worker_woke", "worker": 2}
+{"seq": 248, "t": 1823.692133, "event": "worker_woke", "worker": 3}
+{"seq": 249, "t": 1823.692489, "event": "stopped", "workers_joined": 3, "queued": 0, "running": 0}

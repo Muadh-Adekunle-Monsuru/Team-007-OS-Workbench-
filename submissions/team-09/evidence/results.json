@@ -1,0 +1,2395 @@
+{
+  "environment": {
+    "python": "3.13.3",
+    "system": "Windows",
+    "logical_cpus": 8
+  },
+  "totals": {
+    "passed": 25,
+    "failed": 0,
+    "not_run": 0
+  },
+  "tests": [
+    {
+      "test_id": "T01",
+      "title": "Follow one job",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Submit W(250).",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "1 x W(250)",
+      "expected": "One ID passes through Queued and Running to Completed. Timestamps are ordered.",
+      "observed": {
+        "job": "T01-0002-J001",
+        "states": [
+          "queued",
+          "running",
+          "completed"
+        ],
+        "t_ms": [
+          0.395,
+          0.475,
+          250.906
+        ]
+      },
+      "checks": [
+        {
+          "name": "States are queued, running, completed",
+          "ok": true,
+          "detail": "['queued', 'running', 'completed']"
+        },
+        {
+          "name": "Timestamps are ordered",
+          "ok": true,
+          "detail": "[0.395, 0.475, 250.906]"
+        },
+        {
+          "name": "The job really waited 250 ms",
+          "ok": true,
+          "detail": "250.4 ms"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T01-0002#1-13",
+      "duration_s": 0.25,
+      "finished_utc": "2026-12-25T07:35:55+00:00"
+    },
+    {
+      "test_id": "T02",
+      "title": "Reject bad input",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Submit W(-1), then W(100).",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "W(-1), W(100)",
+      "expected": "Reject the negative value with a reason. Only the valid job enters the queue and completes.",
+      "observed": {
+        "rejection": "ms must be between 0 and 60000, got -1",
+        "queued": [
+          "T02-0003-J001"
+        ],
+        "completed": [
+          "T02-0003-J001"
+        ]
+      },
+      "checks": [
+        {
+          "name": "The negative wait is rejected with a reason",
+          "ok": true,
+          "detail": "ms must be between 0 and 60000, got -1"
+        },
+        {
+          "name": "Only the valid job was queued",
+          "ok": true,
+          "detail": "['T02-0003-J001']"
+        },
+        {
+          "name": "The valid job completed",
+          "ok": true,
+          "detail": "['T02-0003-J001']"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T02-0003#1-14",
+      "duration_s": 0.1,
+      "finished_utc": "2026-12-25T07:35:55+00:00"
+    },
+    {
+      "test_id": "T03",
+      "title": "Twenty distinct jobs",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Submit 20 jobs of type W(50).",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "20 x W(50)",
+      "expected": "All 20 accepted IDs are distinct and each has one terminal record.",
+      "observed": {
+        "accepted": 20,
+        "distinct_ids": 20,
+        "terminal_records": 20
+      },
+      "checks": [
+        {
+          "name": "20 distinct IDs",
+          "ok": true,
+          "detail": "20"
+        },
+        {
+          "name": "One terminal record each",
+          "ok": true,
+          "detail": "20 terminal records"
+        },
+        {
+          "name": "Every job has a clean history",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T03-0004#1-70",
+      "duration_s": 1.01,
+      "finished_utc": "2026-12-25T07:35:56+00:00"
+    },
+    {
+      "test_id": "T04",
+      "title": "One worker, no overlap",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Run six W(300) jobs on one worker.",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "6 x W(300)",
+      "expected": "All six finish. Peak running count is 1 and no execution intervals overlap.",
+      "observed": {
+        "completed": 6,
+        "peak_running": 1,
+        "elapsed_s": 1.8037
+      },
+      "checks": [
+        {
+          "name": "All six finished",
+          "ok": true,
+          "detail": "6"
+        },
+        {
+          "name": "Peak running count is 1",
+          "ok": true,
+          "detail": "1"
+        },
+        {
+          "name": "No execution intervals overlap",
+          "ok": true,
+          "detail": "compared start and finish times"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T04-0005#1-28",
+      "duration_s": 1.81,
+      "finished_utc": "2026-12-25T07:35:58+00:00"
+    },
+    {
+      "test_id": "T05",
+      "title": "Three workers overlap",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Run six W(300) jobs on three workers.",
+      "settings": {
+        "workers": 3,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "6 x W(300)",
+      "expected": "Peak running count reaches 3 and never exceeds it. All six finish.",
+      "observed": {
+        "completed": 6,
+        "peak_running": 3,
+        "workers": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "elapsed_s": 0.6013
+      },
+      "checks": [
+        {
+          "name": "Peak running count is exactly 3",
+          "ok": true,
+          "detail": "3"
+        },
+        {
+          "name": "All six finished",
+          "ok": true,
+          "detail": "6"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T05-0006#1-40",
+      "duration_s": 0.61,
+      "finished_utc": "2026-12-25T07:35:59+00:00"
+    },
+    {
+      "test_id": "T06",
+      "title": "Queue full",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Set capacity to 2. Hold one running job, then submit three more waits.",
+      "settings": {
+        "workers": 1,
+        "capacity": 2,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "A = held W(100), then B, C, D = W(100)",
+      "expected": "Two jobs queue. Reject the third with a queue-full reason. Release the gate and finish all three accepted jobs.",
+      "observed": {
+        "queued": 2,
+        "rejection": "queue full: 2 of 2 slots taken",
+        "completed": 3
+      },
+      "checks": [
+        {
+          "name": "B and C are queued",
+          "ok": true,
+          "detail": "2 waiting"
+        },
+        {
+          "name": "D is rejected because the queue is full",
+          "ok": true,
+          "detail": "queue full: 2 of 2 slots taken"
+        },
+        {
+          "name": "A, B and C all completed",
+          "ok": true,
+          "detail": "3 completed"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T06-0007#1-22",
+      "duration_s": 0.3,
+      "finished_utc": "2026-12-25T07:35:59+00:00"
+    },
+    {
+      "test_id": "T07",
+      "title": "Idle workers block",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Leave the pool idle for 3 seconds, then submit W(100).",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "3 s idle, then W(100)",
+      "expected": "Show a blocking wait in the trace or debugger and a wake-up on arrival. No polling loop.",
+      "observed": {
+        "idle_ms": 3000,
+        "wakeups_while_idle": 0,
+        "process_cpu_s_while_idle": 0.0,
+        "blocked_in": "threading.py:wait",
+        "wakeup_delay_ms": 0.054
+      },
+      "checks": [
+        {
+          "name": "The worker is blocked inside Condition.wait",
+          "ok": true,
+          "detail": "engine.py:_worker > threading.py:wait"
+        },
+        {
+          "name": "No wake-up during 3 idle seconds",
+          "ok": true,
+          "detail": "0 wake-ups"
+        },
+        {
+          "name": "The arrival woke the worker",
+          "ok": true,
+          "detail": "0.05 ms after the job was queued"
+        },
+        {
+          "name": "The job completed",
+          "ok": true,
+          "detail": "T07-0008-J001"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T07-0008#1-13",
+      "duration_s": 3.1,
+      "finished_utc": "2026-12-25T07:36:02+00:00"
+    },
+    {
+      "test_id": "T08",
+      "title": "Two clients at once",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Use 100 slots. Two clients each send 50 tagged W(10) jobs concurrently.",
+      "settings": {
+        "workers": 1,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "2 HTTP clients x 50 tagged W(10)",
+      "expected": "Match all 100 distinct client tags to 100 completions. No job is lost or executed twice.",
+      "observed": {
+        "accepted": 100,
+        "distinct_tags_completed": 100,
+        "starts": 100,
+        "client_switches_in_arrival_order": 73
+      },
+      "checks": [
+        {
+          "name": "100 requests were accepted",
+          "ok": true,
+          "detail": "100"
+        },
+        {
+          "name": "Completed tags match the sent tags",
+          "ok": true,
+          "detail": "100 of 100 matched"
+        },
+        {
+          "name": "No job ran twice",
+          "ok": true,
+          "detail": "100 starts, 100 distinct"
+        },
+        {
+          "name": "The clients really overlapped",
+          "ok": true,
+          "detail": "arrivals switched client 73 times"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T08-0009#1-310",
+      "duration_s": 1.13,
+      "finished_utc": "2026-12-25T07:36:03+00:00"
+    },
+    {
+      "test_id": "T09",
+      "title": "First come, first served",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Hold dispatch. Queue A, B, C in order with priorities 3, 1, 2. Release.",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "A(3), B(1), C(2), each W(100)",
+      "expected": "FCFS starts A, B, C. Show the dispatch log, including priorities.",
+      "observed": {
+        "dispatch_order": [
+          "A(3)",
+          "B(1)",
+          "C(2)"
+        ]
+      },
+      "checks": [
+        {
+          "name": "Dispatch order is A, B, C",
+          "ok": true,
+          "detail": "A, B, C"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {
+        "dispatch_log": [
+          {
+            "position": 1,
+            "job": "A",
+            "priority": 3,
+            "worker": "W1",
+            "t_ms": 0.655,
+            "trace_seq": 9
+          },
+          {
+            "position": 2,
+            "job": "B",
+            "priority": 1,
+            "worker": "W1",
+            "t_ms": 101.113,
+            "trace_seq": 11
+          },
+          {
+            "position": 3,
+            "job": "C",
+            "priority": 2,
+            "worker": "W1",
+            "t_ms": 201.703,
+            "trace_seq": 13
+          }
+        ]
+      },
+      "trace_reference": "T09-0010#1-21",
+      "duration_s": 0.3,
+      "finished_utc": "2026-12-25T07:36:03+00:00"
+    },
+    {
+      "test_id": "T10",
+      "title": "Priority, without preemption",
+      "group": "Queue and scheduling",
+      "points": 2,
+      "action": "Use priority mode. Hold A at priority 3. Queue B, C, D at priorities 2, 1, 1. Release A.",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "priority",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "A(3) held, then B(2), C(1), D(1), each W(100)",
+      "expected": "A finishes first. Dispatch C, D, B in that order. C precedes D because it arrived earlier.",
+      "observed": {
+        "dispatch_order": [
+          "A(3)",
+          "C(1)",
+          "D(1)",
+          "B(2)"
+        ],
+        "finish_order": [
+          "A",
+          "C",
+          "D",
+          "B"
+        ]
+      },
+      "checks": [
+        {
+          "name": "A was never interrupted and finished first",
+          "ok": true,
+          "detail": "A, C, D, B"
+        },
+        {
+          "name": "Dispatch order is A, then C, D, B",
+          "ok": true,
+          "detail": "A, C, D, B"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {
+        "dispatch_log": [
+          {
+            "position": 1,
+            "job": "A",
+            "priority": 3,
+            "worker": "W1",
+            "t_ms": 0.396,
+            "trace_seq": 5
+          },
+          {
+            "position": 2,
+            "job": "C",
+            "priority": 1,
+            "worker": "W1",
+            "t_ms": 101.271,
+            "trace_seq": 12
+          },
+          {
+            "position": 3,
+            "job": "D",
+            "priority": 1,
+            "worker": "W1",
+            "t_ms": 201.627,
+            "trace_seq": 14
+          },
+          {
+            "position": 4,
+            "job": "B",
+            "priority": 2,
+            "worker": "W1",
+            "t_ms": 302.062,
+            "trace_seq": 16
+          }
+        ]
+      },
+      "trace_reference": "T10-0011#1-24",
+      "duration_s": 0.4,
+      "finished_utc": "2026-12-25T07:36:04+00:00"
+    },
+    {
+      "test_id": "T11",
+      "title": "Shared counter",
+      "group": "Resources and recovery",
+      "points": 3,
+      "action": "Run 10 CPU jobs. Each increments the same shared counter 10,000 times. Repeat the run three times.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "3 runs of 10 x CPU(10,000)",
+      "expected": "Start at zero each time. The final value is 100,000 in all three runs. Identify the atomic operation or lock protecting the update.",
+      "observed": {
+        "final_values": [
+          100000,
+          100000,
+          100000
+        ],
+        "protected_by": "threading.Lock in SharedCounter.add (workbench/resources.py)"
+      },
+      "checks": [
+        {
+          "name": "The counter starts at 0 each time",
+          "ok": true,
+          "detail": "[0, 0, 0]"
+        },
+        {
+          "name": "The final value is 100,000 in all three runs",
+          "ok": true,
+          "detail": "[100000, 100000, 100000]"
+        },
+        {
+          "name": "At least two workers took part",
+          "ok": true,
+          "detail": "['W1 W2 W3', 'W1 W2 W3', 'W1 W2 W3']"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {
+        "runs": [
+          {
+            "run": 1,
+            "start": 0,
+            "final": 100000,
+            "completed": 10,
+            "workers": "W1 W2 W3",
+            "trace": "T11-0012#1-40"
+          },
+          {
+            "run": 2,
+            "start": 0,
+            "final": 100000,
+            "completed": 10,
+            "workers": "W1 W2 W3",
+            "trace": "T11-0013#1-40"
+          },
+          {
+            "run": 3,
+            "start": 0,
+            "final": 100000,
+            "completed": 10,
+            "workers": "W1 W2 W3",
+            "trace": "T11-0014#1-40"
+          }
+        ]
+      },
+      "trace_reference": "T11-0012#1-52; T11-0013#1-52; T11-0014#1-52",
+      "duration_s": 0.08,
+      "finished_utc": "2026-12-25T07:36:04+00:00"
+    },
+    {
+      "test_id": "T12",
+      "title": "Shared file",
+      "group": "Resources and recovery",
+      "points": 3,
+      "action": "Submit 30 file jobs. Each appends one JSON line containing its ID and the text \"OK\" to the same file.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "30 x file job",
+      "expected": "Parse the file after completion. Exactly 30 valid records match the accepted IDs, with no missing, duplicated or mixed lines.",
+      "observed": {
+        "lines": 30,
+        "broken_lines": 0,
+        "distinct_ids": 30,
+        "workers": [
+          "W1",
+          "W2",
+          "W3"
+        ]
+      },
+      "checks": [
+        {
+          "name": "The file does not exist before the run",
+          "ok": true,
+          "detail": "records.jsonl"
+        },
+        {
+          "name": "Exactly 30 lines, all valid JSON",
+          "ok": true,
+          "detail": "30 lines, 0 broken"
+        },
+        {
+          "name": "The records match the accepted IDs once each",
+          "ok": true,
+          "detail": "30 of 30 matched"
+        },
+        {
+          "name": "At least two workers took part",
+          "ok": true,
+          "detail": "W1 W2 W3"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T12-0015#1-142",
+      "duration_s": 0.02,
+      "finished_utc": "2026-12-25T07:36:04+00:00"
+    },
+    {
+      "test_id": "T13",
+      "title": "Two resources, one order",
+      "group": "Resources and recovery",
+      "points": 3,
+      "action": "Launch two jobs together. One requests resources A then B, the other B then A. Hold both for 50 ms. Repeat 10 times.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "10 rounds of locks(AB, 50 ms) + locks(BA, 50 ms)",
+      "expected": "Always acquire locks in the same global order. Log acquisition and release. Both jobs finish in every round within 5 seconds per round.",
+      "observed": {
+        "rounds": 10,
+        "acquisition_order": "A then B in every job",
+        "slowest_round_ms": 101.9
+      },
+      "checks": [
+        {
+          "name": "Both jobs always locked A before B",
+          "ok": true,
+          "detail": "20 acquisitions of AB"
+        },
+        {
+          "name": "Both jobs finished in every round",
+          "ok": true,
+          "detail": "10 rounds"
+        },
+        {
+          "name": "Every round took less than 5 s",
+          "ok": true,
+          "detail": "slowest 101.9 ms"
+        },
+        {
+          "name": "No lock ever had two owners, and all were released",
+          "ok": true,
+          "detail": "0 clashes"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {
+        "rounds": [
+          {
+            "round": 1,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 101.1,
+            "trace": "T13-0016#6-31"
+          },
+          {
+            "round": 2,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 101.9,
+            "trace": "T13-0016#34-59"
+          },
+          {
+            "round": 3,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 100.9,
+            "trace": "T13-0016#62-87"
+          },
+          {
+            "round": 4,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 101.3,
+            "trace": "T13-0016#90-115"
+          },
+          {
+            "round": 5,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 101.3,
+            "trace": "T13-0016#118-143"
+          },
+          {
+            "round": 6,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 101.2,
+            "trace": "T13-0016#146-171"
+          },
+          {
+            "round": 7,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 100.9,
+            "trace": "T13-0016#174-199"
+          },
+          {
+            "round": 8,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 101.4,
+            "trace": "T13-0016#202-227"
+          },
+          {
+            "round": 9,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 100.9,
+            "trace": "T13-0016#230-255"
+          },
+          {
+            "round": 10,
+            "acquired_by_AB_job": "AB",
+            "acquired_by_BA_job": "AB",
+            "completed": 2,
+            "releases": 4,
+            "round_ms": 100.9,
+            "trace": "T13-0016#258-283"
+          }
+        ]
+      },
+      "trace_reference": "T13-0016#1-296",
+      "duration_s": 1.02,
+      "finished_utc": "2026-12-25T07:36:05+00:00"
+    },
+    {
+      "test_id": "T14",
+      "title": "Child process",
+      "group": "Resources and recovery",
+      "points": 3,
+      "action": "Send the integers 7 and 5 to a child process and read its sum over IPC.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "child([7, 5], exit 0)",
+      "expected": "Show distinct parent and child PIDs, reply 12 and exit code 0. The parent collects the child's status.",
+      "observed": {
+        "parent_pid": 12044,
+        "child_pid": 24560,
+        "exit_code": 0,
+        "sum": 12,
+        "pid_reported_by_child": 24560,
+        "ipc": "stdin/stdout pipe"
+      },
+      "checks": [
+        {
+          "name": "Parent and child PIDs differ",
+          "ok": true,
+          "detail": "parent 12044, child 24560"
+        },
+        {
+          "name": "The child itself reports the same PID",
+          "ok": true,
+          "detail": "24560"
+        },
+        {
+          "name": "The reply is 12",
+          "ok": true,
+          "detail": "12"
+        },
+        {
+          "name": "The parent collected exit code 0",
+          "ok": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T14-0017#1-29",
+      "duration_s": 0.13,
+      "finished_utc": "2026-12-25T07:36:05+00:00"
+    },
+    {
+      "test_id": "T15",
+      "title": "Child failure and recovery",
+      "group": "Resources and recovery",
+      "points": 3,
+      "action": "Make the helper exit with code 2. Then run the T14 request again.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "child([7, 5], exit 2), then child([7, 5], exit 0); 1 budget unit each",
+      "expected": "Only the first job fails. Record its exit code, release its resources and return 12 for the next job without restarting the service.",
+      "observed": {
+        "first": "child exited with code 2",
+        "first_exit_code": 2,
+        "units_after_failure": 0,
+        "second_sum": 12
+      },
+      "checks": [
+        {
+          "name": "Only the first job failed",
+          "ok": true,
+          "detail": "['fails']"
+        },
+        {
+          "name": "Its exit code 2 is recorded",
+          "ok": true,
+          "detail": "child exited with code 2"
+        },
+        {
+          "name": "Its budget unit was released",
+          "ok": true,
+          "detail": "0 units in use"
+        },
+        {
+          "name": "The next job returned 12 in the same run",
+          "ok": true,
+          "detail": "12"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T15-0018#1-42",
+      "duration_s": 0.28,
+      "finished_utc": "2026-12-25T07:36:05+00:00"
+    },
+    {
+      "test_id": "T16",
+      "title": "Budget of four units",
+      "group": "Resources and recovery",
+      "points": 3,
+      "action": "Set a budget of 4 logical units. Hold a 3-unit job. Submit a 2-unit job and a 5-unit job. Release the first job.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "W(100) with 3 units held, then 2 units and 5 units",
+      "expected": "The 2-unit job waits, then runs. Reject the 5-unit request as impossible. Usage stays between 0 and 4 and returns to 0.",
+      "observed": {
+        "usage_over_time": [
+          3,
+          0,
+          2,
+          0
+        ],
+        "limit": 4,
+        "unit": "units",
+        "rejection": "needs 5 units, but the whole budget is 4",
+        "completed": 2
+      },
+      "checks": [
+        {
+          "name": "The 2-units job stayed queued while workers were free",
+          "ok": true,
+          "detail": "1 of 3 workers busy"
+        },
+        {
+          "name": "It ran after the first job released its share",
+          "ok": true,
+          "detail": "released at #17, started at #20"
+        },
+        {
+          "name": "The 5-units request was rejected as impossible",
+          "ok": true,
+          "detail": "needs 5 units, but the whole budget is 4"
+        },
+        {
+          "name": "Usage stayed between 0 and 4",
+          "ok": true,
+          "detail": "[3, 0, 2, 0]"
+        },
+        {
+          "name": "Usage returned to 0",
+          "ok": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T16-0019#1-39",
+      "duration_s": 0.4,
+      "finished_utc": "2026-12-25T07:36:06+00:00"
+    },
+    {
+      "test_id": "T17",
+      "title": "Benchmark",
+      "group": "Resources and recovery",
+      "points": 6,
+      "action": "Run the published benchmark with 1, 2 and 4 workers. Repeat each setting three times.",
+      "settings": {
+        "workers": 1,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "12 x W(250), preloaded, 3 trials per setting",
+      "expected": "Export nine raw runs and one summary row per setting. Each run completes the same 12 jobs. Explain one measured difference.",
+      "observed": {
+        "1_workers": "3.0062 s, 3.992 jobs/s, 1377.79 ms wait",
+        "2_workers": "1.5026 s, 7.986 jobs/s, 626.21 ms wait",
+        "4_workers": "0.7529 s, 15.937 jobs/s, 250.84 ms wait"
+      },
+      "checks": [
+        {
+          "name": "9 raw runs and 3 median rows",
+          "ok": true,
+          "detail": "9 and 3"
+        },
+        {
+          "name": "Every run completed the same 12 jobs",
+          "ok": true,
+          "detail": "[12, 12, 12, 12, 12, 12, 12, 12, 12]"
+        },
+        {
+          "name": "Every run used all its workers",
+          "ok": true,
+          "detail": "[1, 1, 1, 2, 2, 2, 4, 4, 4]"
+        },
+        {
+          "name": "No run is faster than its ideal waves",
+          "ok": true,
+          "detail": "a faster run would mean the timing is wrong"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "Going from 1 to 4 workers cut the median elapsed time from 3.006 s to 0.753 s (3.99 times faster), because 12 jobs run in 3 waves of 4 instead of 12 waves of 1. The mean queue wait fell from 1378 ms to 251 ms. The jobs only wait, so this shows overlapping waits and says nothing about CPU speedup.",
+      "tables": {
+        "raw_runs": [
+          {
+            "workers": 1,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 3.0062,
+            "throughput_jobs_per_s": 3.992,
+            "mean_wait_ms": 1377.79,
+            "peak_running": 1,
+            "ideal_elapsed_s": 3.0,
+            "trace": "T17-0020#1-42"
+          },
+          {
+            "workers": 1,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 3.0048,
+            "throughput_jobs_per_s": 3.994,
+            "mean_wait_ms": 1377.16,
+            "peak_running": 1,
+            "ideal_elapsed_s": 3.0,
+            "trace": "T17-0021#1-42"
+          },
+          {
+            "workers": 1,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 3.0065,
+            "throughput_jobs_per_s": 3.991,
+            "mean_wait_ms": 1378.05,
+            "peak_running": 1,
+            "ideal_elapsed_s": 3.0,
+            "trace": "T17-0022#1-42"
+          },
+          {
+            "workers": 2,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 1.5026,
+            "throughput_jobs_per_s": 7.986,
+            "mean_wait_ms": 626.21,
+            "peak_running": 2,
+            "ideal_elapsed_s": 1.5,
+            "trace": "T17-0023#1-45"
+          },
+          {
+            "workers": 2,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 1.5035,
+            "throughput_jobs_per_s": 7.982,
+            "mean_wait_ms": 626.28,
+            "peak_running": 2,
+            "ideal_elapsed_s": 1.5,
+            "trace": "T17-0024#1-45"
+          },
+          {
+            "workers": 2,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 1.5025,
+            "throughput_jobs_per_s": 7.987,
+            "mean_wait_ms": 626.14,
+            "peak_running": 2,
+            "ideal_elapsed_s": 1.5,
+            "trace": "T17-0025#1-45"
+          },
+          {
+            "workers": 4,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 0.753,
+            "throughput_jobs_per_s": 15.936,
+            "mean_wait_ms": 250.84,
+            "peak_running": 4,
+            "ideal_elapsed_s": 0.75,
+            "trace": "T17-0026#1-51"
+          },
+          {
+            "workers": 4,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 0.7519,
+            "throughput_jobs_per_s": 15.959,
+            "mean_wait_ms": 250.77,
+            "peak_running": 4,
+            "ideal_elapsed_s": 0.75,
+            "trace": "T17-0027#1-51"
+          },
+          {
+            "workers": 4,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 0.7529,
+            "throughput_jobs_per_s": 15.937,
+            "mean_wait_ms": 251.0,
+            "peak_running": 4,
+            "ideal_elapsed_s": 0.75,
+            "trace": "T17-0028#1-51"
+          }
+        ],
+        "summary": [
+          {
+            "workers": 1,
+            "runs": 3,
+            "median_elapsed_s": 3.0062,
+            "median_throughput_jobs_per_s": 3.992,
+            "median_mean_wait_ms": 1377.79
+          },
+          {
+            "workers": 2,
+            "runs": 3,
+            "median_elapsed_s": 1.5026,
+            "median_throughput_jobs_per_s": 7.986,
+            "median_mean_wait_ms": 626.21
+          },
+          {
+            "workers": 4,
+            "runs": 3,
+            "median_elapsed_s": 0.7529,
+            "median_throughput_jobs_per_s": 15.937,
+            "median_mean_wait_ms": 250.84
+          }
+        ]
+      },
+      "trace_reference": "T17-0020#1-48; T17-0021#1-48; T17-0022#1-48; T17-0023#1-54; T17-0024#1-54; T17-0025#1-54; T17-0026#1-66; T17-0027#1-66; T17-0028#1-66",
+      "duration_s": 15.81,
+      "finished_utc": "2026-12-25T07:36:22+00:00"
+    },
+    {
+      "test_id": "T18",
+      "title": "Graceful stop",
+      "group": "Resources and recovery",
+      "points": 2,
+      "action": "With one worker, hold one job running and queue two. Request graceful stop, submit another job, then release.",
+      "settings": {
+        "workers": 1,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "A = held W(100), B = W(100), C = file job; then stop; then D = W(100)",
+      "expected": "Reject the new job. Drain all three accepted jobs, join workers and close files. Show zero waiting and running jobs in the final log.",
+      "observed": {
+        "rejection": "the service is stopping and accepts no new jobs",
+        "drained": [
+          "A",
+          "B",
+          "C"
+        ],
+        "final_event": "engine.stopped",
+        "waiting": 0,
+        "running": 0
+      },
+      "checks": [
+        {
+          "name": "The new job was rejected",
+          "ok": true,
+          "detail": "the service is stopping and accepts no new jobs"
+        },
+        {
+          "name": "All three accepted jobs were drained",
+          "ok": true,
+          "detail": "A, B, C"
+        },
+        {
+          "name": "The worker was joined",
+          "ok": true,
+          "detail": "W1"
+        },
+        {
+          "name": "The open file was closed",
+          "ok": true,
+          "detail": "records.jsonl"
+        },
+        {
+          "name": "The final log shows 0 waiting and 0 running",
+          "ok": true,
+          "detail": "#21 engine.stopped {'waiting': 0, 'running': 0, 'budget_used': 0}"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": null,
+      "tables": {},
+      "trace_reference": "T18-0029#1-21",
+      "duration_s": 0.2,
+      "finished_utc": "2026-12-25T07:36:22+00:00"
+    },
+    {
+      "test_id": "T19",
+      "title": "Race condition",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Two threads increment a counter 100 times each. Use barriers to force both to read the same old value in the unlocked run. Repeat with a lock.",
+      "settings": {
+        "workers": 2,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "2 threads x 100 increments, without and with a lock",
+      "expected": "Show lost updates in the unlocked run. Obtain 200 with the lock.",
+      "observed": {
+        "unlocked_final": 100,
+        "lost_updates": 100,
+        "locked_final": 200
+      },
+      "checks": [
+        {
+          "name": "Both threads read the same old value in every round",
+          "ok": true,
+          "detail": "100 of 100"
+        },
+        {
+          "name": "The unlocked run lost updates",
+          "ok": true,
+          "detail": "final value 100, 100 lost"
+        },
+        {
+          "name": "The locked run reached 200",
+          "ok": true,
+          "detail": "200"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "The barrier makes both threads read the same value before either one writes. Both then write that value plus one, so every round counts once instead of twice.",
+      "tables": {
+        "runs": [
+          {
+            "run": "unlocked",
+            "expected": 200,
+            "final": 100,
+            "lost_updates": 100,
+            "trace": "T19-0030#1-102"
+          },
+          {
+            "run": "locked",
+            "expected": 200,
+            "final": 200,
+            "lost_updates": 0,
+            "trace": "T19-0031#1-2"
+          }
+        ]
+      },
+      "trace_reference": "T19-0030#1-102; T19-0031#1-2",
+      "duration_s": 0.01,
+      "finished_utc": "2026-12-25T07:36:22+00:00"
+    },
+    {
+      "test_id": "T20",
+      "title": "Deadlock",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Request A and B in opposite orders. Synchronize after the first lock, then use a 200 ms timeout on the second to break circular wait. Repeat with a common lock order.",
+      "settings": {
+        "workers": 2,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "T1 = A then B, T2 = B then A; afterwards both A then B",
+      "expected": "Show the circular wait and the timeout. Show both jobs finishing under a common lock order.",
+      "observed": {
+        "opposite_order": {
+          "T1": "timed out",
+          "T2": "finished"
+        },
+        "timeouts": 1,
+        "common_order": {
+          "T2": "finished",
+          "T1": "finished"
+        }
+      },
+      "checks": [
+        {
+          "name": "Each job held the lock the other one wanted",
+          "ok": true,
+          "detail": "{'T1': ('A', 'B'), 'T2': ('B', 'A')}"
+        },
+        {
+          "name": "A timeout broke the circular wait",
+          "ok": true,
+          "detail": "T1 gave up on B"
+        },
+        {
+          "name": "With a common order both jobs finished, with no timeout",
+          "ok": true,
+          "detail": "{'T2': 'finished', 'T1': 'finished'}"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "With opposite orders each job holds what the other needs, and only the timeout ends it. With one global order the second job waits before it holds anything, so no circle can form.",
+      "tables": {
+        "runs": [
+          {
+            "order": "opposite",
+            "T1": "timed out",
+            "T2": "finished",
+            "timeouts": 1,
+            "elapsed_ms": 269.6,
+            "trace": "T20-0032#1-14"
+          },
+          {
+            "order": "common",
+            "T1": "finished",
+            "T2": "finished",
+            "timeouts": 0,
+            "elapsed_ms": 126.6,
+            "trace": "T20-0033#1-15"
+          }
+        ]
+      },
+      "trace_reference": "T20-0032#1-14; T20-0033#1-15",
+      "duration_s": 0.4,
+      "finished_utc": "2026-12-25T07:36:22+00:00"
+    },
+    {
+      "test_id": "T21",
+      "title": "Scaling to eight workers",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Repeat T17 with 1, 2, 4 and 8 workers.",
+      "settings": {
+        "workers": 1,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "12 x W(250), preloaded, 3 trials per setting",
+      "expected": "Show 12 raw runs and four median rows. Explain why eight workers may yield less than eightfold speedup.",
+      "observed": {
+        "1_workers": "3.0061 s, speedup 1.0",
+        "2_workers": "1.5039 s, speedup 2.0",
+        "4_workers": "0.7521 s, speedup 4.0",
+        "8_workers": "0.5017 s, speedup 5.99"
+      },
+      "checks": [
+        {
+          "name": "12 raw runs and 4 median rows",
+          "ok": true,
+          "detail": "12 and 4"
+        },
+        {
+          "name": "Every run completed the same 12 jobs",
+          "ok": true,
+          "detail": "[12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]"
+        },
+        {
+          "name": "Every run used all its workers",
+          "ok": true,
+          "detail": "[1, 1, 1, 2, 2, 2, 4, 4, 4, 8, 8, 8]"
+        },
+        {
+          "name": "No run is faster than its ideal waves",
+          "ok": true,
+          "detail": "a faster run would mean the timing is wrong"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "Eight workers were 5.99 times faster than one, not 8 times. The main reason is the job count: 12 jobs need two waves on 8 workers (8 jobs, then 4), so half the pool is idle in the second wave and the best possible speedup is 6. Dispatch and thread wake-ups add a few milliseconds on top.",
+      "tables": {
+        "raw_runs": [
+          {
+            "workers": 1,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 3.0061,
+            "throughput_jobs_per_s": 3.992,
+            "mean_wait_ms": 1377.36,
+            "peak_running": 1,
+            "ideal_elapsed_s": 3.0,
+            "trace": "T21-0034#1-42"
+          },
+          {
+            "workers": 1,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 3.0228,
+            "throughput_jobs_per_s": 3.97,
+            "mean_wait_ms": 1390.08,
+            "peak_running": 1,
+            "ideal_elapsed_s": 3.0,
+            "trace": "T21-0035#1-42"
+          },
+          {
+            "workers": 1,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 3.0055,
+            "throughput_jobs_per_s": 3.993,
+            "mean_wait_ms": 1377.22,
+            "peak_running": 1,
+            "ideal_elapsed_s": 3.0,
+            "trace": "T21-0036#1-42"
+          },
+          {
+            "workers": 2,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 1.504,
+            "throughput_jobs_per_s": 7.979,
+            "mean_wait_ms": 626.76,
+            "peak_running": 2,
+            "ideal_elapsed_s": 1.5,
+            "trace": "T21-0037#1-45"
+          },
+          {
+            "workers": 2,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 1.5039,
+            "throughput_jobs_per_s": 7.979,
+            "mean_wait_ms": 627.05,
+            "peak_running": 2,
+            "ideal_elapsed_s": 1.5,
+            "trace": "T21-0038#1-45"
+          },
+          {
+            "workers": 2,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 1.5032,
+            "throughput_jobs_per_s": 7.983,
+            "mean_wait_ms": 626.39,
+            "peak_running": 2,
+            "ideal_elapsed_s": 1.5,
+            "trace": "T21-0039#1-45"
+          },
+          {
+            "workers": 4,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 0.7521,
+            "throughput_jobs_per_s": 15.955,
+            "mean_wait_ms": 250.84,
+            "peak_running": 4,
+            "ideal_elapsed_s": 0.75,
+            "trace": "T21-0040#1-51"
+          },
+          {
+            "workers": 4,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 0.7521,
+            "throughput_jobs_per_s": 15.954,
+            "mean_wait_ms": 250.83,
+            "peak_running": 4,
+            "ideal_elapsed_s": 0.75,
+            "trace": "T21-0041#1-51"
+          },
+          {
+            "workers": 4,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 0.7524,
+            "throughput_jobs_per_s": 15.949,
+            "mean_wait_ms": 250.86,
+            "peak_running": 4,
+            "ideal_elapsed_s": 0.75,
+            "trace": "T21-0042#1-51"
+          },
+          {
+            "workers": 8,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_s": 0.5015,
+            "throughput_jobs_per_s": 23.926,
+            "mean_wait_ms": 83.77,
+            "peak_running": 8,
+            "ideal_elapsed_s": 0.5,
+            "trace": "T21-0043#1-63"
+          },
+          {
+            "workers": 8,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_s": 0.5019,
+            "throughput_jobs_per_s": 23.909,
+            "mean_wait_ms": 83.88,
+            "peak_running": 8,
+            "ideal_elapsed_s": 0.5,
+            "trace": "T21-0044#1-63"
+          },
+          {
+            "workers": 8,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_s": 0.5017,
+            "throughput_jobs_per_s": 23.919,
+            "mean_wait_ms": 83.91,
+            "peak_running": 8,
+            "ideal_elapsed_s": 0.5,
+            "trace": "T21-0045#1-63"
+          }
+        ],
+        "summary": [
+          {
+            "workers": 1,
+            "runs": 3,
+            "median_elapsed_s": 3.0061,
+            "median_throughput_jobs_per_s": 3.992,
+            "median_mean_wait_ms": 1377.36,
+            "speedup": 1.0
+          },
+          {
+            "workers": 2,
+            "runs": 3,
+            "median_elapsed_s": 1.5039,
+            "median_throughput_jobs_per_s": 7.979,
+            "median_mean_wait_ms": 626.76,
+            "speedup": 2.0
+          },
+          {
+            "workers": 4,
+            "runs": 3,
+            "median_elapsed_s": 0.7521,
+            "median_throughput_jobs_per_s": 15.954,
+            "median_mean_wait_ms": 250.84,
+            "speedup": 4.0
+          },
+          {
+            "workers": 8,
+            "runs": 3,
+            "median_elapsed_s": 0.5017,
+            "median_throughput_jobs_per_s": 23.919,
+            "median_mean_wait_ms": 83.88,
+            "speedup": 5.99
+          }
+        ]
+      },
+      "trace_reference": "T21-0034#1-48; T21-0035#1-48; T21-0036#1-48; T21-0037#1-54; T21-0038#1-54; T21-0039#1-54; T21-0040#1-66; T21-0041#1-66; T21-0042#1-66; T21-0043#1-90; T21-0044#1-90; T21-0045#1-90",
+      "duration_s": 17.36,
+      "finished_utc": "2026-12-25T07:36:40+00:00"
+    },
+    {
+      "test_id": "T22",
+      "title": "CPU work and file I/O",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Use 12 jobs, 1 and 4 workers, three trials each. Compare 10,000 locked increments per job with 12 cycles of writing, syncing and reading back 4 KiB per job.",
+      "settings": {
+        "workers": 1,
+        "capacity": 20,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "12 x CPU(10,000) and 12 x file I/O (12 cycles of 4 KiB)",
+      "expected": "Report elapsed and process CPU time.",
+      "observed": {
+        "cpu_1w": "77.5 ms elapsed, 78.12 ms CPU",
+        "cpu_4w": "93.2 ms elapsed, 93.75 ms CPU",
+        "file_io_1w": "2675.2 ms elapsed, 218.75 ms CPU",
+        "file_io_4w": "731.8 ms elapsed, 203.12 ms CPU"
+      },
+      "checks": [
+        {
+          "name": "12 raw runs and 4 median rows",
+          "ok": true,
+          "detail": "12 and 4"
+        },
+        {
+          "name": "Every run completed 12 jobs",
+          "ok": true,
+          "detail": "[12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]"
+        },
+        {
+          "name": "Elapsed and CPU time were recorded for every run",
+          "ok": true,
+          "detail": "see raw_runs"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "With 4 workers the file jobs were 3.66 times as fast and the CPU jobs 0.83 times. File jobs spend most of their time waiting for the disk, and those waits overlap. The increments all go through one lock, so only one thread can make progress at a time. Standard Python also runs one thread of Python code at a time, so removing the lock would not make them parallel. Limitation: the operating system may count CPU time in coarse steps (about 15.6 ms on Windows), which is large compared with the CPU workload.",
+      "tables": {
+        "raw_runs": [
+          {
+            "workload": "cpu",
+            "workers": 1,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_ms": 71.1,
+            "process_cpu_ms": 78.12,
+            "trace": "T22-0046#1-42"
+          },
+          {
+            "workload": "cpu",
+            "workers": 4,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_ms": 90.1,
+            "process_cpu_ms": 93.75,
+            "trace": "T22-0047#1-51"
+          },
+          {
+            "workload": "file_io",
+            "workers": 1,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_ms": 2489.2,
+            "process_cpu_ms": 203.12,
+            "trace": "T22-0048#1-42"
+          },
+          {
+            "workload": "file_io",
+            "workers": 4,
+            "trial": 1,
+            "jobs_completed": 12,
+            "elapsed_ms": 829.4,
+            "process_cpu_ms": 171.88,
+            "trace": "T22-0049#1-51"
+          },
+          {
+            "workload": "cpu",
+            "workers": 1,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_ms": 77.5,
+            "process_cpu_ms": 78.12,
+            "trace": "T22-0050#1-42"
+          },
+          {
+            "workload": "cpu",
+            "workers": 4,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_ms": 97.1,
+            "process_cpu_ms": 140.62,
+            "trace": "T22-0051#1-51"
+          },
+          {
+            "workload": "file_io",
+            "workers": 1,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_ms": 2675.2,
+            "process_cpu_ms": 218.75,
+            "trace": "T22-0052#1-42"
+          },
+          {
+            "workload": "file_io",
+            "workers": 4,
+            "trial": 2,
+            "jobs_completed": 12,
+            "elapsed_ms": 731.8,
+            "process_cpu_ms": 281.25,
+            "trace": "T22-0053#1-51"
+          },
+          {
+            "workload": "cpu",
+            "workers": 1,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_ms": 88.9,
+            "process_cpu_ms": 93.75,
+            "trace": "T22-0054#1-42"
+          },
+          {
+            "workload": "cpu",
+            "workers": 4,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_ms": 93.2,
+            "process_cpu_ms": 93.75,
+            "trace": "T22-0055#1-51"
+          },
+          {
+            "workload": "file_io",
+            "workers": 1,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_ms": 3059.7,
+            "process_cpu_ms": 328.12,
+            "trace": "T22-0056#1-42"
+          },
+          {
+            "workload": "file_io",
+            "workers": 4,
+            "trial": 3,
+            "jobs_completed": 12,
+            "elapsed_ms": 694.2,
+            "process_cpu_ms": 203.12,
+            "trace": "T22-0057#1-51"
+          }
+        ],
+        "summary": [
+          {
+            "workload": "cpu",
+            "workers": 1,
+            "runs": 3,
+            "median_elapsed_ms": 77.5,
+            "median_process_cpu_ms": 78.12
+          },
+          {
+            "workload": "cpu",
+            "workers": 4,
+            "runs": 3,
+            "median_elapsed_ms": 93.2,
+            "median_process_cpu_ms": 93.75
+          },
+          {
+            "workload": "file_io",
+            "workers": 1,
+            "runs": 3,
+            "median_elapsed_ms": 2675.2,
+            "median_process_cpu_ms": 218.75
+          },
+          {
+            "workload": "file_io",
+            "workers": 4,
+            "runs": 3,
+            "median_elapsed_ms": 731.8,
+            "median_process_cpu_ms": 203.12
+          }
+        ]
+      },
+      "trace_reference": "T22-0046#1-48; T22-0047#1-66; T22-0048#1-48; T22-0049#1-66; T22-0050#1-48; T22-0051#1-66; T22-0052#1-48; T22-0053#1-66; T22-0054#1-48; T22-0055#1-66; T22-0056#1-48; T22-0057#1-66",
+      "duration_s": 11.05,
+      "finished_utc": "2026-12-25T07:36:51+00:00"
+    },
+    {
+      "test_id": "T23",
+      "title": "Memory budget",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Hold 6 MiB of an 8 MiB simulated budget. A 4 MiB job waits and a 9 MiB request is rejected. Release the first job.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 8,
+        "budget_unit": "MiB"
+      },
+      "input": "W(100) with 6 MiB held, then 4 MiB and 9 MiB",
+      "expected": "The waiting job completes and usage returns to zero.",
+      "observed": {
+        "usage_over_time": [
+          6,
+          0,
+          4,
+          0
+        ],
+        "limit": 8,
+        "unit": "MiB",
+        "rejection": "needs 9 MiB, but the whole budget is 8",
+        "completed": 2
+      },
+      "checks": [
+        {
+          "name": "The 4-MiB job stayed queued while workers were free",
+          "ok": true,
+          "detail": "1 of 3 workers busy"
+        },
+        {
+          "name": "It ran after the first job released its share",
+          "ok": true,
+          "detail": "released at #17, started at #20"
+        },
+        {
+          "name": "The 9-MiB request was rejected as impossible",
+          "ok": true,
+          "detail": "needs 9 MiB, but the whole budget is 8"
+        },
+        {
+          "name": "Usage stayed between 0 and 8",
+          "ok": true,
+          "detail": "[6, 0, 4, 0]"
+        },
+        {
+          "name": "Usage returned to 0",
+          "ok": true,
+          "detail": "0"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "This is a logical limit kept by the scheduler. It doesn't allocate or restrict real memory.",
+      "tables": {},
+      "trace_reference": "T23-0058#1-39",
+      "duration_s": 0.41,
+      "finished_utc": "2026-12-25T07:36:51+00:00"
+    },
+    {
+      "test_id": "T24",
+      "title": "Fault injection",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Submit success, error, success twice.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "child exit 0, 2, 0, 0, 2, 0; 1 budget unit each",
+      "expected": "Verify four sums of 12 and two exits with code 2. Resource usage returns to zero.",
+      "observed": {
+        "sums_of_12": 4,
+        "exits_with_code_2": 2,
+        "usage_over_time": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3,
+          2,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "checks": [
+        {
+          "name": "Four sums of 12",
+          "ok": true,
+          "detail": "[12, None, 12, 12, None, 12]"
+        },
+        {
+          "name": "Two exits with code 2",
+          "ok": true,
+          "detail": "[0, 2, 0, 0, 2, 0]"
+        },
+        {
+          "name": "Exactly the planned jobs failed",
+          "ok": true,
+          "detail": "['Completed', 'Failed', 'Completed', 'Completed', 'Failed', 'Completed']"
+        },
+        {
+          "name": "Usage returned to zero",
+          "ok": true,
+          "detail": "[1, 2, 3, 2, 3, 2, 3, 2, 3, 2, 1, 0]"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "Units are given back in a finally block, so a failed child can't leak its share of the budget.",
+      "tables": {
+        "requests": [
+          {
+            "job": "1-success",
+            "state": "Completed",
+            "exit_code": 0,
+            "sum": 12,
+            "child_pid": 25932
+          },
+          {
+            "job": "2-error",
+            "state": "Failed",
+            "exit_code": 2,
+            "sum": null,
+            "child_pid": 12096
+          },
+          {
+            "job": "3-success",
+            "state": "Completed",
+            "exit_code": 0,
+            "sum": 12,
+            "child_pid": 28060
+          },
+          {
+            "job": "4-success",
+            "state": "Completed",
+            "exit_code": 0,
+            "sum": 12,
+            "child_pid": 12692
+          },
+          {
+            "job": "5-error",
+            "state": "Failed",
+            "exit_code": 2,
+            "sum": null,
+            "child_pid": 28208
+          },
+          {
+            "job": "6-success",
+            "state": "Completed",
+            "exit_code": 0,
+            "sum": 12,
+            "child_pid": 23204
+          }
+        ]
+      },
+      "trace_reference": "T24-0059#1-64",
+      "duration_s": 0.66,
+      "finished_utc": "2026-12-25T07:36:52+00:00"
+    },
+    {
+      "test_id": "T25",
+      "title": "Resource monitor",
+      "group": "Experiments",
+      "points": 4,
+      "action": "Run 90 CPU jobs of 10,000 increments with three workers. Sample process CPU percentage and resident memory (RSS) in MiB before, during and after the workload.",
+      "settings": {
+        "workers": 3,
+        "capacity": 100,
+        "policy": "fcfs",
+        "budget": 4,
+        "budget_unit": "units"
+      },
+      "input": "90 x CPU(10,000), sampled every 50 ms",
+      "expected": "Include timestamps.",
+      "observed": {
+        "workload_ms": 615.8,
+        "before": "1.6% CPU, 36.44 MiB",
+        "during": "85.6% CPU, 36.63 MiB",
+        "after": "3.1% CPU, 36.68 MiB"
+      },
+      "checks": [
+        {
+          "name": "90 jobs completed and the counter is 900,000",
+          "ok": true,
+          "detail": "90 jobs, counter 900000"
+        },
+        {
+          "name": "There are samples before, during and after",
+          "ok": true,
+          "detail": "{'before': 19, 'during': 9, 'after': 20}"
+        },
+        {
+          "name": "Every sample has an ordered timestamp, CPU and memory",
+          "ok": true,
+          "detail": "48 samples"
+        },
+        {
+          "name": "CPU use rose during the workload",
+          "ok": true,
+          "detail": "1.6% / 85.6% / 3.1%"
+        }
+      ],
+      "passed": true,
+      "error": null,
+      "interpretation": "The workload lasted 616 ms and used about 86% of one logical CPU, although three workers were busy, because the increments run one at a time: they share one lock, and standard Python runs one thread of Python code at a time anyway. Memory stayed near 37 MiB: the jobs only change one number.",
+      "tables": {
+        "samples": [
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.264+00:00",
+            "t_ms": 52.865,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1719,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.315+00:00",
+            "t_ms": 103.565,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1719,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.366+00:00",
+            "t_ms": 154.286,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1719,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.417+00:00",
+            "t_ms": 205.001,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1719,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.467+00:00",
+            "t_ms": 255.549,
+            "cpu_percent": 30.9,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.518+00:00",
+            "t_ms": 306.065,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.569+00:00",
+            "t_ms": 356.916,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.619+00:00",
+            "t_ms": 407.639,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.670+00:00",
+            "t_ms": 458.536,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.721+00:00",
+            "t_ms": 509.061,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.771+00:00",
+            "t_ms": 559.573,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.822+00:00",
+            "t_ms": 610.159,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.873+00:00",
+            "t_ms": 660.872,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.923+00:00",
+            "t_ms": 711.261,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:52.974+00:00",
+            "t_ms": 761.877,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:53.024+00:00",
+            "t_ms": 812.235,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:53.075+00:00",
+            "t_ms": 862.968,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:53.125+00:00",
+            "t_ms": 913.359,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "before",
+            "utc": "2026-12-25T07:36:53.175+00:00",
+            "t_ms": 963.763,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.44
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.228+00:00",
+            "t_ms": 1016.321,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.1875,
+            "rss_mib": 36.57
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.303+00:00",
+            "t_ms": 1091.086,
+            "cpu_percent": 104.5,
+            "cpu_seconds": 3.2656,
+            "rss_mib": 36.59
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.380+00:00",
+            "t_ms": 1168.293,
+            "cpu_percent": 101.2,
+            "cpu_seconds": 3.3438,
+            "rss_mib": 36.6
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.489+00:00",
+            "t_ms": 1277.174,
+            "cpu_percent": 100.4,
+            "cpu_seconds": 3.4531,
+            "rss_mib": 36.62
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.552+00:00",
+            "t_ms": 1340.68,
+            "cpu_percent": 73.8,
+            "cpu_seconds": 3.5,
+            "rss_mib": 36.63
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.632+00:00",
+            "t_ms": 1420.186,
+            "cpu_percent": 98.3,
+            "cpu_seconds": 3.5781,
+            "rss_mib": 36.65
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.710+00:00",
+            "t_ms": 1498.05,
+            "cpu_percent": 100.4,
+            "cpu_seconds": 3.6562,
+            "rss_mib": 36.66
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.780+00:00",
+            "t_ms": 1568.527,
+            "cpu_percent": 110.8,
+            "cpu_seconds": 3.7344,
+            "rss_mib": 36.67
+          },
+          {
+            "phase": "during",
+            "utc": "2026-12-25T07:36:53.838+00:00",
+            "t_ms": 1626.106,
+            "cpu_percent": 81.4,
+            "cpu_seconds": 3.7812,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:53.888+00:00",
+            "t_ms": 1676.567,
+            "cpu_percent": 31.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:53.939+00:00",
+            "t_ms": 1727.055,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:53.989+00:00",
+            "t_ms": 1777.738,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.040+00:00",
+            "t_ms": 1828.487,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.091+00:00",
+            "t_ms": 1879.055,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.141+00:00",
+            "t_ms": 1929.625,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.192+00:00",
+            "t_ms": 1980.19,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.243+00:00",
+            "t_ms": 2030.799,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.293+00:00",
+            "t_ms": 2081.646,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.344+00:00",
+            "t_ms": 2132.2,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.394+00:00",
+            "t_ms": 2182.699,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.445+00:00",
+            "t_ms": 2233.357,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.496+00:00",
+            "t_ms": 2284.007,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.546+00:00",
+            "t_ms": 2334.508,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.597+00:00",
+            "t_ms": 2385.035,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.647+00:00",
+            "t_ms": 2435.665,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.7
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.698+00:00",
+            "t_ms": 2486.174,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.7969,
+            "rss_mib": 36.63
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.748+00:00",
+            "t_ms": 2536.642,
+            "cpu_percent": 31.0,
+            "cpu_seconds": 3.8125,
+            "rss_mib": 36.63
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.801+00:00",
+            "t_ms": 2589.58,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.8125,
+            "rss_mib": 36.63
+          },
+          {
+            "phase": "after",
+            "utc": "2026-12-25T07:36:54.852+00:00",
+            "t_ms": 2640.169,
+            "cpu_percent": 0.0,
+            "cpu_seconds": 3.8125,
+            "rss_mib": 36.63
+          }
+        ],
+        "summary": [
+          {
+            "phase": "before",
+            "samples": 19,
+            "mean_cpu_percent": 1.6,
+            "peak_cpu_percent": 30.9,
+            "mean_rss_mib": 36.44,
+            "peak_rss_mib": 36.44
+          },
+          {
+            "phase": "during",
+            "samples": 9,
+            "mean_cpu_percent": 85.6,
+            "peak_cpu_percent": 110.8,
+            "mean_rss_mib": 36.63,
+            "peak_rss_mib": 36.69
+          },
+          {
+            "phase": "after",
+            "samples": 20,
+            "mean_cpu_percent": 3.1,
+            "peak_cpu_percent": 31.0,
+            "mean_rss_mib": 36.68,
+            "peak_rss_mib": 36.7
+          }
+        ]
+      },
+      "trace_reference": "T25-0060#1-294",
+      "duration_s": 2.65,
+      "finished_utc": "2026-12-25T07:36:54+00:00"
+    }
+  ]
+}

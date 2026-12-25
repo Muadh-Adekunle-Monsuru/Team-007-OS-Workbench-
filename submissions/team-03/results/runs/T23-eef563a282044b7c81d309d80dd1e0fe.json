@@ -1,0 +1,57 @@
+{
+ "test_id": "T23",
+ "execution_id": "T23-eef563a282044b7c81d309d80dd1e0fe",
+ "title": "Memory budget (simulated)",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS",
+  "budget": 8,
+  "unit": "MiB"
+ },
+ "input": {
+  "hold_mib": 6,
+  "then_mib": [
+   4,
+   9
+  ],
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  }
+ },
+ "expected": "The 4 MiB job waits, the 9 MiB job is rejected. After release it completes and usage is 0.",
+ "observed": {
+  "second_job_waited": true,
+  "rejection": "impossible request: needs 9 MiB, budget is 8",
+  "peak_MiB": 6,
+  "lowest_MiB": 0,
+  "final_MiB": 0,
+  "second_job_started_after_release": true
+ },
+ "checks": [
+  {
+   "check": "the 4-MiB job waited while 6 were in use",
+   "ok": true
+  },
+  {
+   "check": "it ran after the release",
+   "ok": true
+  },
+  {
+   "check": "the 9-MiB request was rejected as impossible",
+   "ok": true
+  },
+  {
+   "check": "usage stayed within the budget and returned to 0",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T23-eef563a282044b7c81d309d80dd1e0fe.jsonl#L1-L30",
+ "started": "2026-12-25T09:17:53.363+00:00",
+ "duration_s": 0.2,
+ "tables": {}
+}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OS Workbench · CCIP504</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg
+            width="35"
+            height="35"
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          >
+            <path
+              d="M3 11 18 3 33 11 18 19Z M3 18 18 26 33 18 M3 25 18 33 33 25"
+            /></svg
+          >OS Workbench <small>CCIP504</small>
+        </div>
+        <span id="connection">Connecting…</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav id="nav"></nav>
+      <div id="notice" role="status" hidden></div>
+      <section id="Dashboard">
+        <div class="heading">
+          <div>
+            <div class="kicker">SYSTEM OVERVIEW</div>
+            <h1>Live dashboard</h1>
+          </div>
+          <div class="actions">
+            <button id="pause">Pause dispatch</button
+            ><button id="reset">Reset</button
+            ><button id="stop" class="danger">Graceful stop</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div id="lastRun" hidden></div>
+        <div class="grid">
+          <aside>
+            <article>
+              <h2>Submit job</h2>
+              <form id="job">
+                <label
+                  >Workload<select id="type">
+                    <option value="wait">Timed wait</option>
+                    <option value="cpu">CPU increments</option>
+                    <option value="file">File append</option>
+                    <option value="child">Child process</option>
+                  </select></label
+                >
+                <div id="params"></div>
+                <div class="pair">
+                  <label
+                    >Priority<input
+                      type="number"
+                      id="priority"
+                      value="1"
+                      min="0"
+                      max="999"
+                      required /></label
+                  ><label
+                    >Units<input
+                      type="number"
+                      id="units"
+                      value="1"
+                      min="1"
+                      required
+                  /></label>
+                </div>
+                <label
+                  >Batch size<input
+                    type="number"
+                    id="batch"
+                    min="1"
+                    max="100"
+                    value="1"
+                    required
+                /></label>
+                <button class="primary wide">Submit job ↗</button>
+              </form>
+              <div class="divider"></div>
+              <select id="scenario" aria-label="Test scenario"></select
+              ><button class="wide" id="trigger">
+                ▷ &nbsp; Trigger Test Scenario
+              </button>
+            </article>
+            <article>
+              <h2>Pool settings</h2>
+              <form id="settings">
+                <div class="pair">
+                  <label
+                    >Workers<input
+                      id="workers"
+                      type="number"
+                      min="1"
+                      max="8"
+                      required /></label
+                  ><label
+                    >Queue slots<input
+                      id="capacity"
+                      type="number"
+                      min="1"
+                      max="500"
+                      required
+                  /></label>
+                </div>
+                <label
+                  >Scheduling<select id="policy">
+                    <option>FCFS</option>
+                    <option>Priority</option>
+                  </select></label
+                >
+                <label
+                  >Resource budget<input
+                    id="budget"
+                    type="number"
+                    min="1"
+                    max="1024"
+                    required
+                /></label>
+                <button class="wide">Apply to fresh run</button>
+              </form>
+            </article>
+          </aside>
+          <div class="stack">
+            <article>
+              <div class="row">
+                <h2>Worker pool</h2>
+                <span id="peak"></span>
+              </div>
+              <div id="pool"></div>
+              <div class="row">
+                <h2>Waiting queue</h2>
+                <span id="slots"></span>
+              </div>
+              <div id="queue"></div>
+              <div id="usage"></div>
+            </article>
+            <article>
+              <div class="row">
+                <h2>Execution trace</h2>
+                <span id="traceid"></span>
+              </div>
+              <div class="scroll" id="events"></div>
+            </article>
+            <article>
+              <h2>Job history</h2>
+              <div class="scroll" id="history"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="Tests" hidden>
+        <div class="heading">
+          <div>
+            <div class="kicker">T01 – T25</div>
+            <h1>Test Center</h1>
+          </div>
+          <div class="actions">
+            <button id="retry">Rerun failed</button
+            ><button class="primary" id="all">▷ &nbsp; Run all tests</button>
+          </div>
+        </div>
+        <p id="summary"></p>
+        <div id="cases"></div>
+      </section>
+      <section id="Experiments" hidden>
+        <div class="heading">
+          <div>
+            <div class="kicker">T19 – T25 &nbsp; / &nbsp; E26</div>
+            <h1>Experiments</h1>
+          </div>
+        </div>
+        <p>
+          Run the published case or change one factor for a personal
+          measurement. Variations stay separate from graded runs.
+        </p>
+        <div id="labs"></div>
+      </section>
+      <section id="Benchmarks" hidden>
+        <div class="heading">
+          <div>
+            <div class="kicker">MEASURED PERFORMANCE</div>
+            <h1>Benchmarks</h1>
+          </div>
+          <a href="/api/export/benchmarks.csv">Download CSV ↓</a>
+        </div>
+        <div id="charts"></div>
+      </section>
+      <section id="Evidence" hidden>
+        <div class="heading">
+          <div>
+            <div class="kicker">LOCAL ARCHIVE</div>
+            <h1>Evidence</h1>
+          </div>
+          <div class="actions">
+            <a href="/api/export/results.json">Results JSON ↓</a
+            ><a href="/api/export/results.csv">Results CSV ↓</a
+            ><a href="/api/export/traces.json">Traces ↓</a>
+          </div>
+        </div>
+        <p>
+          All attempts, newest first. Times are local. Open a result to inspect
+          each check and its trace.
+        </p>
+        <div id="archive"></div>
+      </section>
+      <footer>
+        Operating Systems &amp; System Programming &nbsp; / &nbsp; Kadir Has
+        University
+      </footer>
+    </main>
+    <dialog id="detail">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button onclick="this.closest('dialog').close()">Close ×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="/charts.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

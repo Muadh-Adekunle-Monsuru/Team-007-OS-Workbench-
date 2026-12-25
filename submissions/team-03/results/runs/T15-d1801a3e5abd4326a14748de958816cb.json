@@ -1,0 +1,63 @@
+{
+ "test_id": "T15",
+ "execution_id": "T15-d1801a3e5abd4326a14748de958816cb",
+ "title": "Failed child, service survives",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS",
+  "budget": 4
+ },
+ "input": {
+  "first": {
+   "a": 7,
+   "b": 5,
+   "exit_code": 2
+  },
+  "second": {
+   "a": 7,
+   "b": 5
+  }
+ },
+ "expected": "Only the first job fails, with exit code 2. The next returns 12 on the same service.",
+ "observed": {
+  "first": {
+   "state": "Failed",
+   "error": "child exited with code 2",
+   "parent_pid": 68626,
+   "child_pid": 68678,
+   "exit_code": 2
+  },
+  "second": {
+   "state": "Completed",
+   "parent_pid": 68626,
+   "child_pid": 68679,
+   "exit_code": 0,
+   "reply": 12
+  },
+  "units_in_use_after_failure": 0
+ },
+ "checks": [
+  {
+   "check": "the first job failed with exit code 2",
+   "ok": true
+  },
+  {
+   "check": "its resources were released",
+   "ok": true
+  },
+  {
+   "check": "the second job returned 12",
+   "ok": true
+  },
+  {
+   "check": "same service, all workers alive",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T15-d1801a3e5abd4326a14748de958816cb.jsonl#L1-L32",
+ "started": "2026-12-25T09:17:15.801+00:00",
+ "duration_s": 0.04,
+ "tables": {}
+}

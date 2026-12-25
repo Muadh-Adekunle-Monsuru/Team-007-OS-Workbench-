@@ -1,0 +1,13 @@
+workers,trial,completed,elapsed_s,throughput_jobs_s,mean_queue_wait_ms,trace_ref
+1,1,12,3.0086,3.989,1378.92,traces/T21.jsonl
+1,2,12,3.0096,3.987,1379.59,traces/T21-2.jsonl
+1,3,12,3.011,3.985,1379.95,traces/T21-3.jsonl
+2,1,12,1.5047,7.975,627.14,traces/T21-4.jsonl
+2,2,12,1.5052,7.972,627.12,traces/T21-5.jsonl
+2,3,12,1.5062,7.967,627.61,traces/T21-6.jsonl
+4,1,12,0.7543,15.909,251.87,traces/T21-7.jsonl
+4,2,12,0.7538,15.92,251.53,traces/T21-8.jsonl
+4,3,12,0.7539,15.918,251.68,traces/T21-9.jsonl
+8,1,12,0.5026,23.875,84.36,traces/T21-10.jsonl
+8,2,12,0.5025,23.881,84.6,traces/T21-11.jsonl
+8,3,12,0.5024,23.884,84.31,traces/T21-12.jsonl

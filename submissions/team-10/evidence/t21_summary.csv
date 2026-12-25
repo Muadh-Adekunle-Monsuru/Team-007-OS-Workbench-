@@ -1,0 +1,5 @@
+workers,trials,median_elapsed_s,median_throughput_jobs_s,median_mean_queue_wait_ms
+1,3,3.0096,3.987,1379.59
+2,3,1.5052,7.972,627.14
+4,3,0.7539,15.918,251.68
+8,3,0.5025,23.881,84.36

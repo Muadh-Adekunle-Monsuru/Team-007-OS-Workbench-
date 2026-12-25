@@ -1,0 +1,509 @@
+{
+ "test_id": "T13",
+ "execution_id": "T13-bb1d97862bbb42a5822051076b469e5b",
+ "title": "Lock ordering",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "requests": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "A"
+   ]
+  ],
+  "hold_ms": 50,
+  "rounds": 10,
+  "limit_ms": 5000
+ },
+ "expected": "Every round takes A before B in both jobs and finishes within 5 s.",
+ "observed": {
+  "round_ms": [
+   100.9,
+   101.5,
+   101.5,
+   102.2,
+   101.7,
+   101.9,
+   101.1,
+   101.5,
+   101.7,
+   102.5
+  ],
+  "jobs": 20,
+  "all_took_A_before_B": true,
+  "rounds": [
+   {
+    "round": 1,
+    "jobs": {
+     "T13-J1": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J2": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 2,
+    "jobs": {
+     "T13-J3": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J4": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 3,
+    "jobs": {
+     "T13-J5": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J6": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 4,
+    "jobs": {
+     "T13-J7": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J8": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 5,
+    "jobs": {
+     "T13-J9": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J10": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 6,
+    "jobs": {
+     "T13-J11": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J12": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 7,
+    "jobs": {
+     "T13-J13": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J14": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 8,
+    "jobs": {
+     "T13-J15": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J16": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 9,
+    "jobs": {
+     "T13-J17": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J18": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   },
+   {
+    "round": 10,
+    "jobs": {
+     "T13-J19": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ],
+     "T13-J20": [
+      [
+       "LOCK_ACQUIRED",
+       "A"
+      ],
+      [
+       "LOCK_ACQUIRED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "B"
+      ],
+      [
+       "LOCK_RELEASED",
+       "A"
+      ]
+     ]
+    },
+    "finished": true,
+    "within_limit": true,
+    "ordered": true
+   }
+  ],
+  "releases": 40,
+  "workers_used": 3
+ },
+ "checks": [
+  {
+   "check": "both jobs finished in every round",
+   "ok": true
+  },
+  {
+   "check": "each job acquired A then B and released B then A in every round",
+   "ok": true
+  },
+  {
+   "check": "each round took under 5 s",
+   "ok": true
+  },
+  {
+   "check": "at least two workers took part",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T13-bb1d97862bbb42a5822051076b469e5b.jsonl#L1-L218",
+ "started": "2026-12-25T09:17:14.756+00:00",
+ "duration_s": 1.02,
+ "tables": {}
+}

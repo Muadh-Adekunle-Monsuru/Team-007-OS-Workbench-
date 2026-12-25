@@ -1,0 +1,17 @@
+{"n": 1, "t_ms": 255.852, "wall": "2026-12-25T09:17:06.022+00:00", "run": "T02", "event": "TEST_START", "job": null, "worker": null, "detail": {"title": "Invalid input is rejected", "execution_id": "T02-3ae374ac99d94cdc9e4a0b9c3d2dc9bb"}}
+{"n": 2, "t_ms": 256.076, "wall": "2026-12-25T09:17:06.022+00:00", "run": "T02", "event": "ENGINE_START", "job": null, "worker": null, "detail": {"workers": 1, "capacity": 20, "policy": "FCFS", "budget": null, "dispatch_held": false}}
+{"n": 3, "t_ms": 256.341, "wall": "2026-12-25T09:17:06.023+00:00", "run": "T02", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68631, "reason": "queue empty"}}
+{"n": 4, "t_ms": 256.457, "wall": "2026-12-25T09:17:06.023+00:00", "run": "T02", "event": "JOB_REJECTED", "job": null, "worker": null, "detail": {"type": "wait", "params": {"ms": -1}, "tag": null, "reason": "invalid job: ms must be between 0 and 600000, got -1"}}
+{"n": 5, "t_ms": 256.493, "wall": "2026-12-25T09:17:06.023+00:00", "run": "T02", "event": "JOB_QUEUED", "job": "T02-J1", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": null, "waiting": 1}}
+{"n": 6, "t_ms": 256.598, "wall": "2026-12-25T09:17:06.023+00:00", "run": "T02", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 1, "slept_ms": 0.1, "cpu_ms": 0.042}}
+{"n": 7, "t_ms": 256.707, "wall": "2026-12-25T09:17:06.023+00:00", "run": "T02", "event": "JOB_RUNNING", "job": "T02-J1", "worker": "W1", "detail": {"priority": 5, "waited_ms": 0.2, "running": 1, "waiting": [], "used": 0}}
+{"n": 8, "t_ms": 356.846, "wall": "2026-12-25T09:17:06.123+00:00", "run": "T02", "event": "JOB_COMPLETED", "job": "T02-J1", "worker": "W1", "detail": {"ran_ms": 100.1, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 9, "t_ms": 356.943, "wall": "2026-12-25T09:17:06.123+00:00", "run": "T02", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68631, "reason": "queue empty"}}
+{"n": 10, "t_ms": 357.025, "wall": "2026-12-25T09:17:06.123+00:00", "run": "T02", "event": "STOP_REQUESTED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0}}
+{"n": 11, "t_ms": 357.183, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 1, "slept_ms": 0.2, "cpu_ms": 0.026}}
+{"n": 12, "t_ms": 357.218, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "WORKER_EXIT", "job": null, "worker": "W1", "detail": {}}
+{"n": 13, "t_ms": 357.324, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "ENGINE_STOPPED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}}
+{"n": 14, "t_ms": 357.366, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "negative wait rejected with a reason"}}
+{"n": 15, "t_ms": 357.387, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "only the valid job entered the queue"}}
+{"n": 16, "t_ms": 357.398, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the valid job completed"}}
+{"n": 17, "t_ms": 357.41, "wall": "2026-12-25T09:17:06.124+00:00", "run": "T02", "event": "TEST_PASS", "job": null, "worker": null, "detail": {}}

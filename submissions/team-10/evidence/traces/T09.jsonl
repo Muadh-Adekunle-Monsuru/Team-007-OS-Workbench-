@@ -1,0 +1,18 @@
+{"seq": 1, "t": 1821.706875, "event": "run_started", "run": "T09", "workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 1821.70762, "event": "dispatch_paused"}
+{"seq": 3, "t": 1821.707756, "event": "queued", "job": "J0001", "type": "wait", "params": {"ms": 100}, "priority": 3, "client_tag": "A", "queued": 1, "running": 0}
+{"seq": 4, "t": 1821.707825, "event": "queued", "job": "J0002", "type": "wait", "params": {"ms": 100}, "priority": 1, "client_tag": "B", "queued": 2, "running": 0}
+{"seq": 5, "t": 1821.707881, "event": "queued", "job": "J0003", "type": "wait", "params": {"ms": 100}, "priority": 2, "client_tag": "C", "queued": 3, "running": 0}
+{"seq": 6, "t": 1821.717997, "event": "worker_blocked", "worker": 1}
+{"seq": 7, "t": 1821.71823, "event": "dispatch_released", "queued": 3, "running": 0}
+{"seq": 8, "t": 1821.718343, "event": "worker_woke", "worker": 1}
+{"seq": 9, "t": 1821.718416, "event": "dispatched", "job": "J0001", "worker": 1, "priority": 3, "client_tag": "A", "policy": "fcfs", "queued": 2, "running": 1}
+{"seq": 10, "t": 1821.818982, "event": "completed", "job": "J0001", "worker": 1, "result": "waited 100 ms", "error": null, "queued": 2, "running": 0}
+{"seq": 11, "t": 1821.819139, "event": "dispatched", "job": "J0002", "worker": 1, "priority": 1, "client_tag": "B", "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 12, "t": 1821.919802, "event": "completed", "job": "J0002", "worker": 1, "result": "waited 100 ms", "error": null, "queued": 1, "running": 0}
+{"seq": 13, "t": 1821.919944, "event": "dispatched", "job": "J0003", "worker": 1, "priority": 2, "client_tag": "C", "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 14, "t": 1822.020291, "event": "completed", "job": "J0003", "worker": 1, "result": "waited 100 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 15, "t": 1822.020388, "event": "worker_blocked", "worker": 1}
+{"seq": 16, "t": 1822.020459, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 17, "t": 1822.020503, "event": "worker_woke", "worker": 1}
+{"seq": 18, "t": 1822.020744, "event": "stopped", "workers_joined": 1, "queued": 0, "running": 0}

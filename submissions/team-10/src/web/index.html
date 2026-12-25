@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS Workbench</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--soft:#5a6875;--line:#d8dfe5;--main:#0b5c8a;--main-deep:#08476b;--main-soft:#eaf4f9;--ok:#19703d;--bad:#b3261e;--busy:#8a5300}
+@media(prefers-color-scheme:dark){:root{--bg:#11171c;--card:#1a2228;--ink:#e8edf1;--soft:#a0adb8;--line:#33404a;--main:#6bb8e6;--main-deep:#3989b7;--main-soft:#243843;--ok:#6fcf97;--bad:#ff8a80;--busy:#f2b45c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 10px}#view{font-weight:600;color:var(--main)}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:16px 20px;max-width:1500px;margin:auto}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px;min-width:0}
+label{display:block;margin-bottom:8px;color:var(--soft);font-size:13px}label.row{display:flex;gap:8px;align-items:center}
+input:not([type=checkbox]),select{display:block;width:100%;padding:7px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);font:inherit}
+button{position:relative;isolation:isolate;overflow:hidden;min-height:38px;padding:8px 14px;border:1px solid var(--main);border-radius:8px;background:var(--card);color:var(--main);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(23,33,43,.08);transition:transform 160ms ease,box-shadow 180ms ease,background-color 180ms ease,border-color 180ms ease}
+button::after{content:"";position:absolute;z-index:-1;top:50%;left:50%;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%);pointer-events:none}
+button:hover:not(:disabled){transform:translateY(-2px);background:var(--main-soft);box-shadow:0 5px 12px rgba(23,33,43,.14)}
+button:active:not(:disabled){transform:translateY(0) scale(.97);box-shadow:0 1px 2px rgba(23,33,43,.1)}
+button:active:not(:disabled)::after{animation:button-ripple 420ms ease-out}
+button:focus-visible{outline:3px solid var(--main);outline-offset:3px}
+button.primary{border-color:transparent;background:linear-gradient(135deg,var(--main),var(--main-deep));color:var(--card);box-shadow:0 3px 8px rgba(11,92,138,.2)}
+button.primary:hover:not(:disabled){background:linear-gradient(135deg,var(--main-deep),var(--main));box-shadow:0 6px 14px rgba(11,92,138,.28)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+@keyframes button-ripple{0%{transform:translate(-50%,-50%) scale(1);opacity:.2}100%{transform:translate(-50%,-50%) scale(18);opacity:0}}
+@media(prefers-reduced-motion:reduce){button,button::after{transition:none}button:hover:not(:disabled),button:active:not(:disabled){transform:none}button:active:not(:disabled)::after{animation:none}}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>section{margin:0}.two{margin-bottom:16px}
+#lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.lane,.job{border:1px solid var(--line);border-radius:6px;padding:8px;overflow-wrap:anywhere}
+.lane.busy{border:2px solid var(--busy);padding:7px}.lane b,.job b{display:block}#queue{display:flex;flex-wrap:wrap;gap:8px}small,.soft{color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}th{color:var(--soft);font-weight:600}
+#tests td:nth-child(-n+2),th{white-space:nowrap}.scroll{max-height:300px;overflow:auto}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+#message{min-height:22px;margin:8px 0 0}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>OS Workbench</h1><span>Showing: <span id="view">...</span></span><span id="summary" class="soft"></span></header>
+<main>
+<div>
+<section><h2>Submit a job</h2>
+<form id="form">
+<label>Type<select id="type"><option value="wait">Timed wait</option><option value="counter">CPU: shared counter</option><option value="file">File: append a line</option><option value="file_io">File: write, sync, read</option><option value="child">Child process: sum</option><option value="fail">Child process: exit code 2</option></select></label>
+<div id="params"></div>
+<label>Priority (lower runs first)<input id="priority" type="number" value="0" step="1"></label>
+<label>Client tag (optional)<input id="tag" maxlength="100"></label>
+<label>Budget units (optional)<input id="units" type="number" min="1"></label>
+<label class="row"><input id="hold" type="checkbox">Hold the job until released</label>
+<button class="primary">Submit job</button>
+</form><p id="message" role="status"></p></section>
+<section><h2>Settings</h2>
+<form id="config">
+<label>Workers<input id="workers" type="number" min="1" max="64" value="1"></label>
+<label>Waiting slots<input id="capacity" type="number" min="1" max="10000" value="20"></label>
+<label>Policy<select id="policy"><option value="fcfs">First come, first served</option><option value="priority">Priority</option></select></label>
+<button>Apply settings</button></form></section>
+<section><h2>Control</h2><div class="buttons">
+<button data-post="/api/pause">Pause dispatch</button><button data-post="/api/resume">Resume dispatch</button>
+<button data-post="/api/release">Release held jobs</button><button data-post="/api/stop">Graceful stop</button><button data-post="/api/reset">Reset</button></div></section>
+</div>
+<div>
+<section><h2>Workers</h2><div id="lanes"></div></section>
+<section><h2 id="queueTitle">Queue</h2><div id="queue"></div></section>
+<div class="two">
+<section><h2>Finished jobs</h2><div class="scroll"><table><thead><tr><th>Job</th><th>Type</th><th>Worker</th><th>Wait / run (ms)</th><th>Result</th></tr></thead><tbody id="done"></tbody></table></div></section>
+<section><h2>Rejected submissions</h2><div class="scroll"><table><thead><tr><th>Tag</th><th>Reason</th></tr></thead><tbody id="rejected"></tbody></table></div></section>
+</div>
+<section><h2>Test Center</h2><div class="buttons"><button class="primary" id="all">Run all 25 tests</button><button data-export="csv">Export CSV</button><button data-export="json">Export JSON</button><span id="testStatus" role="status" class="soft"></span></div>
+<div class="scroll" style="max-height:420px;margin-top:10px"><table><thead><tr><th>Test</th><th>Result</th><th>Expected</th><th>Observed</th><th></th></tr></thead><tbody id="tests"></tbody></table></div></section>
+<section><h2 id="logTitle">Live event log</h2><div class="buttons" style="margin-bottom:8px"><button id="live" hidden>Back to live log</button></div><div class="scroll" id="logBox"><table><thead><tr><th>#</th><th>Time (s)</th><th>Event</th><th>Details</th></tr></thead><tbody id="log"></tbody></table></div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const FIELDS={wait:[["ms","Milliseconds",1000]],counter:[["increments","Increments",10000]],file:[["text","Text","OK"]],file_io:[["cycles","Cycles",12],["bytes","Bytes per cycle",4096]],child:[["a","First integer",7],["b","Second integer",5]],fail:[]};
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined&&text!==null)n.textContent=text;if(cls)n.className=cls;return n}
+function row(cells){const r=el("tr");for(const c of cells){const d=el("td");c instanceof Node?d.append(c):d.textContent=c??"";r.append(d)}return r}
+function say(text,bad){$("message").textContent=text;$("message").className=bad?"bad":"ok"}
+async function post(path,body={}){try{const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);refresh();return d}catch(e){say(e.message,true);refresh();return null}}
+function drawParams(){$("params").replaceChildren(...FIELDS[$("type").value].map(([name,label,value])=>{const l=el("label",label),i=el("input");i.name=name;i.value=value;if(typeof value==="number"){i.type="number";i.step=1}l.append(i);return l}))}
+$("type").onchange=drawParams;drawParams();
+$("form").onsubmit=async e=>{e.preventDefault();const params={};for(const i of $("params").querySelectorAll("input"))params[i.name]=i.type==="number"?Number(i.value):i.value;if($("units").value)params.units=Number($("units").value);if($("hold").checked)params.gate="hold";const d=await post("/api/jobs",{type:$("type").value,params,priority:Number($("priority").value),client_tag:$("tag").value||null});if(d)say("Accepted "+d.id)};
+$("config").onsubmit=async e=>{e.preventDefault();if(await post("/api/config",{workers:Number($("workers").value),capacity:Number($("capacity").value),policy:$("policy").value}))say("Settings applied")};
+for(const b of document.querySelectorAll("[data-post]"))b.onclick=async()=>{if(await post(b.dataset.post))say(b.textContent+": done")};
+for(const b of document.querySelectorAll("[data-export]"))b.onclick=()=>location.href="/api/export?format="+b.dataset.export;
+$("all").onclick=()=>post("/api/tests/run");
+const ms=(a,b)=>((b-a)*1000).toFixed(1);
+let testKey="",configKey="";
+function draw(s){
+ const c=s.config;$("view").textContent=s.view;
+ $("summary").textContent=`${c.workers} worker${c.workers>1?"s":""} · ${c.policy==="fcfs"?"FCFS":"Priority"} · budget ${s.budget.used}/${s.budget.total} · counter ${s.counter} · ${s.held} held`+(c.stopped?" · stopped":c.stopping?" · stopping":c.paused?" · dispatch paused":"");
+ $("lanes").replaceChildren(...Array.from({length:c.workers},(_,i)=>{const j=s.running.find(j=>j.worker_id===i+1),d=el("div",null,"lane"+(j?" busy":""));d.append(el("b","Worker "+(i+1)),el("span",j?`${j.id} ${j.type}`:c.stopped?"Joined":"Idle"));if(j?.client_tag)d.append(el("small"," "+j.client_tag));return d}));
+ $("queueTitle").textContent=`Queue: ${s.queued.length} of ${c.capacity} waiting slots`;
+ $("queue").replaceChildren(...(s.queued.length?s.queued.map(j=>{const d=el("div",null,"job");d.append(el("b",j.id+" "+j.type),el("small",`priority ${j.priority}${j.client_tag?" · "+j.client_tag:""}`));return d}):[el("span","No jobs waiting","soft")]));
+ $("done").replaceChildren(...[...s.completed,...s.failed].sort((a,b)=>b.finished_at-a.finished_at).slice(0,100).map(j=>row([j.id+(j.client_tag?" "+j.client_tag:""),j.type,j.worker_id,`${ms(j.submitted_at,j.started_at)} / ${ms(j.started_at,j.finished_at)}`,el("span",j.error??j.result,j.error?"bad":"ok")])));
+ $("rejected").replaceChildren(...s.rejections.slice().reverse().slice(0,100).map(r=>row([r.client_tag??"none",r.reason])));
+ const ck=[c.workers,c.capacity,c.policy].join();if(s.interactive&&ck!==configKey){configKey=ck;$("workers").value=c.workers;$("capacity").value=c.capacity;$("policy").value=c.policy}
+ const t=s.tests,results=Object.values(t.results),key=JSON.stringify([t.running,t.results]);
+ if(key!==testKey){testKey=key;
+  $("testStatus").textContent=t.running?`Running ${t.running}...`:results.length?`${results.filter(r=>r.passed).length} passed, ${results.filter(r=>!r.passed).length} failed, ${t.ids.length-results.length} not run`:"No tests run yet";
+  $("all").disabled=!!t.running;
+  $("tests").replaceChildren(...t.ids.map(id=>{const r=t.results[id],b=el("div",null,"buttons"),run=el("button","Run");run.disabled=!!t.running;run.setAttribute("aria-label","Run "+id);run.onclick=()=>post("/api/tests/run",{ids:[id]});b.append(run);if(r){const v=el("button","Trace");v.setAttribute("aria-label","Show trace of "+id);v.onclick=()=>trace(id);b.append(v)}
+   return row([id,t.running===id?el("span","Running"):r?el("span",r.passed?"Pass":"Fail",r.passed?"ok":"bad"):"Not run",r?.expected,el("span",r?(typeof r.observed==="string"?r.observed:JSON.stringify(r.observed)):"","mono"),b])}))}
+}
+let busy=false,again=false;
+async function refresh(){if(busy){again=true;return}busy=true;try{draw(await(await fetch("/api/state")).json())}catch{$("summary").textContent="Server not reachable"}setTimeout(()=>{busy=false;if(again){again=false;refresh()}},80)}
+let live=[],pinned=false,start=0;
+function line(e,t0){const{seq,t,event,...rest}=e;const r=row([seq,(t-t0).toFixed(4),event,el("span",Object.entries(rest).filter(([,v])=>v!==null).map(([k,v])=>`${k}=${typeof v==="object"?JSON.stringify(v):v}`).join("  "),"mono")]);return r}
+function drawLog(items,title){$("logTitle").textContent=title;$("log").replaceChildren(...items.slice(-1000).map(e=>line(e,items[0].t)))}
+async function trace(id){const items=await(await fetch("/api/trace?test="+id)).json();pinned=true;$("live").hidden=false;drawLog(items,`Trace of ${id}: ${items.length} events`+(items.length>1000?", last 1000 shown":""));$("logTitle").scrollIntoView({behavior:"smooth"})}
+$("live").onclick=()=>{pinned=false;$("live").hidden=true;$("log").replaceChildren();if(live.length)drawLog(live,"Live event log")};
+const stream=new EventSource("/api/events");
+stream.addEventListener("view",()=>{live=[];if(!pinned)$("log").replaceChildren();refresh()});
+stream.onmessage=m=>{const e=JSON.parse(m.data);live.push(e);if(!pinned){$("log").append(line(e,live[0].t));while($("log").rows?.length>1000||$("log").children.length>1000)$("log").firstChild.remove();$("logBox").scrollTop=$("logBox").scrollHeight}refresh()};
+setInterval(refresh,2000);refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{"seq": 1, "t_ms": 0.075, "run_id": "T07-0008", "test_id": "T07", "event": "engine.started", "job_id": null, "worker_id": null, "data": {"workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4, "budget_unit": "units"}}
+{"seq": 2, "t_ms": 0.505, "run_id": "T07-0008", "test_id": "T07", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 3, "t_ms": 3001.177, "run_id": "T07-0008", "test_id": "T07", "event": "job.queued", "job_id": "T07-0008-J001", "worker_id": null, "data": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 1}}
+{"seq": 4, "t_ms": 3001.231, "run_id": "T07-0008", "test_id": "T07", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 5, "t_ms": 3001.242, "run_id": "T07-0008", "test_id": "T07", "event": "job.running", "job_id": "T07-0008-J001", "worker_id": "W1", "data": {"tag": null, "priority": 5, "waiting": 0, "running": 1}}
+{"seq": 6, "t_ms": 3101.547, "run_id": "T07-0008", "test_id": "T07", "event": "job.completed", "job_id": "T07-0008-J001", "worker_id": "W1", "data": {"tag": null, "result": {"waited_ms": 100}, "error": null, "waiting": 0, "running": 0}}
+{"seq": 7, "t_ms": 3101.611, "run_id": "T07-0008", "test_id": "T07", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 8, "t_ms": 3101.855, "run_id": "T07-0008", "test_id": "T07", "event": "engine.draining", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0}}
+{"seq": 9, "t_ms": 3102.303, "run_id": "T07-0008", "test_id": "T07", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 10, "t_ms": 3102.337, "run_id": "T07-0008", "test_id": "T07", "event": "worker.finished", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 11, "t_ms": 3102.807, "run_id": "T07-0008", "test_id": "T07", "event": "worker.joined", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 12, "t_ms": 3102.838, "run_id": "T07-0008", "test_id": "T07", "event": "files.closed", "job_id": null, "worker_id": null, "data": {"closed": 0}}
+{"seq": 13, "t_ms": 3102.85, "run_id": "T07-0008", "test_id": "T07", "event": "engine.stopped", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0, "budget_used": 0}}

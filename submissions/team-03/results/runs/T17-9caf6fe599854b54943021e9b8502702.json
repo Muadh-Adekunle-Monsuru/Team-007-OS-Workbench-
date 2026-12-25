@@ -1,0 +1,171 @@
+{
+ "test_id": "T17",
+ "execution_id": "T17-9caf6fe599854b54943021e9b8502702",
+ "title": "Benchmark: 1, 2, 4 workers",
+ "pass": true,
+ "settings": {
+  "workers": [
+   1,
+   2,
+   4
+  ],
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "jobs": 12,
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 250
+   }
+  },
+  "trials": 3
+ },
+ "expected": "Nine runs of the same 12 jobs and one median row per setting.",
+ "observed": {
+  "median_elapsed_s": {
+   "1": 3.003646224999102,
+   "2": 1.5027248060014244,
+   "4": 0.7524581140005466
+  },
+  "more_workers_finished_sooner": true,
+  "finding": "Median elapsed time was 3.00 s with one worker and 0.75 s with four (3.99x). Four workers can overlap the waits in three batches of four."
+ },
+ "checks": [
+  {
+   "check": "9 raw runs, each completed the same 12 jobs",
+   "ok": true
+  },
+  {
+   "check": "one summary row per setting",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T17-9caf6fe599854b54943021e9b8502702.jsonl#L1-L469",
+ "started": "2026-12-25T09:17:16.045+00:00",
+ "duration_s": 15.8,
+ "tables": {
+  "runs": [
+   {
+    "trial": 1,
+    "trace_run": "T17/w1r1",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 3.003625003000707,
+    "throughput_jobs_s": 3.995172495904668,
+    "mean_queue_wait_ms": 1376.852067833018,
+    "process_cpu_s": 0.004754109000000006
+   },
+   {
+    "trial": 2,
+    "trace_run": "T17/w1r2",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 3.003920630999346,
+    "throughput_jobs_s": 3.9947793147942905,
+    "mean_queue_wait_ms": 1376.950781249737,
+    "process_cpu_s": 0.005056549999999993
+   },
+   {
+    "trial": 3,
+    "trace_run": "T17/w1r3",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 3.003646224999102,
+    "throughput_jobs_s": 3.995144268364557,
+    "mean_queue_wait_ms": 1376.7656355830695,
+    "process_cpu_s": 0.005336463999999985
+   },
+   {
+    "trial": 1,
+    "trace_run": "T17/w2r1",
+    "workers": 2,
+    "jobs_completed": 12,
+    "elapsed_s": 1.5027839930007758,
+    "throughput_jobs_s": 7.9851795440263285,
+    "mean_queue_wait_ms": 626.396074917011,
+    "process_cpu_s": 0.005326315999999998
+   },
+   {
+    "trial": 2,
+    "trace_run": "T17/w2r2",
+    "workers": 2,
+    "jobs_completed": 12,
+    "elapsed_s": 1.5024250280002889,
+    "throughput_jobs_s": 7.987087392954221,
+    "mean_queue_wait_ms": 626.0513081665522,
+    "process_cpu_s": 0.005120169000000008
+   },
+   {
+    "trial": 3,
+    "trace_run": "T17/w2r3",
+    "workers": 2,
+    "jobs_completed": 12,
+    "elapsed_s": 1.5027248060014244,
+    "throughput_jobs_s": 7.9854940519219895,
+    "mean_queue_wait_ms": 626.1077517506237,
+    "process_cpu_s": 0.005213483000000019
+   },
+   {
+    "trial": 1,
+    "trace_run": "T17/w4r1",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7524581140005466,
+    "throughput_jobs_s": 15.947731543753786,
+    "mean_queue_wait_ms": 250.95036900044457,
+    "process_cpu_s": 0.005373089999999969
+   },
+   {
+    "trial": 2,
+    "trace_run": "T17/w4r2",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7521283750011207,
+    "throughput_jobs_s": 15.954723154783409,
+    "mean_queue_wait_ms": 250.85923208416716,
+    "process_cpu_s": 0.00561937899999998
+   },
+   {
+    "trial": 3,
+    "trace_run": "T17/w4r3",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7527935639991483,
+    "throughput_jobs_s": 15.940625124703612,
+    "mean_queue_wait_ms": 251.10784533277788,
+    "process_cpu_s": 0.0058460120000000115
+   }
+  ],
+  "summary": [
+   {
+    "workers": 1,
+    "trials": 3,
+    "elapsed_s": 3.003646224999102,
+    "throughput_jobs_s": 3.995144268364557,
+    "mean_queue_wait_ms": 1376.852067833018,
+    "process_cpu_s": 0.005056549999999993,
+    "speedup": 1.0
+   },
+   {
+    "workers": 2,
+    "trials": 3,
+    "elapsed_s": 1.5027248060014244,
+    "throughput_jobs_s": 7.9854940519219895,
+    "mean_queue_wait_ms": 626.1077517506237,
+    "process_cpu_s": 0.005213483000000019,
+    "speedup": 1.998799921984022
+   },
+   {
+    "workers": 4,
+    "trials": 3,
+    "elapsed_s": 0.7524581140005466,
+    "throughput_jobs_s": 15.947731543753786,
+    "mean_queue_wait_ms": 250.95036900044457,
+    "process_cpu_s": 0.00561937899999998,
+    "speedup": 3.9917786373912634
+   }
+  ]
+ }
+}

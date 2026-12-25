@@ -1,0 +1,9 @@
+{"seq": 1, "t": 1813.594849, "event": "run_started", "run": "T02", "workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 1813.595709, "event": "rejected", "reason": "ms must be from 0 to 600000, got -1", "type": "wait", "client_tag": null}
+{"seq": 3, "t": 1813.595961, "event": "queued", "job": "J0001", "type": "wait", "params": {"ms": 100}, "priority": 0, "client_tag": null, "queued": 1, "running": 0}
+{"seq": 4, "t": 1813.596176, "event": "dispatched", "job": "J0001", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 5, "t": 1813.69678, "event": "completed", "job": "J0001", "worker": 1, "result": "waited 100 ms", "error": null, "queued": 0, "running": 0}
+{"seq": 6, "t": 1813.707183, "event": "worker_blocked", "worker": 1}
+{"seq": 7, "t": 1813.710152, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 8, "t": 1813.710255, "event": "worker_woke", "worker": 1}
+{"seq": 9, "t": 1813.710478, "event": "stopped", "workers_joined": 1, "queued": 0, "running": 0}

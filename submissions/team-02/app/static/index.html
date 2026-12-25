@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Workbench</title>
+<style>
+:root{
+  --bg:#F2F4F7; --panel:#FFFFFF; --sunk:#E8ECF2; --line:#D3DAE4;
+  --ink:#17202C; --ink2:#4B5668; --ink3:#768196;
+  --accent:#2F5BD3; --accent-ink:#FFFFFF;
+  --q:#8A6D1F; --q-bg:#FBF1D6; --run:#2F5BD3; --run-bg:#E4EBFC;
+  --ok:#137A4F; --ok-bg:#DFF3E9; --bad:#B4322A; --bad-bg:#FBE3E1;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#10141B; --panel:#171D27; --sunk:#1F2633; --line:#2B3445;
+  --ink:#E5E9F0; --ink2:#AAB4C5; --ink3:#7F8AA0;
+  --accent:#7D9DF4; --accent-ink:#0E1420;
+  --q:#E3C36A; --q-bg:#3A311A; --run:#8FAAF6; --run-bg:#1E2A48;
+  --ok:#52C892; --ok-bg:#163527; --bad:#F08077; --bad-bg:#3D1C1A;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans)}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+h1{font-size:18px;margin:0;letter-spacing:-.01em}
+h1 small{font-weight:400;color:var(--ink3);font-size:13px;margin-left:8px}
+h2{font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label{font-size:12px;color:var(--ink2);display:flex;flex-direction:column;gap:2px}
+input,select,textarea{font:13px var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+input[type=number]{width:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{font:600 13px var(--sans);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.danger{color:var(--bad)}
+button.small{padding:2px 8px;font-size:12px}
+main{display:grid;grid-template-columns:320px 1fr;gap:14px;padding:14px 18px;max-width:1600px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font:600 22px var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--ink3)}
+.pill{display:inline-block;font:600 11px var(--mono);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.Queued{color:var(--q);background:var(--q-bg)} .Running{color:var(--run);background:var(--run-bg)}
+.Completed,.PASS{color:var(--ok);background:var(--ok-bg)} .Failed,.FAIL,.rej{color:var(--bad);background:var(--bad-bg)}
+.none{color:var(--ink3);background:var(--sunk)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.lane{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--sunk);min-height:62px}
+.lane.busy{background:var(--run-bg);border-color:var(--run)}
+.lane .w{font:600 12px var(--mono);color:var(--ink3)}
+.lane .j{font:600 14px var(--mono)}
+.lane .d{font-size:12px;color:var(--ink2)}
+.queue{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;align-items:center}
+.chip{font:12px var(--mono);border:1px solid var(--q);background:var(--q-bg);color:var(--q);border-radius:5px;padding:2px 7px}
+.empty{color:var(--ink3);font-size:13px}
+.tbl{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--sunk);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+td.m{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.wrap{max-width:420px;word-break:break-word}
+#log{font:12px/1.45 var(--mono);background:var(--sunk);border-radius:6px;padding:8px;height:320px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+#log .e-rejected,#log .e-failed,#log .e-lock_timeout{color:var(--bad)}
+#log .e-completed{color:var(--ok)}
+#log .e-started,#log .e-worker_wake{color:var(--run)}
+#log .e-worker_idle_wait,#log .e-dispatch_hold,#log .e-stop_requested{color:var(--q)}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.test{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.test .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.test .obs{font-size:12px;color:var(--ink2);word-break:break-word}
+.test.running{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+#msg{font:12px var(--mono);min-height:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+a{color:var(--accent)}
+@media (max-width:1000px){main{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>OS Workbench <small>Concurrent Job Processing Platform</small></h1>
+  <div class="controls">
+    <label>Workers<input id="cfg-workers" type="number" min="1" value="1"></label>
+    <label>Capacity<input id="cfg-capacity" type="number" min="1" value="20"></label>
+    <label>Policy<select id="cfg-policy"><option value="fcfs">FCFS</option><option value="priority">Priority</option></select></label>
+    <label>Budget<input id="cfg-budget" type="number" min="0" placeholder="none"></label>
+    <button id="apply" class="primary">Apply settings</button>
+    <button id="hold">Hold dispatch</button>
+    <button id="release">Release dispatch</button>
+    <button id="stop" class="danger">Graceful stop</button>
+    <button id="reset">Reset</button>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+    <section class="panel">
+      <h2>Submit job</h2>
+      <label>Type
+        <select id="j-type">
+          <option value="wait">wait: W(ms)</option>
+          <option value="cpu">cpu: shared counter</option>
+          <option value="file">file: append JSON line</option>
+          <option value="child">child: helper over pipe</option>
+          <option value="locks">locks: A/B resources</option>
+          <option value="fileio">fileio: write+fsync+read</option>
+        </select>
+      </label>
+      <label>Parameters (JSON)<textarea id="j-params" rows="2">{"ms": 250}</textarea></label>
+      <div class="row">
+        <label>Priority<input id="j-priority" type="number" value="0"></label>
+        <label>Units<input id="j-units" type="number" min="0" value="0"></label>
+        <label>Copies<input id="j-count" type="number" min="1" value="1"></label>
+      </div>
+      <div class="row">
+        <label style="flex:1">Tag<input id="j-tag" placeholder="optional"></label>
+        <label style="flex-direction:row;align-items:center;gap:6px"><input id="j-hold" type="checkbox">Hold when running</label>
+      </div>
+      <button id="submit" class="primary">Submit</button>
+      <div id="msg"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Rejections</h2>
+      <div id="rejections" class="empty">None yet</div>
+    </section>
+  </div>
+
+  <div class="col">
+    <div class="stats" id="stats"></div>
+
+    <section class="panel">
+      <div class="row" style="justify-content:space-between"><h2>Workers</h2><span id="status" class="pill none"></span></div>
+      <div class="lanes" id="lanes"></div>
+      <h2>Waiting queue <span id="qorder" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+      <div class="queue" id="queue"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel">
+        <h2>Jobs</h2>
+        <div class="tbl"><table>
+          <thead><tr><th>ID</th><th>Type</th><th>Pri</th><th>State</th><th>Worker</th><th>Submit</th><th>Start</th><th>Finish</th><th>Result / error</th></tr></thead>
+          <tbody id="jobs"></tbody>
+        </table></div>
+      </section>
+      <section class="panel">
+        <div class="row" style="justify-content:space-between"><h2>Event log</h2><input id="filter" placeholder="filter, e.g. J0003 or lock"></div>
+        <div id="log" aria-live="off"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>Test Center <span id="tsummary" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+        <div class="row">
+          <button id="run-core">Run T01–T18</button>
+          <button id="run-all" class="primary">Run all T01–T25</button>
+          <a href="/api/export.json">Export JSON</a>
+          <a href="/api/export.csv">Export CSV</a>
+          <a href="/api/trace.jsonl">Trace</a>
+        </div>
+      </div>
+      <div class="tests" id="tests"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const api = async (path, body) => {
+  const r = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || r.statusText);
+  return data;
+};
+const msg = (t, bad) => { $("msg").textContent = t; $("msg").style.color = bad ? "var(--bad)" : "var(--ok)"; };
+
+const DEFAULTS = {wait:{ms:250}, cpu:{increments:10000}, file:{text:"OK"}, child:{a:7,b:5,fail:false},
+                  locks:{order:["A","B"],hold_ms:50}, fileio:{cycles:12,size:4096}};
+$("j-type").onchange = () => $("j-params").value = JSON.stringify(DEFAULTS[$("j-type").value]);
+
+$("submit").onclick = async () => {
+  let params;
+  try { params = JSON.parse($("j-params").value || "{}"); } catch { return msg("Parameters must be valid JSON", true); }
+  const n = Math.max(1, +$("j-count").value || 1), out = [];
+  for (let i = 0; i < n; i++) {
+    const r = await api("/api/jobs", {type:$("j-type").value, params, priority:+$("j-priority").value,
+      units:+$("j-units").value, tag:$("j-tag").value || null, hold:$("j-hold").checked});
+    out.push(r.id || "rejected: " + r.rejected);
+  }
+  msg(out.join(", "), out.some(x => x.startsWith("rejected")));
+  tick();
+};
+$("apply").onclick = async () => {
+  try {
+    const b = $("cfg-budget").value;
+    await api("/api/config", {workers:+$("cfg-workers").value, capacity:+$("cfg-capacity").value,
+      policy:$("cfg-policy").value, budget: b === "" || +b === 0 ? null : +b});
+    msg("Settings applied");
+  } catch (e) { msg(e.message, true); }
+};
+$("hold").onclick = () => api("/api/dispatch/hold", {}).then(tick);
+$("release").onclick = () => api("/api/dispatch/release", {}).then(tick);
+$("stop").onclick = () => api("/api/stop", {}).then(() => msg("Graceful stop requested"));
+$("reset").onclick = () => api("/api/reset", {}).then(() => { msg("Reset"); lastEvent = 0; $("log").textContent = ""; }).catch(e => msg(e.message, true));
+window.releaseJob = id => api(`/api/jobs/${id}/release`, {}).then(tick);
+
+let cfgLoaded = false;
+async function tick() {
+  const s = await api("/api/state");
+  const st = s.settings;
+  if (!cfgLoaded) {
+    $("cfg-workers").value = st.workers; $("cfg-capacity").value = st.capacity;
+    $("cfg-policy").value = st.policy; $("cfg-budget").value = st.budget ?? ""; cfgLoaded = true;
+  }
+  const stats = [
+    ["Waiting", `${s.waiting.length}/${st.capacity}`], ["Running", `${s.running}/${st.workers}`],
+    ["Peak running", s.peak_running], ["Completed", s.counts.Completed], ["Failed", s.counts.Failed],
+    ["Rejected", s.rejected], ["Budget used", st.budget ? `${s.budget_used}/${st.budget}` : "–"],
+    ["Counter", s.counter.toLocaleString()],
+  ];
+  $("stats").innerHTML = stats.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join("");
+  const status = s.stopping ? ["Stopping / stopped", "Failed"] : s.dispatch_held ? ["Dispatch held", "Queued"]
+               : [`${st.policy.toUpperCase()} · ${s.workers_alive} worker threads`, "Completed"];
+  $("status").textContent = status[0]; $("status").className = "pill " + status[1];
+
+  const byWorker = Object.fromEntries(s.running_jobs.map(j => [j.worker, j]));
+  const now = s.jobs.length ? Math.max(...s.jobs.map(j => j.finished_ms || j.started_ms || j.submitted_ms || 0)) : 0;
+  $("lanes").innerHTML = Array.from({length: st.workers}, (_, i) => {
+    const w = `W${i + 1}`, j = byWorker[w];
+    return j ? `<div class="lane busy"><div class="w">${w} · running</div><div class="j">${j.id} <span class="d">${esc(j.type)} p${j.priority}</span></div>
+      <div class="d">${esc(JSON.stringify(j.params))}${j.held ? ` <button class="small" onclick="releaseJob('${j.id}')">Release</button>` : ""}</div></div>`
+      : `<div class="lane"><div class="w">${w} · idle</div><div class="d">blocked in cond.wait()</div></div>`;
+  }).join("");
+  $("qorder").textContent = `(dispatch order, ${st.policy === "priority" ? "lowest priority number first" : "arrival order"})`;
+  $("queue").innerHTML = s.waiting.length ? s.waiting.map(j => `<span class="chip">${j.id} ${j.type}${j.priority ? " p" + j.priority : ""}${j.units ? " " + j.units + "u" : ""}</span>`).join("")
+                                          : `<span class="empty">Empty</span>`;
+  $("jobs").innerHTML = s.jobs.slice(-80).reverse().map(j => `<tr>
+    <td class="m">${j.id}</td><td>${esc(j.type)}</td><td class="m">${j.priority}</td>
+    <td><span class="pill ${j.state}">${j.state}</span>${j.held ? ` <button class="small" onclick="releaseJob('${j.id}')">Release</button>` : ""}</td>
+    <td class="m">${j.worker ?? ""}</td><td class="m">${fmt(j.submitted_ms)}</td><td class="m">${fmt(j.started_ms)}</td><td class="m">${fmt(j.finished_ms)}</td>
+    <td class="wrap">${esc(j.error ?? (j.result ? JSON.stringify(j.result) : ""))}</td></tr>`).join("");
+  $("rejections").innerHTML = s.rejections.length ? s.rejections.slice().reverse().map(r =>
+    `<div><span class="pill rej">rejected</span> ${esc(r.type)} ${esc(JSON.stringify(r.params))}: ${esc(r.reason)}</div>`).join("")
+    : "None yet";
+  $("rejections").className = s.rejections.length ? "" : "empty";
+  if (s.last_event > lastEvent) await pullEvents();
+}
+const fmt = ms => ms == null ? "" : (ms / 1000).toFixed(3);
+
+let lastEvent = 0;
+async function pullEvents() {
+  const evs = await api(`/api/events?since=${lastEvent}`);
+  if (!evs.length) return;
+  lastEvent = evs[evs.length - 1].n;
+  const log = $("log"), atBottom = log.scrollTop + log.clientHeight >= log.scrollHeight - 20, f = $("filter").value.toLowerCase();
+  const frag = document.createDocumentFragment();
+  for (const e of evs) {
+    const {n, t_ms, wall, event, thread, ...rest} = e;
+    const line = `#${n} ${(t_ms / 1000).toFixed(3)}s [${thread}] ${event} ${JSON.stringify(rest)}`;
+    const div = document.createElement("div");
+    div.className = "e-" + event; div.textContent = line;
+    if (f && !line.toLowerCase().includes(f)) div.hidden = true;
+    frag.appendChild(div);
+  }
+  log.appendChild(frag);
+  while (log.childElementCount > 1500) log.firstChild.remove();
+  if (atBottom) log.scrollTop = log.scrollHeight;
+}
+$("filter").oninput = () => { const f = $("filter").value.toLowerCase();
+  for (const d of $("log").children) d.hidden = !!f && !d.textContent.toLowerCase().includes(f); };
+
+async function tests() {
+  const t = await api("/api/tests");
+  const res = t.results, running = t.status.running;
+  const passed = Object.values(res).filter(r => r.passed).length, failed = Object.values(res).filter(r => !r.passed).length;
+  $("tsummary").textContent = `· ${passed} passed · ${failed} failed · ${t.tests.length - passed - failed} not run${running ? ` · running ${running}` : ""}`;
+  $("tests").innerHTML = t.tests.map(({id, title}) => {
+    const r = res[id];
+    return `<div class="test ${running === id ? "running" : ""}"><div class="top"><b>${id}</b> <span style="flex:1">${esc(title)}</span>
+      <span class="pill ${r ? (r.passed ? "PASS" : "FAIL") : "none"}">${running === id ? "RUNNING" : r ? (r.passed ? "PASS" : "FAIL") : "NOT RUN"}</span>
+      <button class="small" onclick="runTests(['${id}'])" ${running ? "disabled" : ""}>Run</button></div>
+      ${r ? `<div class="obs">${esc(r.observed)}</div><div class="obs" style="color:var(--ink3)">${r.duration_s}s · ${esc(r.trace_ref)}</div>` : ""}</div>`;
+  }).join("");
+}
+window.runTests = ids => api("/api/tests/run", {tests: ids}).then(tests).catch(e => msg(e.message, true));
+$("run-all").onclick = () => runTests(null);
+$("run-core").onclick = () => runTests(Array.from({length:18}, (_, i) => "T" + String(i + 1).padStart(2, "0")));
+
+tick(); tests();
+setInterval(() => tick().catch(() => {}), 400);
+setInterval(() => tests().catch(() => {}), 1000);
+</script>
+</body>
+</html>

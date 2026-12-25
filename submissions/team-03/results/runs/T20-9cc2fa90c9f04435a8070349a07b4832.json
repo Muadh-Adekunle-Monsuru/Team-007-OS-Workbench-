@@ -1,0 +1,99 @@
+{
+ "test_id": "T20",
+ "execution_id": "T20-9cc2fa90c9f04435a8070349a07b4832",
+ "title": "Deadlock and recovery",
+ "pass": true,
+ "settings": {
+  "workers": 2,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "requests": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "A"
+   ]
+  ],
+  "timeout_ms": 200
+ },
+ "expected": "Opposite order: both time out after 200 ms and back off. Common order: both finish.",
+ "observed": {
+  "opposite_order": [
+   "circular wait: B not free after 200 ms, released A",
+   "circular wait: A not free after 200 ms, released B"
+  ],
+  "waited_ms": [
+   200.07785900088493,
+   200.02651899994817
+  ],
+  "common_order": [
+   "Completed",
+   "Completed"
+  ],
+  "ordered_locks": {
+   "T20-J1": [
+    [
+     "LOCK_ACQUIRED",
+     "A"
+    ],
+    [
+     "LOCK_ACQUIRED",
+     "B"
+    ],
+    [
+     "LOCK_RELEASED",
+     "B"
+    ],
+    [
+     "LOCK_RELEASED",
+     "A"
+    ]
+   ],
+   "T20-J2": [
+    [
+     "LOCK_ACQUIRED",
+     "A"
+    ],
+    [
+     "LOCK_ACQUIRED",
+     "B"
+    ],
+    [
+     "LOCK_RELEASED",
+     "B"
+    ],
+    [
+     "LOCK_RELEASED",
+     "A"
+    ]
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "opposite order: both jobs hit the timeout",
+   "ok": true
+  },
+  {
+   "check": "both waited about the configured timeout",
+   "ok": true
+  },
+  {
+   "check": "common order: both jobs finished",
+   "ok": true
+  },
+  {
+   "check": "common order: both jobs acquired A then B and released B then A",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T20-9cc2fa90c9f04435a8070349a07b4832.jsonl#L1-L60",
+ "started": "2026-12-25T09:17:32.163+00:00",
+ "duration_s": 0.31,
+ "tables": {}
+}

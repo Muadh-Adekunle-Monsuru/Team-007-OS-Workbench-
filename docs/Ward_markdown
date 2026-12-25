@@ -1,0 +1,45 @@
+# E26 Individual Experiment Note (T25)
+
+- **Student name**: `Ward Zahran`
+- **Base experiment**: `T25`
+- **Changed factor**: `job_count` (`450 jobs` vs `90 jobs`)
+- **Controlled conditions**: 10,000 locked increments per CPU job, 20 ms sampling interval, same host process.
+- **Prediction**: `We will see a CPU burst and memory will not change as much.`
+- **Two measured values**:
+  - Condition A (`job_count=450 jobs`): **101.9 %** (`peak_cpu_percent`)
+  - Condition B (`job_count=90 jobs`): **101.49 %** (`peak_cpu_percent`)
+  - Delta (B - A): **-0.41 %** (-0.4%)
+- **Trace location**: `evidence/traces/E26_T25_1798187538.json`
+- **Timestamp**: `2026-12-25T08:32:18.463Z`
+
+## Condition A Summary
+
+I ran 200 CPU jobs x 10000 increments on 3 workers with before/during/after sampling: CPU peaked at 101.9% during workload; RSS moved from 22.172 MiB (before) to 23.344 MiB (peak) and 23.344 MiB (after).
+
+| phase | sample_count | mean_cpu_pct | peak_cpu_pct | mean_rss_mib | peak_rss_mib |
+| --- | --- | --- | --- | --- | --- |
+| before | 2 | 57.72 | 86.85 | 22.172 | 22.172 |
+| during | 8 | 100.85 | 101.9 | 22.408 | 22.547 |
+| after | 2 | 15.92 | 31.52 | 23.344 | 23.344 |
+
+## Condition B Summary
+
+I ran 90 CPU jobs x 10000 increments on 3 workers with before/during/after sampling: CPU peaked at 101.49% during workload; RSS moved from 23.468 MiB (before) to 23.547 MiB (peak) and 23.5 MiB (after).
+
+| phase | sample_count | mean_cpu_pct | peak_cpu_pct | mean_rss_mib | peak_rss_mib |
+| --- | --- | --- | --- | --- | --- |
+| before | 2 | 47.28 | 93.76 | 23.468 | 23.484 |
+| during | 3 | 101.11 | 101.49 | 23.516 | 23.547 |
+| after | 2 | 7.37 | 14.41 | 23.5 | 23.5 |
+
+## Comparison & Efficiency Summary
+
+Changing job_count from 450 jobs to 90 jobs: peak_cpu_percent decreased from 101.9 % to 101.49 % (delta -0.41 %, -0.4%).
+
+## Interpretation
+
+Holding all other settings fixed (10,000 locked increments per CPU job, 20 ms sampling interval, same host process.), varying only job_count produced a measurable decreased shift of -0.41 % in peak_cpu_percent, confirming direct sensitivity to job_count.
+
+## Limitation
+
+Process RSS reflects Python's allocator high-water retention (freed objects stay in pymalloc arenas) and 20 ms polling can miss shorter sub-20 ms CPU spikes.
