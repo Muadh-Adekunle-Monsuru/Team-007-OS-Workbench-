@@ -1,0 +1,45 @@
+{"seq": 1, "t": 1858.351342, "event": "run_started", "run": "T22", "workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 1858.351939, "event": "dispatch_paused"}
+{"seq": 3, "t": 1858.352061, "event": "queued", "job": "J0001", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 1, "running": 0}
+{"seq": 4, "t": 1858.352129, "event": "queued", "job": "J0002", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 2, "running": 0}
+{"seq": 5, "t": 1858.352193, "event": "queued", "job": "J0003", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 3, "running": 0}
+{"seq": 6, "t": 1858.352476, "event": "queued", "job": "J0004", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 4, "running": 0}
+{"seq": 7, "t": 1858.352591, "event": "queued", "job": "J0005", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 5, "running": 0}
+{"seq": 8, "t": 1858.352671, "event": "queued", "job": "J0006", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 6, "running": 0}
+{"seq": 9, "t": 1858.352724, "event": "queued", "job": "J0007", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 7, "running": 0}
+{"seq": 10, "t": 1858.352788, "event": "queued", "job": "J0008", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 8, "running": 0}
+{"seq": 11, "t": 1858.352843, "event": "queued", "job": "J0009", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 9, "running": 0}
+{"seq": 12, "t": 1858.35289, "event": "queued", "job": "J0010", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 10, "running": 0}
+{"seq": 13, "t": 1858.35295, "event": "queued", "job": "J0011", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 11, "running": 0}
+{"seq": 14, "t": 1858.353016, "event": "queued", "job": "J0012", "type": "counter", "params": {"increments": 10000}, "priority": 0, "client_tag": null, "queued": 12, "running": 0}
+{"seq": 15, "t": 1858.353106, "event": "worker_blocked", "worker": 1}
+{"seq": 16, "t": 1858.353181, "event": "dispatch_released", "queued": 12, "running": 0}
+{"seq": 17, "t": 1858.353273, "event": "worker_woke", "worker": 1}
+{"seq": 18, "t": 1858.353315, "event": "dispatched", "job": "J0001", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 11, "running": 1}
+{"seq": 19, "t": 1858.356458, "event": "completed", "job": "J0001", "worker": 1, "result": 10000, "error": null, "queued": 11, "running": 0}
+{"seq": 20, "t": 1858.356621, "event": "dispatched", "job": "J0002", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 10, "running": 1}
+{"seq": 21, "t": 1858.359452, "event": "completed", "job": "J0002", "worker": 1, "result": 10000, "error": null, "queued": 10, "running": 0}
+{"seq": 22, "t": 1858.359699, "event": "dispatched", "job": "J0003", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 9, "running": 1}
+{"seq": 23, "t": 1858.362386, "event": "completed", "job": "J0003", "worker": 1, "result": 10000, "error": null, "queued": 9, "running": 0}
+{"seq": 24, "t": 1858.36302, "event": "dispatched", "job": "J0004", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 8, "running": 1}
+{"seq": 25, "t": 1858.368584, "event": "completed", "job": "J0004", "worker": 1, "result": 10000, "error": null, "queued": 8, "running": 0}
+{"seq": 26, "t": 1858.368797, "event": "dispatched", "job": "J0005", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 7, "running": 1}
+{"seq": 27, "t": 1858.372696, "event": "completed", "job": "J0005", "worker": 1, "result": 10000, "error": null, "queued": 7, "running": 0}
+{"seq": 28, "t": 1858.372868, "event": "dispatched", "job": "J0006", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 6, "running": 1}
+{"seq": 29, "t": 1858.375721, "event": "completed", "job": "J0006", "worker": 1, "result": 10000, "error": null, "queued": 6, "running": 0}
+{"seq": 30, "t": 1858.375977, "event": "dispatched", "job": "J0007", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 5, "running": 1}
+{"seq": 31, "t": 1858.377851, "event": "completed", "job": "J0007", "worker": 1, "result": 10000, "error": null, "queued": 5, "running": 0}
+{"seq": 32, "t": 1858.378003, "event": "dispatched", "job": "J0008", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 4, "running": 1}
+{"seq": 33, "t": 1858.380022, "event": "completed", "job": "J0008", "worker": 1, "result": 10000, "error": null, "queued": 4, "running": 0}
+{"seq": 34, "t": 1858.380134, "event": "dispatched", "job": "J0009", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 3, "running": 1}
+{"seq": 35, "t": 1858.383384, "event": "completed", "job": "J0009", "worker": 1, "result": 10000, "error": null, "queued": 3, "running": 0}
+{"seq": 36, "t": 1858.383531, "event": "dispatched", "job": "J0010", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 2, "running": 1}
+{"seq": 37, "t": 1858.385958, "event": "completed", "job": "J0010", "worker": 1, "result": 10000, "error": null, "queued": 2, "running": 0}
+{"seq": 38, "t": 1858.386056, "event": "dispatched", "job": "J0011", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 1, "running": 1}
+{"seq": 39, "t": 1858.389613, "event": "completed", "job": "J0011", "worker": 1, "result": 10000, "error": null, "queued": 1, "running": 0}
+{"seq": 40, "t": 1858.389802, "event": "dispatched", "job": "J0012", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 41, "t": 1858.392713, "event": "completed", "job": "J0012", "worker": 1, "result": 10000, "error": null, "queued": 0, "running": 0}
+{"seq": 42, "t": 1858.392915, "event": "worker_blocked", "worker": 1}
+{"seq": 43, "t": 1858.393046, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 44, "t": 1858.393113, "event": "worker_woke", "worker": 1}
+{"seq": 45, "t": 1858.393552, "event": "stopped", "workers_joined": 1, "queued": 0, "running": 0}

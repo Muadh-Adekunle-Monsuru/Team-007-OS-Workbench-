@@ -1,0 +1,10 @@
+{"seq": 7686, "run": 76, "t": 2176477.694, "wall": 1798184851.917001, "type": "test_started", "job": null, "worker": null, "data": {"test": "T02", "title": "Invalid input"}}
+{"seq": 7687, "run": 76, "t": 2176477.802, "wall": 1798184851.9171112, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 7688, "run": 76, "t": 2176477.817, "wall": 1798184851.917124, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 7689, "run": 77, "t": 2176478.449, "wall": 1798184851.917759, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 1, "capacity": 20, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T02"}}
+{"seq": 7690, "run": 77, "t": 2176478.751, "wall": 1798184851.918059, "type": "job_rejected", "job": null, "worker": null, "data": {"id": "R0191", "code": "invalid_input", "reason": "Wait time (ms) must be between 0 and 60000, got -1", "type": "wait", "tag": null}}
+{"seq": 7691, "run": 77, "t": 2176478.8, "wall": 1798184851.918108, "type": "job_queued", "job": "J1274", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 7692, "run": 77, "t": 2176478.877, "wall": 1798184851.918188, "type": "job_started", "job": "J1274", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 7693, "run": 77, "t": 2176584.142, "wall": 1798184852.0234501, "type": "job_completed", "job": "J1274", "worker": "W1", "data": {"run_ms": 105.204}}
+{"seq": 7694, "run": 77, "t": 2176584.242, "wall": 1798184852.023547, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 7695, "run": 77, "t": 2176588.301, "wall": 1798184852.027606, "type": "test_verdict", "job": null, "worker": null, "data": {"test": "T02", "result": "pass"}}

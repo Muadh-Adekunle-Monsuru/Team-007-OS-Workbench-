@@ -1,0 +1,39 @@
+{"seq": 1, "t_ms": 0.052, "run_id": "T16-0019", "test_id": "T16", "event": "engine.started", "job_id": null, "worker_id": null, "data": {"workers": 3, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}}
+{"seq": 2, "t_ms": 0.296, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 3, "t_ms": 0.475, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 4, "t_ms": 0.698, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 5, "t_ms": 0.806, "run_id": "T16-0019", "test_id": "T16", "event": "job.queued", "job_id": "T16-0019-J001", "worker_id": null, "data": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 3, "tag": "first", "hold": true, "waiting": 1}}
+{"seq": 6, "t_ms": 0.882, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 7, "t_ms": 0.912, "run_id": "T16-0019", "test_id": "T16", "event": "budget.reserved", "job_id": "T16-0019-J001", "worker_id": "W1", "data": {"units": 3, "used": 3, "limit": 4}}
+{"seq": 8, "t_ms": 0.921, "run_id": "T16-0019", "test_id": "T16", "event": "job.running", "job_id": "T16-0019-J001", "worker_id": "W1", "data": {"tag": "first", "priority": 5, "waiting": 0, "running": 1}}
+{"seq": 9, "t_ms": 0.94, "run_id": "T16-0019", "test_id": "T16", "event": "job.held", "job_id": "T16-0019-J001", "worker_id": "W1", "data": {}}
+{"seq": 10, "t_ms": 0.98, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 11, "t_ms": 0.994, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 12, "t_ms": 1.028, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 13, "t_ms": 1.043, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 14, "t_ms": 1.123, "run_id": "T16-0019", "test_id": "T16", "event": "job.queued", "job_id": "T16-0019-J002", "worker_id": null, "data": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 2, "tag": "waits", "hold": false, "waiting": 1}}
+{"seq": 15, "t_ms": 1.167, "run_id": "T16-0019", "test_id": "T16", "event": "job.rejected", "job_id": null, "worker_id": null, "data": {"rejection_id": "T16-0019-X001", "code": "impossible", "reason": "needs 5 units, but the whole budget is 4", "type": "wait", "tag": "impossible", "params": {"ms": 100}}}
+{"seq": 16, "t_ms": 201.792, "run_id": "T16-0019", "test_id": "T16", "event": "job.released", "job_id": "T16-0019-J001", "worker_id": "W1", "data": {}}
+{"seq": 17, "t_ms": 302.157, "run_id": "T16-0019", "test_id": "T16", "event": "budget.released", "job_id": "T16-0019-J001", "worker_id": "W1", "data": {"units": 3, "used": 0, "limit": 4}}
+{"seq": 18, "t_ms": 302.203, "run_id": "T16-0019", "test_id": "T16", "event": "job.completed", "job_id": "T16-0019-J001", "worker_id": "W1", "data": {"tag": "first", "result": {"waited_ms": 100}, "error": null, "waiting": 1, "running": 0}}
+{"seq": 19, "t_ms": 302.235, "run_id": "T16-0019", "test_id": "T16", "event": "budget.reserved", "job_id": "T16-0019-J002", "worker_id": "W1", "data": {"units": 2, "used": 2, "limit": 4}}
+{"seq": 20, "t_ms": 302.241, "run_id": "T16-0019", "test_id": "T16", "event": "job.running", "job_id": "T16-0019-J002", "worker_id": "W1", "data": {"tag": "waits", "priority": 5, "waiting": 0, "running": 1}}
+{"seq": 21, "t_ms": 302.343, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 22, "t_ms": 302.355, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 23, "t_ms": 302.419, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 24, "t_ms": 302.428, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 25, "t_ms": 402.867, "run_id": "T16-0019", "test_id": "T16", "event": "budget.released", "job_id": "T16-0019-J002", "worker_id": "W1", "data": {"units": 2, "used": 0, "limit": 4}}
+{"seq": 26, "t_ms": 402.901, "run_id": "T16-0019", "test_id": "T16", "event": "job.completed", "job_id": "T16-0019-J002", "worker_id": "W1", "data": {"tag": "waits", "result": {"waited_ms": 100}, "error": null, "waiting": 0, "running": 0}}
+{"seq": 27, "t_ms": 402.925, "run_id": "T16-0019", "test_id": "T16", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 28, "t_ms": 403.106, "run_id": "T16-0019", "test_id": "T16", "event": "engine.draining", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0}}
+{"seq": 29, "t_ms": 403.282, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 30, "t_ms": 403.291, "run_id": "T16-0019", "test_id": "T16", "event": "worker.finished", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 31, "t_ms": 403.348, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 32, "t_ms": 403.367, "run_id": "T16-0019", "test_id": "T16", "event": "worker.finished", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 33, "t_ms": 403.443, "run_id": "T16-0019", "test_id": "T16", "event": "worker.woke", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 34, "t_ms": 403.484, "run_id": "T16-0019", "test_id": "T16", "event": "worker.finished", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 35, "t_ms": 403.736, "run_id": "T16-0019", "test_id": "T16", "event": "worker.joined", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 36, "t_ms": 403.76, "run_id": "T16-0019", "test_id": "T16", "event": "worker.joined", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 37, "t_ms": 403.768, "run_id": "T16-0019", "test_id": "T16", "event": "worker.joined", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 38, "t_ms": 403.777, "run_id": "T16-0019", "test_id": "T16", "event": "files.closed", "job_id": null, "worker_id": null, "data": {"closed": 0}}
+{"seq": 39, "t_ms": 403.784, "run_id": "T16-0019", "test_id": "T16", "event": "engine.stopped", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0, "budget_used": 0}}

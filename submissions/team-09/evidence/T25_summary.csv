@@ -1,0 +1,4 @@
+phase,samples,mean_cpu_percent,peak_cpu_percent,mean_rss_mib,peak_rss_mib
+before,19,1.6,30.9,36.44,36.44
+during,9,85.6,110.8,36.63,36.69
+after,20,3.1,31.0,36.68,36.7

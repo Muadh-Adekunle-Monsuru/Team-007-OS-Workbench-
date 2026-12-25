@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Workbench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="/static/vendor/gsap.min.js" defer></script>
+<script src="/static/vendor/chart.umd.min.js" defer></script>
+<script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <strong class="brand">OS Workbench</strong>
+  <nav aria-label="Pages">
+    <a href="#live">Live</a>
+    <a href="#tests">Tests</a>
+    <a href="#results">Results</a>
+  </nav>
+  <div class="top-state">
+    <span>Pool <b id="pool-state" class="tag">Connecting</b></span>
+    <span>Server <b id="conn-state" class="tag" role="status">Connecting</b></span>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="banner" class="banner" role="status" hidden></div>
+
+<section id="page-live" class="page" aria-label="Live">
+  <h1 class="sr">Live</h1>
+  <div class="live-grid">
+    <div class="live-main">
+      <section class="panel" aria-labelledby="h-map">
+        <div class="panel-head">
+          <h2 id="h-map">Job map</h2>
+          <dl class="counts" id="counts"></dl>
+        </div>
+        <div class="stage-scroll"><div id="stage" class="stage"><svg id="tracks" aria-hidden="true"></svg></div></div>
+        <p id="queue-note" class="note" role="status"></p>
+      </section>
+      <section class="panel" aria-labelledby="h-time">
+        <div class="panel-head">
+          <h2 id="h-time">Worker timeline</h2>
+          <span class="muted" id="timeline-note"></span>
+        </div>
+        <div id="timeline" class="timeline" role="group" aria-label="One row per worker. Use the arrow keys to move between jobs."></div>
+      </section>
+      <div class="two">
+        <section class="panel" aria-labelledby="h-res">
+          <div class="panel-head"><h2 id="h-res">Resource usage</h2></div>
+          <div id="resources" class="resources"></div>
+        </section>
+        <section class="panel" aria-labelledby="h-log">
+          <div class="panel-head"><h2 id="h-log">Event log</h2>
+            <label class="check"><input type="checkbox" id="log-waits"> Show worker waits</label></div>
+          <ol id="log" class="log" tabindex="0" aria-label="Events, newest first"></ol>
+        </section>
+      </div>
+    </div>
+
+    <aside class="controls" aria-label="Controls">
+      <form id="job-form" class="panel" novalidate>
+        <h2>Submit a job</h2>
+        <label>Type
+          <select name="type">
+            <option value="wait">Timed wait</option>
+            <option value="cpu">CPU: locked counter</option>
+            <option value="file">File</option>
+            <option value="child">Child process</option>
+          </select></label>
+        <div data-for="wait"><label>Wait time (ms) <input name="ms" type="number" value="1500"></label></div>
+        <div data-for="cpu" hidden><label>Increments <input name="increments" type="number" value="10000"></label></div>
+        <div data-for="file" hidden><label>Operation
+          <select name="operation"><option value="append">Append one line</option><option value="cycle">Write, sync, read back × 12</option></select></label></div>
+        <div data-for="child" hidden>
+          <label>Numbers to add <input name="numbers" type="text" value="7, 5"></label>
+          <label class="check"><input name="fault" type="checkbox"> Make it exit with code 2</label></div>
+        <div class="row3">
+          <label>Priority <input name="priority" type="number" value="5"></label>
+          <label>Units <input name="units" type="number" value="0"></label>
+          <label>MiB <input name="memory_mib" type="number" value="0"></label>
+        </div>
+        <label class="check"><input name="hold" type="checkbox"> Hold once running</label>
+        <div class="submit-row">
+          <label>Copies <input name="count" type="number" value="1"></label>
+          <button class="primary" type="submit">Submit</button>
+        </div>
+        <p class="hint">Lower priority number runs first.</p>
+      </form>
+
+      <section class="panel" aria-labelledby="h-gate">
+        <h2 id="h-gate">Dispatch</h2>
+        <div class="buttons"><button id="btn-hold" type="button">Hold</button><button id="btn-release" type="button">Release</button></div>
+        <p class="hint">Hold pauses dispatch. Release also frees held jobs.</p>
+      </section>
+
+      <form id="settings-form" class="panel" novalidate>
+        <h2>Scheduler</h2>
+        <label>Policy
+          <select name="policy"><option value="fcfs">First come, first served</option><option value="priority">Priority</option></select></label>
+        <div class="row2">
+          <label>Workers <input name="workers" type="number" value="3"></label>
+          <label>Queue capacity <input name="capacity" type="number" value="20"></label>
+        </div>
+        <button type="submit">Apply and start clean run</button>
+        <p class="hint" id="settings-hint">Needs no unfinished jobs.</p>
+      </form>
+
+      <section class="panel" aria-labelledby="h-pool">
+        <h2 id="h-pool">Worker pool</h2>
+        <div class="buttons three"><button id="btn-stop" type="button">Stop</button><button id="btn-start" type="button">Start</button><button id="btn-reset" type="button">Reset</button></div>
+        <p class="hint">Stop finishes accepted jobs first.</p>
+      </section>
+    </aside>
+  </div>
+</section>
+
+<section id="page-tests" class="page" aria-label="Tests" hidden>
+  <div class="page-head">
+    <div><h1>Tests</h1><p id="tests-summary" class="muted" role="status"></p></div>
+    <div class="buttons">
+      <button id="run-all" class="primary" type="button">Run all</button>
+      <button id="tests-reset" type="button">Reset</button>
+      <a class="button" href="/api/tests/export.csv" download>Export CSV</a>
+      <a class="button" href="/api/tests/export.json" download>Export JSON</a>
+    </div>
+  </div>
+  <div id="test-list"></div>
+</section>
+
+<section id="page-results" class="page" aria-label="Results" hidden>
+  <div class="page-head"><div><h1>Results</h1><p class="muted">Every value was measured by a test run on this computer.</p></div></div>
+  <div id="results"></div>
+</section>
+</main>
+
+<aside id="drawer" class="drawer" role="dialog" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head"><h2 id="drawer-title" tabindex="-1"></h2><button id="drawer-close" type="button">Close</button></div>
+  <div id="drawer-body"></div>
+</aside>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

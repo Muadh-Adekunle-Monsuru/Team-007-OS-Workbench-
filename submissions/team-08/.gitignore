@@ -1,0 +1,6 @@
+runtime/
+private/
+evidence/local/
+.DS_Store
+*.zip
+node_modules/

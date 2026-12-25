@@ -1,0 +1,10 @@
+{"run": 30, "seq": 1, "ms": 0.182, "utc": "2026-12-25T07:55:50.691+00:00", "event": "engine_started", "workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 30, "seq": 2, "ms": 0.371, "utc": "2026-12-25T07:55:50.691+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 30, "seq": 3, "ms": 1.079, "utc": "2026-12-25T07:55:50.692+00:00", "event": "race_step", "thread": "T2", "step": 1, "read": 0, "wrote": 1}
+{"run": 30, "seq": 4, "ms": 1.17, "utc": "2026-12-25T07:55:50.692+00:00", "event": "race_step", "thread": "T1", "step": 1, "read": 0, "wrote": 1}
+{"run": 30, "seq": 5, "ms": 1.252, "utc": "2026-12-25T07:55:50.692+00:00", "event": "race_step", "thread": "T2", "step": 2, "read": 1, "wrote": 2}
+{"run": 30, "seq": 6, "ms": 1.293, "utc": "2026-12-25T07:55:50.692+00:00", "event": "race_step", "thread": "T1", "step": 2, "read": 1, "wrote": 2}
+{"run": 30, "seq": 7, "ms": 1.387, "utc": "2026-12-25T07:55:50.692+00:00", "event": "race_step", "thread": "T2", "step": 3, "read": 2, "wrote": 3}
+{"run": 30, "seq": 8, "ms": 1.416, "utc": "2026-12-25T07:55:50.692+00:00", "event": "race_step", "thread": "T1", "step": 3, "read": 2, "wrote": 3}
+{"run": 30, "seq": 9, "ms": 5.167, "utc": "2026-12-25T07:55:50.696+00:00", "event": "race_result", "locked": false, "expected": 200, "final": 100, "lost_updates": 100}
+{"run": 30, "seq": 10, "ms": 5.933, "utc": "2026-12-25T07:55:50.697+00:00", "event": "race_result", "locked": true, "expected": 200, "final": 200, "lost_updates": 0}

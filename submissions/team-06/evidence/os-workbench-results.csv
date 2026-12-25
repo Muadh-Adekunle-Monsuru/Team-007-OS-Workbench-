@@ -1,0 +1,220 @@
+test_id,title,settings,input,expected,observed,result,trace,run_at,duration_ms
+T01,"One job, start to finish","[{""workers"": 1, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Submit W(250).,One ID passes through Queued and Running to Completed. Timestamps are ordered.,"State path: J1273 queued → started → completed; Timestamps ordered: submitted 2176214.5, started 2176214.6, finished 2176466.4 ms; Waited at least 250 ms: 251.8 ms",pass,traces/T01-20261225-104731-650204.jsonl#7671-7684,2026-12-25T10:47:31+03:00,259.5
+T02,Invalid input,"[{""workers"": 1, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Submit W(−1), then W(100).",Reject the negative value with a reason. Only the valid job enters the queue and completes.,"Negative wait rejected: Wait time (ms) must be between 0 and 60000, got -1; Only the valid job queued: J1274; All 1 jobs complete: 1 Completed",pass,traces/T02-20261225-104731-917008.jsonl#7686-7695,2026-12-25T10:47:31+03:00,110.6
+T03,Unique IDs,"[{""workers"": 1, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Submit 20 jobs of type W(50).,All 20 accepted IDs are distinct and each has one terminal record.,Distinct IDs: 20 distinct of 20; One terminal record each: 20 terminal records for 20 jobs,pass,traces/T03-20261225-104732-035305.jsonl#7697-7763,2026-12-25T10:47:32+03:00,1090.6
+T04,"Six jobs, one worker","[{""workers"": 1, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Run six W(300) jobs on one worker.,All six finish. Peak running count is 1 and no execution intervals overlap.,All 6 jobs complete: 6 Completed; Peak running count is 1: 1; No overlapping intervals: 0 overlaps,pass,traces/T04-20261225-104733-133635.jsonl#7765-7790,2026-12-25T10:47:33+03:00,1825.1
+T05,"Six jobs, three workers","[{""workers"": 3, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Run six W(300) jobs on three workers.,Peak running count reaches 3 and never exceeds it. All six finish.,"All 6 jobs complete: 6 Completed; Peak running count is 3: 3; Three workers took part: W1, W2, W3",pass,traces/T05-20261225-104734-967408.jsonl#7792-7817,2026-12-25T10:47:34+03:00,613.5
+T06,Queue full,"[{""workers"": 1, ""capacity"": 2, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Set capacity to 2. Hold one running job, then submit three more waits.",Two jobs queue. Reject the third with a queue-full reason. Release the gate and finish all three accepted jobs.,"Two jobs queue: J1308, J1309; Third is rejected: Queue full: 2 of 2 waiting slots used; All 3 jobs complete: 3 Completed",pass,traces/T06-20261225-104735-586744.jsonl#7819-7841,2026-12-25T10:47:35+03:00,318.1
+T07,Idle workers block,"[{""workers"": 1, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Leave the pool idle for 3 seconds, then submit W(100).",Show a blocking wait in the trace or debugger and a wake-up on arrival. No polling loop.,"Worker is inside Condition.wait(): threading.py:wait < engine.py:_next_job < engine.py:_worker_loop; No wake-ups while idle: 0 wake-ups in 3 s; Woken by the arrival: blocked 3012 ms, woke 0.27 ms after J1310 arrived; All 1 jobs complete: 1 Completed",pass,traces/T07-20261225-104735-910323.jsonl#7843-7856,2026-12-25T10:47:35+03:00,3119.7
+T08,Two clients at once,"[{""workers"": 1, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Use 100 slots. Two clients each send 50 tagged W(10) jobs concurrently.,Match all 100 distinct client tags to 100 completions. No job is lost or executed twice.,"Tags match completions: 100 tags sent, 100 tags completed; None lost or run twice: 100 starts, 100 completions",pass,traces/T08-20261225-104739-034252.jsonl#7858-8166,2026-12-25T10:47:39+03:00,1246.0
+T09,FCFS order,"[{""workers"": 1, ""capacity"": 20, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Hold dispatch. Queue A, B, C in order with priorities 3, 1, 2. Release.","FCFS starts A, B, C. Show the dispatch log, including priorities.",Dispatch order: A (p3) → B (p1) → C (p2); All 3 jobs complete: 3 Completed,pass,traces/T09-20261225-104740-288029.jsonl#8168-8184,2026-12-25T10:47:40+03:00,316.2
+T10,Priority order,"[{""workers"": 1, ""capacity"": 20, ""policy"": ""priority"", ""units"": 4, ""memory_mib"": 8}]","Use priority mode. Hold A at priority 3. Queue B, C, D at priorities 2, 1, 1. Release A.","A finishes first. Dispatch C, D, B in that order. C precedes D because it arrived earlier.",Dispatch order: A (p3) → C (p1) → D (p1) → B (p2); A finishes first: A finished first; All 4 jobs complete: 4 Completed,pass,traces/T10-20261225-104740-609272.jsonl#8186-8206,2026-12-25T10:47:40+03:00,421.0
+T11,Shared counter,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Run 10 CPU jobs. Each increments the same shared counter 10,000 times. Repeat the run three times.","Start at zero each time. The final value is 100,000 in all three runs. Identify the atomic operation or lock protecting the update.","Starts at zero: [0, 0, 0]; Final values: [100000, 100000, 100000]; At least two workers: [3, 3, 2] workers per run; Protection: SharedCounter._lock (threading.Lock) is held for every read-add-write",pass,traces/T11-20261225-104741-035089.jsonl#8208-8343,2026-12-25T10:47:41+03:00,44.7
+T12,Shared result file,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Submit 30 file jobs. Each appends one JSON line containing its ID and the text “OK” to the same file.,"Parse the file after completion. Exactly 30 valid records match the accepted IDs, with no missing, duplicated or mixed lines.","File starts empty: 0 bytes; 30 valid records: 30 lines, 30 valid, 0 invalid; Records match accepted IDs: 0 missing, 0 duplicated; At least two workers: W1, W2, W3",pass,traces/T12-20261225-104741-082680.jsonl#8345-8454,2026-12-25T10:47:41+03:00,5.4
+T13,"Two resources, one lock order","[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Launch two jobs together. One requests resources A then B, the other B then A. Hold both for 50 ms. Repeat 10 times.",Always acquire locks in the same global order. Log acquisition and release. Both jobs finish in every round within 5 seconds per round.,Same lock order every time: A→B in 20 jobs; Every lock released: all acquisitions have a release; Both jobs finish: 10 of 10 rounds; Within 5 s per round: longest round 112 ms; Two workers in each round: 10 of 10 rounds,pass,traces/T13-20261225-104741-090274.jsonl#8456-8762,2026-12-25T10:47:41+03:00,1087.7
+T14,Child process over IPC,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Send the integers 7 and 5 to a child process and read its sum over IPC.,"Show distinct parent and child PIDs, reply 12 and exit code 0. The parent collects the child’s status.","Child replies 12: J1498 Completed, reply 12, exit code 0; Distinct PIDs: parent 32300, child 32624; Status collected: child reaped, no zombie",pass,traces/T14-20261225-104742-186997.jsonl#8764-8780,2026-12-25T10:47:42+03:00,53.1
+T15,"Failed child, then recovery","[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Make the helper exit with code 2. Then run the T14 request again.,"Only the first job fails. Record its exit code, release its resources and return 12 for the next job without restarting the service.","First job fails: J1499 Failed, exit code 2; Resources released: 2 units reserved, 0 still used; Next job returns 12: J1500 Completed, reply 12, exit code 0; No restart: same process 32300 and same 3 worker threads",pass,traces/T15-20261225-104742-242151.jsonl#8782-8805,2026-12-25T10:47:42+03:00,54.4
+T16,Resource budget,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Set a budget of 4 logical units. Hold a 3-unit job. Submit a 2-unit job and a 5-unit job. Release the first job.,"The 2-unit job waits, then runs. Reject the 5-unit request as impossible. Usage stays between 0 and 4 and returns to 0.","Job needing 2 units waits: J1502 Queued: needs 2 units, 1 free; Request for 5 units rejected: Needs 5 units but the whole budget is 4 units; Waiting job runs after release: J1502 started 0.09 ms after J1501 finished; Usage in range and back to 0: range 0–3 of 4 units, final 0",pass,traces/T16-20261225-104742-298264.jsonl#8807-8830,2026-12-25T10:47:42+03:00,210.1
+T17,"Benchmark: 1, 2, 4 workers","[{""workers"": 1, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}, {""workers"": 2, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}, {""workers"": 4, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Run the benchmark (12 × W(250), FCFS) with 1, 2 and 4 workers. Repeat each setting three times.",Export nine raw runs and one summary row per setting. Each run completes the same 12 jobs. Explain one measured difference.,"9 raw runs, 12 jobs each: 9 runs, every run completed 12 jobs; Median elapsed time: 1w 3.044 s, 2w 1.523 s, 4w 0.762 s; No run beats the ideal: 1w ideal 3.00 s, 2w ideal 1.50 s, 4w ideal 0.75 s; Measured difference: With 4 workers the median time fell from 3.044 s to 0.762 s (4.00 times faster) and the mean queue wait from 1392 ms to 254 ms. Four waits overlap, so 12 jobs need 3 waves instead of 12. The jobs sleep, so this does not show CPU speedup.",pass,traces/T17-20261225-104742-516187.jsonl#8832-9261,2026-12-25T10:47:42+03:00,16009.1
+T18,Graceful stop,"[{""workers"": 1, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","With one worker, hold one job running and queue two. Request graceful stop, submit another job, then release.","Reject the new job. Drain all three accepted jobs, join workers and close files. Show zero waiting and running jobs in the final log.","New job rejected: Not accepting jobs: graceful stop in progress; All 3 jobs complete: 3 Completed; Workers joined: 1 of 1; Files closed: True; Final log: 0 waiting, 0 running",pass,traces/T18-20261225-104758-535709.jsonl#9263-9288,2026-12-25T10:47:58+03:00,315.3
+T19,Race condition,"[{""workers"": 2, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Two threads increment a counter 100 times each, first without a lock, then with one.",Use barriers to force both to read the same old value in the unlocked run. Show lost updates. Repeat with a lock and obtain 200.,"Two threads finish (unlocked): 2 Completed on W1, W2; Two threads finish (locked): 2 Completed on W1, W2; Unlocked run loses updates: final value 100 of 200, 100 updates lost; Locked run is correct: final value 200",pass,traces/T19-20261225-104758-855208.jsonl#9290-9326,2026-12-25T10:47:58+03:00,6.0
+T20,Deadlock,"[{""workers"": 2, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Request A and B in opposite orders, then repeat with a common lock order.","Synchronize after the first lock, then use a 200 ms timeout on the second to break circular wait. Show both jobs finishing under a common lock order.","Circular wait formed: J1618 held A, J1619 held B, each wanted the other; 200 ms timeout breaks it: 2 timeout(s), 2 Failed; All locks released: A and B are free; Common order: both finish: 2 Completed, orders A→B, A→B",pass,traces/T20-20261225-104758-864241.jsonl#9328-9381,2026-12-25T10:47:58+03:00,320.1
+T21,Scaling to 8 workers,"[{""workers"": 1, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}, {""workers"": 2, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}, {""workers"": 4, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}, {""workers"": 8, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Repeat T17 with 1, 2, 4 and 8 workers.",Show 12 raw runs and four median rows. Explain why eight workers may yield less than eightfold speedup.,"12 raw runs, 12 jobs each: 12 runs, every run completed 12 jobs; Median elapsed time: 1w 3.042 s, 2w 1.529 s, 4w 0.765 s, 8w 0.507 s; No run beats the ideal: 1w ideal 3.00 s, 2w ideal 1.50 s, 4w ideal 0.75 s, 8w ideal 0.50 s; Speedup with 8 workers: Eight workers were 6.00 times faster than one, not 8. Twelve jobs on eight workers need two waves (8 + 4), so four workers are idle in the second wave. With exact 250 ms waits the ideal is 3.0 s ÷ 0.5 s = 6 times. The measured value can land slightly above or below 6 because each real wait runs a little long: 3.5 ms per job on average with one worker.",pass,traces/T21-20261225-104759-190205.jsonl#9383-9992,2026-12-25T10:47:59+03:00,17578.2
+T22,CPU vs file I/O,"[{""workers"": 4, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}, {""workers"": 1, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Use 12 jobs, 1 and 4 workers, three trials each.","Compare 10,000 locked increments per job with 12 cycles of writing, syncing and reading back 4 KiB per job. Report elapsed and process CPU time.","12 runs complete and verified: 12 runs, all jobs completed; CPU medians: 1w 13.0 ms elapsed / 12.9 ms CPU, 4w 12.4 ms elapsed / 12.4 ms CPU; File I/O medians: 1w 468.1 ms elapsed / 39.1 ms CPU, 4w 340.2 ms elapsed / 49.5 ms CPU",pass,traces/T22-20261225-104816-778461.jsonl#9994-10666,2026-12-25T10:48:16+03:00,2881.9
+T23,Memory budget,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]",Hold 6 MiB of an 8 MiB simulated budget. Submit a 4 MiB job and a 9 MiB request. Release the first job.,A 4 MiB job waits and a 9 MiB request is rejected. Release the first job. The waiting job completes and usage returns to zero.,"Job needing 4 MiB waits: J1935 Queued: needs 4 MiB, 2 free; Request for 9 MiB rejected: Needs 9 MiB but the whole budget is 8 MiB; Waiting job runs after release: J1935 started 0.17 ms after J1934 finished; Usage in range and back to 0: range 0–6 of 8 MiB, final 0",pass,traces/T23-20261225-104819-669828.jsonl#10668-10693,2026-12-25T10:48:19+03:00,210.3
+T24,Fault injection,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Submit success, error, success twice.",Verify four sums of 12 and two exits with code 2. Resource usage returns to zero.,"Four sums of 12: [12, 12, 12, 12]; Two exits with code 2: [2, 2]; Resource usage returns to 0: peak 3 units, final 0",pass,traces/T24-20261225-104819-884794.jsonl#10695-10736,2026-12-25T10:48:19+03:00,74.5
+T25,Resource monitor,"[{""workers"": 3, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Run 90 CPU jobs of 10,000 increments with three workers.","Sample process CPU percentage and resident memory (RSS) in MiB before, during and after the workload. Include timestamps.","All 90 jobs complete: 90 Completed; Counter: 900000; Samples before: 41 samples, mean CPU 1.4%, max RSS 50.02 MiB; Samples during: 4 samples, mean CPU 96.6%, max RSS 50.45 MiB; Samples after: 40 samples, mean CPU 1.4%, max RSS 50.45 MiB; Timestamps increase: workload lasted 98 ms",pass,traces/T25-20261225-104819-961828.jsonl#10738-11029,2026-12-25T10:48:19+03:00,1108.5
+E26-1,From T20: lock timeout 200 ms or 500 ms,"[{""workers"": 2, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Repeat the T20 deadlock. Change only the timeout on the second lock: 200 ms, then 500 ms. Five runs each.","Two valid measurements: how long the deadlock lasted, in ms, for each timeout.",A deadlock formed and was broken in every run: 10 of 10 runs; Timeout 200 ms: deadlock lasted 205.2 ms (median of 5); Timeout 500 ms: deadlock lasted 505.0 ms (median of 5),pass,traces/E26-1-20261225-105344-269391.jsonl#8-257,2026-12-25T10:53:44+03:00,3616.8
+E26-2,From T22: file block 4 KiB or 64 KiB,"[{""workers"": 1, ""capacity"": 100, ""policy"": ""fcfs"", ""units"": 4, ""memory_mib"": 8}]","Repeat the T22 file workload with one worker. Change only the block size: 4 KiB, then 64 KiB. Five runs each.",Two valid measurements: elapsed time in ms for 12 jobs at each block size.,"12 jobs completed and read back correctly in every run: 10 of 10 runs; Block size 4 KiB: 476.6 ms elapsed (median of 5); Block size 64 KiB: 605.4 ms elapsed (median of 5), 1.27 times as long",pass,traces/E26-2-20261225-105347-892510.jsonl#259-729,2026-12-25T10:53:47+03:00,5941.2
+
+T17 raw
+workers,trial,jobs,elapsed_s,throughput_jobs_s,mean_wait_ms
+1,1,12,3.0478,3.9373,1399.846
+1,2,12,3.0444,3.9416,1391.665
+1,3,12,3.0336,3.9557,1392.142
+2,1,12,1.5205,7.8922,633.951
+2,2,12,1.5228,7.8803,633.226
+2,3,12,1.5269,7.859,635.684
+4,1,12,0.7635,15.7179,254.425
+4,2,12,0.7607,15.7749,253.095
+4,3,12,0.7616,15.7559,253.773
+
+T17 summary
+workers,trials,median_elapsed_s,median_throughput_jobs_s,median_mean_wait_ms,ideal_elapsed_s
+1,3,3.0444,3.9416,1392.142,3.0
+2,3,1.5228,7.8803,633.951,1.5
+4,3,0.7616,15.7559,253.773,0.75
+
+T21 raw
+workers,trial,jobs,elapsed_s,throughput_jobs_s,mean_wait_ms
+1,1,12,3.049,3.9358,1396.768
+1,2,12,3.0417,3.9451,1394.162
+1,3,12,3.0425,3.9441,1393.942
+2,1,12,1.531,7.8382,637.712
+2,2,12,1.5252,7.8679,634.637
+2,3,12,1.5294,7.8461,637.768
+4,1,12,0.7646,15.6954,255.089
+4,2,12,0.7637,15.7127,254.902
+4,3,12,0.7649,15.6877,254.979
+8,1,12,0.5073,23.6569,84.131
+8,2,12,0.5058,23.7245,84.348
+8,3,12,0.5106,23.5012,85.213
+
+T21 summary
+workers,trials,median_elapsed_s,median_throughput_jobs_s,median_mean_wait_ms,ideal_elapsed_s,speedup
+1,3,3.0425,3.9441,1394.162,3.0,1.0
+2,3,1.5294,7.8461,637.712,1.5,1.989
+4,3,0.7646,15.6954,254.979,0.75,3.979
+8,3,0.5073,23.6569,84.348,0.5,5.997
+
+T22 raw
+workload,workers,trial,elapsed_ms,process_cpu_ms
+CPU,1,1,16.032,15.968
+CPU,4,1,12.812,12.75
+CPU,1,2,12.958,12.903
+CPU,4,2,12.359,12.447
+CPU,1,3,10.745,10.844
+CPU,4,3,9.998,9.957
+File I/O,1,1,462.154,31.037
+File I/O,4,1,328.254,50.722
+File I/O,1,2,495.572,44.724
+File I/O,4,2,340.23,49.538
+File I/O,1,3,468.103,39.121
+File I/O,4,3,342.764,45.996
+
+T22 summary
+workload,workers,median_elapsed_ms,median_process_cpu_ms
+CPU,1,12.958,12.903
+CPU,4,12.359,12.447
+File I/O,1,468.103,39.121
+File I/O,4,340.23,49.538
+
+T25 raw
+t_ms,wall,interval_ms,cpu_percent,rss_mib,phase,since_release_ms
+2224538.948,1798184899.977,12.59,1.1,50.02,before,-492.5
+2224549.319,1798184899.987,10.371,0.9,50.02,before,-482.1
+2224561.903,1798184900.0,12.584,2.3,50.02,before,-469.5
+2224573.619,1798184900.011,11.716,0.6,50.02,before,-457.8
+2224586.223,1798184900.024,12.604,0.8,50.02,before,-445.2
+2224597.702,1798184900.036,11.479,1.0,50.02,before,-433.7
+2224610.291,1798184900.048,12.589,0.7,50.02,before,-421.1
+2224622.879,1798184900.061,12.588,0.7,50.02,before,-408.5
+2224635.435,1798184900.073,12.556,0.4,50.02,before,-396.0
+2224647.666,1798184900.086,12.232,0.4,50.02,before,-383.7
+2224660.227,1798184900.098,12.561,0.4,50.02,before,-371.2
+2224672.783,1798184900.111,12.556,0.4,50.02,before,-358.6
+2224685.333,1798184900.123,12.55,0.4,50.02,before,-346.1
+2224697.687,1798184900.136,12.354,0.5,50.02,before,-333.7
+2224710.352,1798184900.148,12.665,1.2,50.02,before,-321.1
+2224723.116,1798184900.161,12.764,2.1,50.02,before,-308.3
+2224735.688,1798184900.174,12.572,2.7,50.02,before,-295.7
+2224748.434,1798184900.186,12.747,1.9,50.02,before,-283.0
+2224761.165,1798184900.199,12.73,1.7,50.02,before,-270.2
+2224773.945,1798184900.212,12.78,2.1,50.02,before,-257.5
+2224786.696,1798184900.225,12.751,2.0,50.02,before,-244.7
+2224799.386,1798184900.237,12.69,2.1,50.02,before,-232.0
+2224810.835,1798184900.249,11.449,2.3,50.02,before,-220.6
+2224822.209,1798184900.26,11.374,2.1,50.02,before,-209.2
+2224834.952,1798184900.273,12.743,1.8,50.02,before,-196.5
+2224847.677,1798184900.286,12.725,1.6,50.02,before,-183.7
+2224860.427,1798184900.298,12.75,1.9,50.02,before,-171.0
+2224873.165,1798184900.311,12.738,1.9,50.02,before,-158.2
+2224884.348,1798184900.322,11.183,1.5,50.02,before,-147.1
+2224897.059,1798184900.335,12.711,1.6,50.02,before,-134.4
+2224909.869,1798184900.348,12.81,2.3,50.02,before,-121.5
+2224920.507,1798184900.358,10.638,2.2,50.02,before,-110.9
+2224931.772,1798184900.37,11.265,1.4,50.02,before,-99.6
+2224943.851,1798184900.382,12.078,1.4,50.02,before,-87.6
+2224955.361,1798184900.393,11.51,1.5,50.02,before,-76.0
+2224968.009,1798184900.406,12.649,1.0,50.02,before,-63.4
+2224980.658,1798184900.419,12.649,1.1,50.02,before,-50.8
+2224993.306,1798184900.431,12.648,1.1,50.02,before,-38.1
+2225005.671,1798184900.444,12.366,1.3,50.02,before,-25.7
+2225016.632,1798184900.454,10.96,1.1,50.02,before,-14.8
+2225029.278,1798184900.467,12.646,1.1,50.02,before,-2.1
+2225044.146,1798184900.482,14.869,85.8,50.02,during,12.7
+2225081.182,1798184900.519,37.036,100.4,50.06,during,49.8
+2225104.034,1798184900.542,22.852,99.9,50.19,during,72.6
+2225130.077,1798184900.568,26.042,100.4,50.45,during,98.7
+2225141.607,1798184900.579,11.531,4.4,50.45,after,110.2
+2225154.22,1798184900.592,12.612,0.8,50.45,after,122.8
+2225166.762,1798184900.605,12.542,1.0,50.45,after,135.4
+2225179.358,1798184900.617,12.596,0.7,50.45,after,147.9
+2225191.933,1798184900.63,12.575,0.5,50.45,after,160.5
+2225204.522,1798184900.642,12.59,0.6,50.45,after,173.1
+2225217.098,1798184900.655,12.575,0.5,50.45,after,185.7
+2225229.666,1798184900.668,12.569,0.5,50.45,after,198.3
+2225242.245,1798184900.68,12.579,0.9,50.45,after,210.8
+2225254.838,1798184900.693,12.593,0.7,50.45,after,223.4
+2225267.409,1798184900.705,12.571,0.5,50.45,after,236.0
+2225279.974,1798184900.718,12.565,0.5,50.45,after,248.6
+2225292.541,1798184900.73,12.567,0.5,50.45,after,261.1
+2225305.142,1798184900.743,12.601,0.6,50.45,after,273.7
+2225317.849,1798184900.756,12.708,1.6,50.45,after,286.4
+2225329.967,1798184900.768,12.118,1.6,50.45,after,298.6
+2225340.399,1798184900.778,10.431,2.0,50.45,after,309.0
+2225353.11,1798184900.791,12.711,1.5,50.45,after,321.7
+2225365.793,1798184900.804,12.682,1.3,50.45,after,334.4
+2225378.638,1798184900.817,12.845,2.0,50.45,after,347.2
+2225391.378,1798184900.829,12.74,1.9,50.45,after,360.0
+2225404.079,1798184900.842,12.701,1.6,50.45,after,372.7
+2225414.402,1798184900.852,10.322,2.0,50.45,after,383.0
+2225427.116,1798184900.865,12.715,1.6,50.45,after,395.7
+2225439.015,1798184900.877,11.899,2.0,50.45,after,407.6
+2225451.714,1798184900.89,12.698,1.5,50.45,after,420.3
+2225464.456,1798184900.902,12.742,1.7,50.45,after,433.0
+2225477.19,1798184900.915,12.734,1.7,50.45,after,445.8
+2225489.924,1798184900.928,12.735,1.8,50.45,after,458.5
+2225502.633,1798184900.94,12.709,1.6,50.45,after,471.2
+2225515.34,1798184900.953,12.708,1.3,50.45,after,483.9
+2225527.433,1798184900.965,12.092,1.7,50.45,after,496.0
+2225538.815,1798184900.977,11.383,2.1,50.45,after,507.4
+2225551.088,1798184900.989,12.273,1.8,50.45,after,519.7
+2225563.81,1798184901.002,12.722,2.9,50.45,after,532.4
+2225576.384,1798184901.014,12.574,2.7,50.45,after,545.0
+2225589.028,1798184901.027,12.643,1.0,50.45,after,557.6
+2225601.668,1798184901.04,12.64,1.0,50.45,after,570.3
+2225612.175,1798184901.05,10.507,1.3,50.45,after,580.8
+2225624.861,1798184901.063,12.686,1.5,50.45,after,593.5
+
+T25 summary
+phase,samples,mean_cpu_percent,max_rss_mib
+before,41,1.4,50.02
+during,4,96.6,50.45
+after,40,1.4,50.45
+
+E26-1 raw
+timeout_ms,trial,deadlock_ms
+200,1,202.771
+500,1,505.042
+200,2,205.439
+500,2,505.166
+200,3,205.188
+500,3,505.009
+200,4,205.165
+500,4,505.17
+200,5,205.201
+500,5,501.123
+
+E26-1 summary
+timeout_ms,trials,median_deadlock_ms
+200,5,205.188
+500,5,505.042
+
+E26-2 raw
+block_kib,trial,elapsed_ms
+4,1,491.174
+64,1,609.739
+4,2,476.646
+64,2,605.408
+4,3,480.458
+64,3,615.727
+4,4,472.355
+64,4,602.151
+4,5,474.089
+64,5,592.669
+
+E26-2 summary
+block_kib,trials,median_elapsed_ms
+4,5,476.646
+64,5,605.408

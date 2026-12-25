@@ -1,0 +1,12 @@
+{
+  "child_success": {"type": "child", "units": 1, "params": {"numbers": [7, 5], "exit_code": 0}},
+  "child_error": {"type": "child", "units": 1, "params": {"numbers": [7, 5], "exit_code": 2}},
+  "sample_batch": [
+    {"type": "wait", "tag": "A", "priority": 3, "params": {"ms": 600}},
+    {"type": "wait", "tag": "B", "priority": 1, "params": {"ms": 300}},
+    {"type": "wait", "tag": "C", "priority": 2, "params": {"ms": 450}},
+    {"type": "wait", "tag": "D", "priority": 1, "params": {"ms": 300}},
+    {"type": "wait", "tag": "E", "priority": 3, "params": {"ms": 600}},
+    {"type": "wait", "tag": "F", "priority": 2, "params": {"ms": 450}}
+  ]
+}

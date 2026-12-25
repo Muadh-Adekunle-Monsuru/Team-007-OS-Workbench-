@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS Workbench · CCIP504 Live Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">CCIP504 · OS WORKBENCH</span>
+        <h1>Concurrent Job Processing Platform</h1>
+      </div>
+      <div class="header-metrics">
+        <div class="pill" id="sse-pill"><span class="dot"></span><span id="sse-text">Connecting</span></div>
+        <div class="pill" id="pool-pill">Pool: <strong id="pool-state">Running</strong></div>
+        <div class="pill">PID: <strong id="proc-pid">-</strong></div>
+        <div class="pill">CPU: <strong id="proc-cpu">0%</strong></div>
+        <div class="pill">RSS: <strong id="proc-rss">0 MiB</strong></div>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="live">Live Dashboard</button>
+      <button class="tab" data-tab="tests">Test Center (T01–T25)</button>
+      <button class="tab" data-tab="e26">E26 Experiment Lab</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="banner" class="banner hidden"></div>
+
+    <!-- ===================== TAB 1: LIVE DASHBOARD ===================== -->
+    <section id="tab-live" class="tab-panel active">
+      <!-- KPI strip -->
+      <div class="kpi-grid">
+        <div class="kpi"><span class="kpi-label">Waiting Queue</span><strong id="kpi-waiting">0 / 20</strong></div>
+        <div class="kpi"><span class="kpi-label">Running / Peak</span><strong id="kpi-running">0 / 0</strong></div>
+        <div class="kpi"><span class="kpi-label">Completed / Failed</span><strong id="kpi-done">0 / 0</strong></div>
+        <div class="kpi"><span class="kpi-label">Rejected</span><strong id="kpi-rejected">0</strong></div>
+        <div class="kpi"><span class="kpi-label">Shared Counter</span><strong id="kpi-counter">0</strong></div>
+        <div class="kpi"><span class="kpi-label">Resource Budget</span><strong id="kpi-budget">Off</strong></div>
+        <div class="kpi"><span class="kpi-label">Open Files / IPC</span><strong id="kpi-sys">0 / 0</strong></div>
+      </div>
+
+      <!-- Pool config & controls -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Worker Pool &amp; Scheduler Configuration</h2>
+          <div class="btn-row">
+            <button id="btn-pause" class="btn secondary">Pause Dispatch</button>
+            <button id="btn-release" class="btn secondary">Release Dispatch</button>
+            <button id="btn-reset" class="btn warn">Reset State</button>
+            <button id="btn-stop" class="btn danger">Graceful Stop</button>
+            <button id="btn-start" class="btn primary hidden">Restart Pool</button>
+          </div>
+        </div>
+        <form id="config-form" class="inline-form">
+          <label>Workers <input type="number" id="cfg-workers" min="1" max="64" value="3"></label>
+          <label>Queue Capacity <input type="number" id="cfg-capacity" min="1" max="10000" value="20"></label>
+          <label>Policy
+            <select id="cfg-policy">
+              <option value="fcfs">FCFS (First-Come, First-Served)</option>
+              <option value="priority">Non-Preemptive Priority (low = high)</option>
+            </select>
+          </label>
+          <label>Resource Budget (0=off) <input type="number" id="cfg-budget" min="0" max="10000" value="0"></label>
+          <label>Unit <input type="text" id="cfg-unit" value="units" maxlength="16"></label>
+          <button type="submit" class="btn primary">Apply Settings</button>
+        </form>
+      </div>
+
+      <!-- Visual Queue -> Worker Pool -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Live Queue &rarr; Worker Threads</h2>
+          <span class="muted" id="queue-summary">Idle workers block on threading.Condition.wait() with zero polling</span>
+        </div>
+        <div class="lane-grid">
+          <div class="lane">
+            <h3>Waiting Queue <span class="badge" id="waiting-badge">0</span></h3>
+            <div id="waiting-list" class="chip-list empty-hint">No jobs waiting</div>
+          </div>
+          <div class="lane-arrow" aria-hidden="true">&rarr;</div>
+          <div class="lane">
+            <h3>Worker Threads <span class="badge" id="workers-badge">0</span></h3>
+            <div id="workers-list" class="worker-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submission form + Live Trace side by side -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <h2>Submit Job</h2>
+            <span class="muted">Real backend execution</span>
+          </div>
+          <div id="preset-bar" class="preset-bar"></div>
+          <form id="job-form" class="stack-form">
+            <div class="form-row">
+              <label>Job Type
+                <select id="job-type">
+                  <option value="wait">Timed Wait W(n)</option>
+                  <option value="cpu">CPU Shared Counter</option>
+                  <option value="file_append">File JSONL Append</option>
+                  <option value="file_io">File I/O (write + fsync + read)</option>
+                  <option value="lock_pair">Dual-Lock Resource Pair</option>
+                  <option value="ipc_sum">Child Process IPC Sum</option>
+                </select>
+              </label>
+              <label>Priority (lower = higher)
+                <input type="number" id="job-priority" value="5">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>Client Tag (optional)
+                <input type="text" id="job-tag" placeholder="e.g. A, demo-1">
+              </label>
+              <label>Resource Units / MiB
+                <input type="number" id="job-units" min="0" value="0">
+              </label>
+              <label>Batch Count
+                <input type="number" id="job-batch" min="1" max="50" value="1">
+              </label>
+            </div>
+
+            <!-- Dynamic params per job type -->
+            <div id="params-wait" class="param-group">
+              <label>Duration (ms) <input type="number" id="p-duration" value="250"></label>
+            </div>
+            <div id="params-cpu" class="param-group hidden">
+              <label>Locked Increments <input type="number" id="p-increments" value="10000" min="1"></label>
+            </div>
+            <div id="params-file_append" class="param-group hidden">
+              <label>Text <input type="text" id="p-text" value="OK"></label>
+              <label>Filename <input type="text" id="p-filename" value="records.jsonl"></label>
+            </div>
+            <div id="params-file_io" class="param-group hidden">
+              <label>Cycles <input type="number" id="p-cycles" value="12" min="1"></label>
+              <label>Bytes / Cycle <input type="number" id="p-bytes" value="4096" min="1"></label>
+            </div>
+            <div id="params-lock_pair" class="param-group hidden">
+              <label>Requested Order
+                <select id="p-lock-order">
+                  <option value="A,B">A then B</option>
+                  <option value="B,A">B then A (reordered globally to A then B)</option>
+                </select>
+              </label>
+              <label>Hold Duration (ms) <input type="number" id="p-hold-ms" value="50" min="0"></label>
+            </div>
+            <div id="params-ipc_sum" class="param-group hidden">
+              <label>Integer a <input type="number" id="p-ipc-a" value="7"></label>
+              <label>Integer b <input type="number" id="p-ipc-b" value="5"></label>
+              <label>Fail Exit Code (0 = normal) <input type="number" id="p-ipc-fail" value="0" min="0" max="255"></label>
+            </div>
+
+            <button type="submit" class="btn primary">Submit to Queue</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Live Event Trace (SSE)</h2>
+            <input type="search" id="event-filter" class="filter-input" placeholder="Filter events, e.g. lock, ipc, wakeup">
+          </div>
+          <div id="event-log" class="trace-box"></div>
+        </div>
+      </div>
+
+      <!-- History and Rejections -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Live Job Execution Timeline (Gantt)</h2>
+          <span class="muted">Amber = queue wait · Teal = completed · Red = failed · Click any job below to inspect</span>
+        </div>
+        <div id="live-gantt" class="visual-box empty-hint">Submit a job to see the worker timeline.</div>
+      </div>
+
+      <div id="job-inspector" class="card hidden">
+        <div class="card-head">
+          <h2 id="job-inspector-title">Job Visual Inspector</h2>
+          <div class="btn-row">
+            <button id="btn-copy-job-json" class="btn sm outline">Copy JSON</button>
+            <button id="btn-close-job" class="btn sm outline">Close</button>
+          </div>
+        </div>
+        <div id="job-inspector-visual"></div>
+        <div class="split-inspect">
+          <div>
+            <h3>Job Event Flow</h3>
+            <div id="job-inspector-events" class="ev-timeline"></div>
+          </div>
+          <div>
+            <h3>Raw Job JSON</h3>
+            <pre id="job-inspector-json" class="json-pre compact"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Job History</h2>
+          <span class="muted">Click any row to open the visual job inspector + JSON</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Tag</th>
+                <th>Prio</th>
+                <th>Units</th>
+                <th>State</th>
+                <th>Worker</th>
+                <th>Wait (ms)</th>
+                <th>Exec (ms)</th>
+                <th>Result / Error</th>
+                <th>Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Rejected Submissions</h2>
+          <span class="muted">Recorded separately from accepted job history</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Time (ms)</th>
+                <th>Type</th>
+                <th>Code</th>
+                <th>Reason</th>
+                <th>Params</th>
+              </tr>
+            </thead>
+            <tbody id="rejections-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: TEST CENTER ===================== -->
+    <section id="tab-tests" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Test Center (T01–T25)</h2>
+          <div class="btn-row">
+            <button id="btn-run-all" class="btn primary">Run All T01–T25</button>
+            <button id="btn-run-core" class="btn secondary">Run Core T01–T18</button>
+            <button id="btn-run-exp" class="btn secondary">Run Experiments T19–T25</button>
+            <a class="btn outline" href="/api/tests/export?format=json">Export JSON</a>
+            <a class="btn outline" href="/api/tests/export?format=csv">Export CSV</a>
+            <a class="btn outline" href="/api/tests/export?format=t17_csv">T17 CSV</a>
+            <a class="btn outline" href="/api/tests/export?format=t21_csv">T21 CSV</a>
+            <a class="btn outline" href="/api/tests/export?format=t22_csv">T22 CSV</a>
+          </div>
+        </div>
+        <div class="test-summary" id="test-summary">Ready. Run individual tests or the full suite.</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Duration</th>
+                <th>Observed Result</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detail / Benchmark / Trace drawer -->
+      <div id="trace-panel" class="card hidden">
+        <div class="card-head">
+          <h2 id="trace-title">Test Evidence</h2>
+          <div class="btn-row">
+            <button id="btn-copy-trace-json" class="btn sm outline">Copy JSON</button>
+            <button id="btn-close-trace" class="btn sm outline">Close</button>
+          </div>
+        </div>
+        <div id="trace-meta" class="trace-meta"></div>
+        <div id="trace-visuals" class="visual-stack"></div>
+        <div id="trace-tables"></div>
+        <div class="split-inspect">
+          <div>
+            <h3>Visual Event Timeline</h3>
+            <div id="trace-events" class="ev-timeline"></div>
+          </div>
+          <div>
+            <h3>Raw Trace JSON</h3>
+            <pre id="trace-json" class="json-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: E26 LAB ===================== -->
+    <section id="tab-e26" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>E26 Parameterized Experiment Runner (T19–T25)</h2>
+          <span class="muted">Change one factor, compare full per-setting summaries, efficiency, raw trials, and export JSON / CSV / Markdown note</span>
+        </div>
+        <form id="e26-form" class="inline-form">
+          <label>Base Experiment
+            <select id="e26-base">
+              <option value="T19">T19 · Race Condition (iterations / thread)</option>
+              <option value="T20">T20 · Deadlock Timeout (timeout ms)</option>
+              <option value="T21" selected>T21 · Scaling Benchmark (1, 2, 4, 8 workers)</option>
+              <option value="T22">T22 · CPU vs File I/O (fsync cycles or bytes)</option>
+              <option value="T23">T23 · Memory Budget (budget MiB)</option>
+              <option value="T24">T24 · Fault Injection (repeat cycles)</option>
+              <option value="T25">T25 · Resource Monitor (job count or workers)</option>
+            </select>
+          </label>
+          <label>Factor
+            <select id="e26-factor">
+              <option value="job_count">job count (wave packing / efficiency)</option>
+            </select>
+          </label>
+          <label>Condition A <input type="number" id="e26-a" value="12"></label>
+          <label>Condition B <input type="number" id="e26-b" value="16"></label>
+          <button type="submit" id="btn-e26-run" class="btn primary">Run Two-Condition Experiment</button>
+        </form>
+        <div id="e26-status" class="test-summary hidden" style="margin-top:12px"></div>
+        <div id="e26-results" class="e26-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{"seq": 8782, "run": 91, "t": 2186803.153, "wall": 1798184862.2421482, "type": "test_started", "job": null, "worker": null, "data": {"test": "T15", "title": "Failed child, then recovery"}}
+{"seq": 8783, "run": 91, "t": 2186803.247, "wall": 1798184862.242244, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 8784, "run": 91, "t": 2186803.255, "wall": 1798184862.24225, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 8785, "run": 91, "t": 2186803.294, "wall": 1798184862.24229, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 8786, "run": 91, "t": 2186803.3, "wall": 1798184862.242296, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 8787, "run": 91, "t": 2186803.322, "wall": 1798184862.242319, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 8788, "run": 91, "t": 2186803.333, "wall": 1798184862.2423282, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 8789, "run": 92, "t": 2186803.701, "wall": 1798184862.242697, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 3, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T15"}}
+{"seq": 8790, "run": 92, "t": 2186804.012, "wall": 1798184862.243008, "type": "job_queued", "job": "J1499", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 8791, "run": 92, "t": 2186804.046, "wall": 1798184862.243041, "type": "job_started", "job": "J1499", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 8792, "run": 92, "t": 2186804.079, "wall": 1798184862.2430751, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 8793, "run": 92, "t": 2186804.131, "wall": 1798184862.243127, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 8794, "run": 92, "t": 2186806.458, "wall": 1798184862.245454, "type": "child_started", "job": "J1499", "worker": "W1", "data": {"child_pid": 32625, "parent_pid": 32300, "channel": "stdin/stdout pipes"}}
+{"seq": 8795, "run": 92, "t": 2186833.188, "wall": 1798184862.272188, "type": "child_exited", "job": "J1499", "worker": "W1", "data": {"child_pid": 32625, "exit_code": 2, "reply": null}}
+{"seq": 8796, "run": 92, "t": 2186833.257, "wall": 1798184862.272251, "type": "job_failed", "job": "J1499", "worker": "W1", "data": {"error": "child process exited with code 2"}}
+{"seq": 8797, "run": 92, "t": 2186833.309, "wall": 1798184862.272303, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 8798, "run": 92, "t": 2186833.504, "wall": 1798184862.2724988, "type": "job_queued", "job": "J1500", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 8799, "run": 92, "t": 2186833.533, "wall": 1798184862.272528, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 8800, "run": 92, "t": 2186833.546, "wall": 1798184862.2725399, "type": "job_started", "job": "J1500", "worker": "W2", "data": {"priority": 5, "running": 1}}
+{"seq": 8801, "run": 92, "t": 2186835.698, "wall": 1798184862.274693, "type": "child_started", "job": "J1500", "worker": "W2", "data": {"child_pid": 32626, "parent_pid": 32300, "channel": "stdin/stdout pipes"}}
+{"seq": 8802, "run": 92, "t": 2186857.28, "wall": 1798184862.2962759, "type": "child_exited", "job": "J1500", "worker": "W2", "data": {"child_pid": 32626, "exit_code": 0, "reply": {"sum": 12, "pid": 32626, "ppid": 32300}}}
+{"seq": 8803, "run": 92, "t": 2186857.333, "wall": 1798184862.296326, "type": "job_completed", "job": "J1500", "worker": "W2", "data": {"run_ms": 23.782}}
+{"seq": 8804, "run": 92, "t": 2186857.368, "wall": 1798184862.296361, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 8805, "run": 92, "t": 2186857.595, "wall": 1798184862.2965891, "type": "test_verdict", "job": null, "worker": null, "data": {"test": "T15", "result": "pass"}}

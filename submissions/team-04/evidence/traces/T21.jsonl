@@ -1,0 +1,703 @@
+{"run": 32, "seq": 1, "ms": 0.126, "utc": "2026-12-25T07:55:50.956+00:00", "event": "engine_started", "workers": 1, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 32, "seq": 2, "ms": 0.316, "utc": "2026-12-25T07:55:50.956+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 32, "seq": 19, "ms": 253.677, "utc": "2026-12-25T07:55:50.956+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 32, "seq": 20, "ms": 253.753, "utc": "2026-12-25T07:55:50.956+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 253.466, "cpu_ms": 0.05}
+{"run": 32, "seq": 21, "ms": 253.775, "utc": "2026-12-25T07:55:50.956+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 32, "seq": 22, "ms": 253.878, "utc": "2026-12-25T07:55:50.957+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 32, "seq": 3, "ms": 0.748, "utc": "2026-12-25T07:55:50.957+00:00", "event": "dispatch_held"}
+{"run": 32, "seq": 4, "ms": 0.803, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 32, "seq": 5, "ms": 0.841, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 32, "seq": 6, "ms": 0.869, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 32, "seq": 7, "ms": 0.898, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 32, "seq": 8, "ms": 0.921, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 32, "seq": 9, "ms": 0.936, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 32, "seq": 10, "ms": 0.952, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 32, "seq": 11, "ms": 0.967, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 32, "seq": 12, "ms": 0.983, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 32, "seq": 13, "ms": 0.997, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 32, "seq": 14, "ms": 1.012, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 32, "seq": 15, "ms": 1.027, "utc": "2026-12-25T07:55:50.957+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 32, "seq": 16, "ms": 1.036, "utc": "2026-12-25T07:55:50.957+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 32, "seq": 17, "ms": 1.08, "utc": "2026-12-25T07:55:50.957+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 0.76, "cpu_ms": 0.054}
+{"run": 32, "seq": 18, "ms": 1.109, "utc": "2026-12-25T07:55:50.957+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 19, "ms": 251.665, "utc": "2026-12-25T07:55:51.208+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 20, "ms": 251.858, "utc": "2026-12-25T07:55:51.208+00:00", "event": "dispatch", "job": "J002", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 21, "ms": 502.285, "utc": "2026-12-25T07:55:51.458+00:00", "event": "completed", "job": "J002", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 22, "ms": 502.49, "utc": "2026-12-25T07:55:51.458+00:00", "event": "dispatch", "job": "J003", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 23, "ms": 753.125, "utc": "2026-12-25T07:55:51.709+00:00", "event": "completed", "job": "J003", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 24, "ms": 753.353, "utc": "2026-12-25T07:55:51.709+00:00", "event": "dispatch", "job": "J004", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 25, "ms": 1003.659, "utc": "2026-12-25T07:55:51.960+00:00", "event": "completed", "job": "J004", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 26, "ms": 1003.871, "utc": "2026-12-25T07:55:51.960+00:00", "event": "dispatch", "job": "J005", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 27, "ms": 1254.181, "utc": "2026-12-25T07:55:52.210+00:00", "event": "completed", "job": "J005", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 28, "ms": 1254.36, "utc": "2026-12-25T07:55:52.210+00:00", "event": "dispatch", "job": "J006", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 29, "ms": 1504.697, "utc": "2026-12-25T07:55:52.461+00:00", "event": "completed", "job": "J006", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 30, "ms": 1504.89, "utc": "2026-12-25T07:55:52.461+00:00", "event": "dispatch", "job": "J007", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 31, "ms": 1755.537, "utc": "2026-12-25T07:55:52.711+00:00", "event": "completed", "job": "J007", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 32, "ms": 1755.746, "utc": "2026-12-25T07:55:52.712+00:00", "event": "dispatch", "job": "J008", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 33, "ms": 2006.464, "utc": "2026-12-25T07:55:52.962+00:00", "event": "completed", "job": "J008", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 34, "ms": 2006.674, "utc": "2026-12-25T07:55:52.963+00:00", "event": "dispatch", "job": "J009", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 35, "ms": 2257.376, "utc": "2026-12-25T07:55:53.213+00:00", "event": "completed", "job": "J009", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 36, "ms": 2257.584, "utc": "2026-12-25T07:55:53.214+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 37, "ms": 2508.304, "utc": "2026-12-25T07:55:53.464+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 38, "ms": 2508.516, "utc": "2026-12-25T07:55:53.464+00:00", "event": "dispatch", "job": "J011", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 39, "ms": 2759.269, "utc": "2026-12-25T07:55:53.715+00:00", "event": "completed", "job": "J011", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 40, "ms": 2759.462, "utc": "2026-12-25T07:55:53.715+00:00", "event": "dispatch", "job": "J012", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 32, "seq": 41, "ms": 3009.752, "utc": "2026-12-25T07:55:53.966+00:00", "event": "completed", "job": "J012", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 32, "seq": 42, "ms": 3009.936, "utc": "2026-12-25T07:55:53.966+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 33, "seq": 1, "ms": 0.399, "utc": "2026-12-25T07:55:53.967+00:00", "event": "engine_started", "workers": 1, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 33, "seq": 2, "ms": 0.914, "utc": "2026-12-25T07:55:53.967+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 33, "seq": 43, "ms": 3011.59, "utc": "2026-12-25T07:55:53.968+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 33, "seq": 44, "ms": 3011.802, "utc": "2026-12-25T07:55:53.968+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 1.847, "cpu_ms": 0.169}
+{"run": 33, "seq": 45, "ms": 3011.874, "utc": "2026-12-25T07:55:53.968+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 33, "seq": 46, "ms": 3012.166, "utc": "2026-12-25T07:55:53.968+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 33, "seq": 3, "ms": 2.25, "utc": "2026-12-25T07:55:53.969+00:00", "event": "dispatch_held"}
+{"run": 33, "seq": 4, "ms": 2.376, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 33, "seq": 5, "ms": 2.448, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 33, "seq": 6, "ms": 2.502, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 33, "seq": 7, "ms": 2.55, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 33, "seq": 8, "ms": 2.595, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 33, "seq": 9, "ms": 2.64, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 33, "seq": 10, "ms": 2.685, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 33, "seq": 11, "ms": 2.728, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 33, "seq": 12, "ms": 2.806, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 33, "seq": 13, "ms": 2.853, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 33, "seq": 14, "ms": 2.928, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 33, "seq": 15, "ms": 2.97, "utc": "2026-12-25T07:55:53.969+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 33, "seq": 16, "ms": 3.018, "utc": "2026-12-25T07:55:53.969+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 33, "seq": 17, "ms": 3.173, "utc": "2026-12-25T07:55:53.970+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 2.247, "cpu_ms": 0.172}
+{"run": 33, "seq": 18, "ms": 3.272, "utc": "2026-12-25T07:55:53.970+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 19, "ms": 253.707, "utc": "2026-12-25T07:55:54.220+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 20, "ms": 253.933, "utc": "2026-12-25T07:55:54.220+00:00", "event": "dispatch", "job": "J002", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 21, "ms": 504.202, "utc": "2026-12-25T07:55:54.471+00:00", "event": "completed", "job": "J002", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 22, "ms": 504.389, "utc": "2026-12-25T07:55:54.471+00:00", "event": "dispatch", "job": "J003", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 23, "ms": 754.888, "utc": "2026-12-25T07:55:54.721+00:00", "event": "completed", "job": "J003", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 24, "ms": 755.077, "utc": "2026-12-25T07:55:54.721+00:00", "event": "dispatch", "job": "J004", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 25, "ms": 1005.418, "utc": "2026-12-25T07:55:54.972+00:00", "event": "completed", "job": "J004", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 26, "ms": 1005.592, "utc": "2026-12-25T07:55:54.972+00:00", "event": "dispatch", "job": "J005", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 27, "ms": 1255.978, "utc": "2026-12-25T07:55:55.222+00:00", "event": "completed", "job": "J005", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 28, "ms": 1256.159, "utc": "2026-12-25T07:55:55.223+00:00", "event": "dispatch", "job": "J006", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 29, "ms": 1506.521, "utc": "2026-12-25T07:55:55.473+00:00", "event": "completed", "job": "J006", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 30, "ms": 1506.82, "utc": "2026-12-25T07:55:55.473+00:00", "event": "dispatch", "job": "J007", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 31, "ms": 1757.524, "utc": "2026-12-25T07:55:55.724+00:00", "event": "completed", "job": "J007", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 32, "ms": 1757.717, "utc": "2026-12-25T07:55:55.724+00:00", "event": "dispatch", "job": "J008", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 33, "ms": 2008.462, "utc": "2026-12-25T07:55:55.975+00:00", "event": "completed", "job": "J008", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 34, "ms": 2008.658, "utc": "2026-12-25T07:55:55.975+00:00", "event": "dispatch", "job": "J009", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 35, "ms": 2259.013, "utc": "2026-12-25T07:55:56.225+00:00", "event": "completed", "job": "J009", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 36, "ms": 2259.19, "utc": "2026-12-25T07:55:56.226+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 37, "ms": 2509.547, "utc": "2026-12-25T07:55:56.476+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 38, "ms": 2509.733, "utc": "2026-12-25T07:55:56.476+00:00", "event": "dispatch", "job": "J011", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 39, "ms": 2759.994, "utc": "2026-12-25T07:55:56.726+00:00", "event": "completed", "job": "J011", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 40, "ms": 2760.165, "utc": "2026-12-25T07:55:56.727+00:00", "event": "dispatch", "job": "J012", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 33, "seq": 41, "ms": 3010.376, "utc": "2026-12-25T07:55:56.977+00:00", "event": "completed", "job": "J012", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 33, "seq": 42, "ms": 3010.463, "utc": "2026-12-25T07:55:56.977+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 34, "seq": 1, "ms": 0.287, "utc": "2026-12-25T07:55:56.978+00:00", "event": "engine_started", "workers": 1, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 34, "seq": 2, "ms": 0.655, "utc": "2026-12-25T07:55:56.978+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 34, "seq": 43, "ms": 3011.606, "utc": "2026-12-25T07:55:56.978+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 34, "seq": 44, "ms": 3011.787, "utc": "2026-12-25T07:55:56.978+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 1.289, "cpu_ms": 0.088}
+{"run": 34, "seq": 45, "ms": 3011.861, "utc": "2026-12-25T07:55:56.978+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 34, "seq": 46, "ms": 3012.086, "utc": "2026-12-25T07:55:56.979+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 34, "seq": 3, "ms": 1.639, "utc": "2026-12-25T07:55:56.979+00:00", "event": "dispatch_held"}
+{"run": 34, "seq": 4, "ms": 1.725, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 34, "seq": 5, "ms": 1.775, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 34, "seq": 6, "ms": 1.813, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 34, "seq": 7, "ms": 1.847, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 34, "seq": 8, "ms": 1.88, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 34, "seq": 9, "ms": 1.912, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 34, "seq": 10, "ms": 1.964, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 34, "seq": 11, "ms": 2.0, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 34, "seq": 12, "ms": 2.033, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 34, "seq": 13, "ms": 2.064, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 34, "seq": 14, "ms": 2.099, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 34, "seq": 15, "ms": 2.13, "utc": "2026-12-25T07:55:56.979+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 34, "seq": 16, "ms": 2.164, "utc": "2026-12-25T07:55:56.979+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 34, "seq": 17, "ms": 2.291, "utc": "2026-12-25T07:55:56.980+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 1.626, "cpu_ms": 0.117}
+{"run": 34, "seq": 18, "ms": 2.364, "utc": "2026-12-25T07:55:56.980+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 19, "ms": 253.106, "utc": "2026-12-25T07:55:57.230+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 20, "ms": 253.279, "utc": "2026-12-25T07:55:57.231+00:00", "event": "dispatch", "job": "J002", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 21, "ms": 503.67, "utc": "2026-12-25T07:55:57.481+00:00", "event": "completed", "job": "J002", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 22, "ms": 503.876, "utc": "2026-12-25T07:55:57.481+00:00", "event": "dispatch", "job": "J003", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 23, "ms": 754.513, "utc": "2026-12-25T07:55:57.732+00:00", "event": "completed", "job": "J003", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 24, "ms": 754.689, "utc": "2026-12-25T07:55:57.732+00:00", "event": "dispatch", "job": "J004", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 25, "ms": 1005.3, "utc": "2026-12-25T07:55:57.983+00:00", "event": "completed", "job": "J004", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 26, "ms": 1005.492, "utc": "2026-12-25T07:55:57.983+00:00", "event": "dispatch", "job": "J005", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 27, "ms": 1255.798, "utc": "2026-12-25T07:55:58.233+00:00", "event": "completed", "job": "J005", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 28, "ms": 1256.012, "utc": "2026-12-25T07:55:58.233+00:00", "event": "dispatch", "job": "J006", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 29, "ms": 1506.648, "utc": "2026-12-25T07:55:58.484+00:00", "event": "completed", "job": "J006", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 30, "ms": 1506.823, "utc": "2026-12-25T07:55:58.484+00:00", "event": "dispatch", "job": "J007", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 31, "ms": 1757.501, "utc": "2026-12-25T07:55:58.735+00:00", "event": "completed", "job": "J007", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 32, "ms": 1757.707, "utc": "2026-12-25T07:55:58.735+00:00", "event": "dispatch", "job": "J008", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 33, "ms": 2008.356, "utc": "2026-12-25T07:55:58.986+00:00", "event": "completed", "job": "J008", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 34, "ms": 2008.552, "utc": "2026-12-25T07:55:58.986+00:00", "event": "dispatch", "job": "J009", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 35, "ms": 2259.185, "utc": "2026-12-25T07:55:59.236+00:00", "event": "completed", "job": "J009", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 36, "ms": 2259.374, "utc": "2026-12-25T07:55:59.237+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 37, "ms": 2510.115, "utc": "2026-12-25T07:55:59.487+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 38, "ms": 2510.303, "utc": "2026-12-25T07:55:59.488+00:00", "event": "dispatch", "job": "J011", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 39, "ms": 2761.032, "utc": "2026-12-25T07:55:59.738+00:00", "event": "completed", "job": "J011", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 40, "ms": 2761.219, "utc": "2026-12-25T07:55:59.738+00:00", "event": "dispatch", "job": "J012", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 34, "seq": 41, "ms": 3011.463, "utc": "2026-12-25T07:55:59.989+00:00", "event": "completed", "job": "J012", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 34, "seq": 42, "ms": 3011.574, "utc": "2026-12-25T07:55:59.989+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 35, "seq": 1, "ms": 0.3, "utc": "2026-12-25T07:55:59.990+00:00", "event": "engine_started", "workers": 2, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 35, "seq": 2, "ms": 0.714, "utc": "2026-12-25T07:55:59.990+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 35, "seq": 3, "ms": 1.08, "utc": "2026-12-25T07:55:59.990+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 35, "seq": 43, "ms": 3013.21, "utc": "2026-12-25T07:55:59.990+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 35, "seq": 44, "ms": 3013.389, "utc": "2026-12-25T07:55:59.991+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 1.796, "cpu_ms": 0.095}
+{"run": 35, "seq": 45, "ms": 3013.447, "utc": "2026-12-25T07:55:59.991+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 35, "seq": 46, "ms": 3013.672, "utc": "2026-12-25T07:55:59.991+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 35, "seq": 4, "ms": 2.242, "utc": "2026-12-25T07:55:59.991+00:00", "event": "dispatch_held"}
+{"run": 35, "seq": 5, "ms": 2.359, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 35, "seq": 6, "ms": 2.416, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 35, "seq": 7, "ms": 2.459, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 35, "seq": 8, "ms": 2.498, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 35, "seq": 9, "ms": 2.535, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 35, "seq": 10, "ms": 2.572, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 35, "seq": 11, "ms": 2.607, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 35, "seq": 12, "ms": 2.642, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 35, "seq": 13, "ms": 2.678, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 35, "seq": 14, "ms": 2.714, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 35, "seq": 15, "ms": 2.751, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 35, "seq": 16, "ms": 2.785, "utc": "2026-12-25T07:55:59.992+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 35, "seq": 17, "ms": 2.806, "utc": "2026-12-25T07:55:59.992+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 35, "seq": 18, "ms": 2.98, "utc": "2026-12-25T07:55:59.992+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 1.868, "cpu_ms": 0.137}
+{"run": 35, "seq": 19, "ms": 3.061, "utc": "2026-12-25T07:55:59.992+00:00", "event": "dispatch", "job": "J001", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 35, "seq": 20, "ms": 3.251, "utc": "2026-12-25T07:55:59.992+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 2.527, "cpu_ms": 0.176}
+{"run": 35, "seq": 21, "ms": 3.331, "utc": "2026-12-25T07:55:59.993+00:00", "event": "dispatch", "job": "J002", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 22, "ms": 253.607, "utc": "2026-12-25T07:56:00.243+00:00", "event": "completed", "job": "J001", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 23, "ms": 253.778, "utc": "2026-12-25T07:56:00.243+00:00", "event": "dispatch", "job": "J003", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 24, "ms": 254.051, "utc": "2026-12-25T07:56:00.243+00:00", "event": "completed", "job": "J002", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 25, "ms": 254.21, "utc": "2026-12-25T07:56:00.243+00:00", "event": "dispatch", "job": "J004", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 26, "ms": 504.128, "utc": "2026-12-25T07:56:00.493+00:00", "event": "completed", "job": "J003", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 27, "ms": 504.324, "utc": "2026-12-25T07:56:00.494+00:00", "event": "dispatch", "job": "J005", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 28, "ms": 504.551, "utc": "2026-12-25T07:56:00.494+00:00", "event": "completed", "job": "J004", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 29, "ms": 504.695, "utc": "2026-12-25T07:56:00.494+00:00", "event": "dispatch", "job": "J006", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 30, "ms": 754.688, "utc": "2026-12-25T07:56:00.744+00:00", "event": "completed", "job": "J005", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 31, "ms": 754.867, "utc": "2026-12-25T07:56:00.744+00:00", "event": "dispatch", "job": "J007", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 32, "ms": 755.062, "utc": "2026-12-25T07:56:00.744+00:00", "event": "completed", "job": "J006", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 33, "ms": 755.183, "utc": "2026-12-25T07:56:00.744+00:00", "event": "dispatch", "job": "J008", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 34, "ms": 1005.281, "utc": "2026-12-25T07:56:00.995+00:00", "event": "completed", "job": "J007", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 35, "ms": 1005.483, "utc": "2026-12-25T07:56:00.995+00:00", "event": "dispatch", "job": "J009", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 36, "ms": 1005.709, "utc": "2026-12-25T07:56:00.995+00:00", "event": "completed", "job": "J008", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 37, "ms": 1005.857, "utc": "2026-12-25T07:56:00.995+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 38, "ms": 1255.869, "utc": "2026-12-25T07:56:01.245+00:00", "event": "completed", "job": "J009", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 39, "ms": 1256.08, "utc": "2026-12-25T07:56:01.245+00:00", "event": "dispatch", "job": "J011", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 40, "ms": 1256.299, "utc": "2026-12-25T07:56:01.246+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 41, "ms": 1256.466, "utc": "2026-12-25T07:56:01.246+00:00", "event": "dispatch", "job": "J012", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 35, "seq": 42, "ms": 1506.775, "utc": "2026-12-25T07:56:01.496+00:00", "event": "completed", "job": "J011", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 35, "seq": 43, "ms": 1506.994, "utc": "2026-12-25T07:56:01.496+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 35, "seq": 44, "ms": 1507.208, "utc": "2026-12-25T07:56:01.496+00:00", "event": "completed", "job": "J012", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 35, "seq": 45, "ms": 1507.327, "utc": "2026-12-25T07:56:01.497+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 36, "seq": 1, "ms": 0.536, "utc": "2026-12-25T07:56:01.498+00:00", "event": "engine_started", "workers": 2, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 36, "seq": 2, "ms": 1.204, "utc": "2026-12-25T07:56:01.498+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 36, "seq": 3, "ms": 1.906, "utc": "2026-12-25T07:56:01.499+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 36, "seq": 46, "ms": 1510.208, "utc": "2026-12-25T07:56:01.499+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 36, "seq": 47, "ms": 1510.485, "utc": "2026-12-25T07:56:01.500+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 3.125, "cpu_ms": 0.155}
+{"run": 36, "seq": 48, "ms": 1510.574, "utc": "2026-12-25T07:56:01.500+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 36, "seq": 49, "ms": 1510.886, "utc": "2026-12-25T07:56:01.500+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 3.86, "cpu_ms": 0.237}
+{"run": 36, "seq": 50, "ms": 1511.037, "utc": "2026-12-25T07:56:01.500+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 36, "seq": 51, "ms": 1511.376, "utc": "2026-12-25T07:56:01.501+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 36, "seq": 4, "ms": 4.031, "utc": "2026-12-25T07:56:01.501+00:00", "event": "dispatch_held"}
+{"run": 36, "seq": 5, "ms": 4.187, "utc": "2026-12-25T07:56:01.501+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 36, "seq": 6, "ms": 4.274, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 36, "seq": 7, "ms": 4.339, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 36, "seq": 8, "ms": 4.398, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 36, "seq": 9, "ms": 4.454, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 36, "seq": 10, "ms": 4.51, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 36, "seq": 11, "ms": 4.564, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 36, "seq": 12, "ms": 4.614, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 36, "seq": 13, "ms": 4.667, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 36, "seq": 14, "ms": 4.719, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 36, "seq": 15, "ms": 4.771, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 36, "seq": 16, "ms": 4.822, "utc": "2026-12-25T07:56:01.502+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 36, "seq": 17, "ms": 4.873, "utc": "2026-12-25T07:56:01.502+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 36, "seq": 18, "ms": 5.093, "utc": "2026-12-25T07:56:01.502+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 3.873, "cpu_ms": 0.215}
+{"run": 36, "seq": 19, "ms": 5.215, "utc": "2026-12-25T07:56:01.502+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 36, "seq": 20, "ms": 5.509, "utc": "2026-12-25T07:56:01.503+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 3.589, "cpu_ms": 0.298}
+{"run": 36, "seq": 21, "ms": 5.626, "utc": "2026-12-25T07:56:01.503+00:00", "event": "dispatch", "job": "J002", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 22, "ms": 255.964, "utc": "2026-12-25T07:56:01.753+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 23, "ms": 256.16, "utc": "2026-12-25T07:56:01.753+00:00", "event": "dispatch", "job": "J003", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 24, "ms": 256.373, "utc": "2026-12-25T07:56:01.754+00:00", "event": "completed", "job": "J002", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 25, "ms": 256.503, "utc": "2026-12-25T07:56:01.754+00:00", "event": "dispatch", "job": "J004", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 26, "ms": 506.394, "utc": "2026-12-25T07:56:02.004+00:00", "event": "completed", "job": "J003", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 27, "ms": 506.548, "utc": "2026-12-25T07:56:02.004+00:00", "event": "dispatch", "job": "J005", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 28, "ms": 506.779, "utc": "2026-12-25T07:56:02.004+00:00", "event": "completed", "job": "J004", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 29, "ms": 506.868, "utc": "2026-12-25T07:56:02.004+00:00", "event": "dispatch", "job": "J006", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 30, "ms": 757.243, "utc": "2026-12-25T07:56:02.254+00:00", "event": "completed", "job": "J006", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 31, "ms": 757.412, "utc": "2026-12-25T07:56:02.255+00:00", "event": "dispatch", "job": "J007", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 32, "ms": 757.615, "utc": "2026-12-25T07:56:02.255+00:00", "event": "completed", "job": "J005", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 33, "ms": 757.745, "utc": "2026-12-25T07:56:02.255+00:00", "event": "dispatch", "job": "J008", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 34, "ms": 1007.709, "utc": "2026-12-25T07:56:02.505+00:00", "event": "completed", "job": "J007", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 35, "ms": 1007.897, "utc": "2026-12-25T07:56:02.505+00:00", "event": "dispatch", "job": "J009", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 36, "ms": 1008.111, "utc": "2026-12-25T07:56:02.505+00:00", "event": "completed", "job": "J008", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 37, "ms": 1008.287, "utc": "2026-12-25T07:56:02.506+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 38, "ms": 1258.418, "utc": "2026-12-25T07:56:02.756+00:00", "event": "completed", "job": "J009", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 39, "ms": 1258.629, "utc": "2026-12-25T07:56:02.756+00:00", "event": "dispatch", "job": "J011", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 40, "ms": 1258.891, "utc": "2026-12-25T07:56:02.756+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 41, "ms": 1259.084, "utc": "2026-12-25T07:56:02.756+00:00", "event": "dispatch", "job": "J012", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 36, "seq": 42, "ms": 1508.876, "utc": "2026-12-25T07:56:03.006+00:00", "event": "completed", "job": "J011", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 36, "seq": 43, "ms": 1509.062, "utc": "2026-12-25T07:56:03.006+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 36, "seq": 44, "ms": 1509.34, "utc": "2026-12-25T07:56:03.007+00:00", "event": "completed", "job": "J012", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 36, "seq": 45, "ms": 1509.455, "utc": "2026-12-25T07:56:03.007+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 37, "seq": 1, "ms": 0.511, "utc": "2026-12-25T07:56:03.008+00:00", "event": "engine_started", "workers": 2, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 37, "seq": 2, "ms": 1.164, "utc": "2026-12-25T07:56:03.008+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 37, "seq": 3, "ms": 1.577, "utc": "2026-12-25T07:56:03.009+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 37, "seq": 46, "ms": 1511.875, "utc": "2026-12-25T07:56:03.009+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 37, "seq": 47, "ms": 1512.124, "utc": "2026-12-25T07:56:03.009+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 3.06, "cpu_ms": 0.19}
+{"run": 37, "seq": 48, "ms": 1512.21, "utc": "2026-12-25T07:56:03.009+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 37, "seq": 49, "ms": 1512.497, "utc": "2026-12-25T07:56:03.010+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 3.026, "cpu_ms": 0.14}
+{"run": 37, "seq": 50, "ms": 1512.558, "utc": "2026-12-25T07:56:03.010+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 37, "seq": 51, "ms": 1512.783, "utc": "2026-12-25T07:56:03.010+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 37, "seq": 4, "ms": 3.252, "utc": "2026-12-25T07:56:03.011+00:00", "event": "dispatch_held"}
+{"run": 37, "seq": 5, "ms": 3.383, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 37, "seq": 6, "ms": 3.49, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 37, "seq": 7, "ms": 3.581, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 37, "seq": 8, "ms": 3.631, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 37, "seq": 9, "ms": 3.675, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 37, "seq": 10, "ms": 3.719, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 37, "seq": 11, "ms": 3.785, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 37, "seq": 12, "ms": 3.895, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 37, "seq": 13, "ms": 3.964, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 37, "seq": 14, "ms": 4.026, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 37, "seq": 15, "ms": 4.086, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 37, "seq": 16, "ms": 4.125, "utc": "2026-12-25T07:56:03.011+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 37, "seq": 17, "ms": 4.173, "utc": "2026-12-25T07:56:03.012+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 37, "seq": 18, "ms": 4.336, "utc": "2026-12-25T07:56:03.012+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 3.155, "cpu_ms": 0.178}
+{"run": 37, "seq": 19, "ms": 4.438, "utc": "2026-12-25T07:56:03.012+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 37, "seq": 20, "ms": 4.698, "utc": "2026-12-25T07:56:03.012+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 3.107, "cpu_ms": 0.215}
+{"run": 37, "seq": 21, "ms": 4.8, "utc": "2026-12-25T07:56:03.012+00:00", "event": "dispatch", "job": "J002", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 22, "ms": 254.817, "utc": "2026-12-25T07:56:03.262+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 23, "ms": 255.086, "utc": "2026-12-25T07:56:03.262+00:00", "event": "dispatch", "job": "J003", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 24, "ms": 255.3, "utc": "2026-12-25T07:56:03.263+00:00", "event": "completed", "job": "J002", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 25, "ms": 255.431, "utc": "2026-12-25T07:56:03.263+00:00", "event": "dispatch", "job": "J004", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 26, "ms": 505.361, "utc": "2026-12-25T07:56:03.513+00:00", "event": "completed", "job": "J003", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 27, "ms": 505.551, "utc": "2026-12-25T07:56:03.513+00:00", "event": "dispatch", "job": "J005", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 28, "ms": 505.77, "utc": "2026-12-25T07:56:03.513+00:00", "event": "completed", "job": "J004", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 29, "ms": 505.952, "utc": "2026-12-25T07:56:03.513+00:00", "event": "dispatch", "job": "J006", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 30, "ms": 755.969, "utc": "2026-12-25T07:56:03.763+00:00", "event": "completed", "job": "J005", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 31, "ms": 756.146, "utc": "2026-12-25T07:56:03.763+00:00", "event": "dispatch", "job": "J007", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 32, "ms": 756.338, "utc": "2026-12-25T07:56:03.764+00:00", "event": "completed", "job": "J006", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 33, "ms": 756.453, "utc": "2026-12-25T07:56:03.764+00:00", "event": "dispatch", "job": "J008", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 34, "ms": 1006.417, "utc": "2026-12-25T07:56:04.014+00:00", "event": "completed", "job": "J007", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 35, "ms": 1006.501, "utc": "2026-12-25T07:56:04.014+00:00", "event": "dispatch", "job": "J009", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 36, "ms": 1006.629, "utc": "2026-12-25T07:56:04.014+00:00", "event": "completed", "job": "J008", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 37, "ms": 1006.684, "utc": "2026-12-25T07:56:04.014+00:00", "event": "dispatch", "job": "J010", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 38, "ms": 1256.974, "utc": "2026-12-25T07:56:04.264+00:00", "event": "completed", "job": "J009", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 39, "ms": 1257.143, "utc": "2026-12-25T07:56:04.264+00:00", "event": "dispatch", "job": "J011", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 40, "ms": 1257.34, "utc": "2026-12-25T07:56:04.265+00:00", "event": "completed", "job": "J010", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 41, "ms": 1257.467, "utc": "2026-12-25T07:56:04.265+00:00", "event": "dispatch", "job": "J012", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 37, "seq": 42, "ms": 1507.429, "utc": "2026-12-25T07:56:04.515+00:00", "event": "completed", "job": "J011", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 37, "seq": 43, "ms": 1507.596, "utc": "2026-12-25T07:56:04.515+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 37, "seq": 44, "ms": 1507.75, "utc": "2026-12-25T07:56:04.515+00:00", "event": "completed", "job": "J012", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 37, "seq": 45, "ms": 1507.941, "utc": "2026-12-25T07:56:04.515+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 1, "ms": 0.451, "utc": "2026-12-25T07:56:04.516+00:00", "event": "engine_started", "workers": 4, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 38, "seq": 2, "ms": 1.077, "utc": "2026-12-25T07:56:04.517+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 3, "ms": 1.622, "utc": "2026-12-25T07:56:04.518+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 4, "ms": 2.271, "utc": "2026-12-25T07:56:04.518+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 5, "ms": 2.89, "utc": "2026-12-25T07:56:04.519+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 46, "ms": 1511.651, "utc": "2026-12-25T07:56:04.519+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 38, "seq": 47, "ms": 1511.909, "utc": "2026-12-25T07:56:04.519+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 4.283, "cpu_ms": 0.156}
+{"run": 38, "seq": 48, "ms": 1511.99, "utc": "2026-12-25T07:56:04.519+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 38, "seq": 49, "ms": 1512.272, "utc": "2026-12-25T07:56:04.520+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 4.307, "cpu_ms": 0.233}
+{"run": 38, "seq": 50, "ms": 1512.352, "utc": "2026-12-25T07:56:04.520+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 38, "seq": 51, "ms": 1512.647, "utc": "2026-12-25T07:56:04.520+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 38, "seq": 6, "ms": 4.669, "utc": "2026-12-25T07:56:04.521+00:00", "event": "dispatch_held"}
+{"run": 38, "seq": 7, "ms": 4.807, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 38, "seq": 8, "ms": 4.883, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 38, "seq": 9, "ms": 4.941, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 38, "seq": 10, "ms": 4.992, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 38, "seq": 11, "ms": 5.04, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 38, "seq": 12, "ms": 5.089, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 38, "seq": 13, "ms": 5.135, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 38, "seq": 14, "ms": 5.18, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 38, "seq": 15, "ms": 5.229, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 38, "seq": 16, "ms": 5.319, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 38, "seq": 17, "ms": 5.367, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 38, "seq": 18, "ms": 5.413, "utc": "2026-12-25T07:56:04.521+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 38, "seq": 19, "ms": 5.44, "utc": "2026-12-25T07:56:04.521+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 38, "seq": 20, "ms": 5.624, "utc": "2026-12-25T07:56:04.522+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 3.353, "cpu_ms": 0.223}
+{"run": 38, "seq": 21, "ms": 5.769, "utc": "2026-12-25T07:56:04.522+00:00", "event": "dispatch", "job": "J001", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 38, "seq": 22, "ms": 6.132, "utc": "2026-12-25T07:56:04.522+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 4.494, "cpu_ms": 0.259}
+{"run": 38, "seq": 23, "ms": 6.278, "utc": "2026-12-25T07:56:04.522+00:00", "event": "dispatch", "job": "J002", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 38, "seq": 24, "ms": 6.446, "utc": "2026-12-25T07:56:04.522+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 3.548, "cpu_ms": 0.24}
+{"run": 38, "seq": 25, "ms": 6.535, "utc": "2026-12-25T07:56:04.522+00:00", "event": "dispatch", "job": "J003", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 3}
+{"run": 38, "seq": 26, "ms": 6.731, "utc": "2026-12-25T07:56:04.523+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 5.638, "cpu_ms": 0.3}
+{"run": 38, "seq": 27, "ms": 6.847, "utc": "2026-12-25T07:56:04.523+00:00", "event": "dispatch", "job": "J004", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 28, "ms": 256.073, "utc": "2026-12-25T07:56:04.772+00:00", "event": "completed", "job": "J001", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 29, "ms": 256.226, "utc": "2026-12-25T07:56:04.772+00:00", "event": "dispatch", "job": "J005", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 30, "ms": 256.487, "utc": "2026-12-25T07:56:04.772+00:00", "event": "completed", "job": "J002", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 31, "ms": 256.606, "utc": "2026-12-25T07:56:04.773+00:00", "event": "dispatch", "job": "J006", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 32, "ms": 256.717, "utc": "2026-12-25T07:56:04.773+00:00", "event": "completed", "job": "J003", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 33, "ms": 256.802, "utc": "2026-12-25T07:56:04.773+00:00", "event": "dispatch", "job": "J007", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 34, "ms": 257.087, "utc": "2026-12-25T07:56:04.773+00:00", "event": "completed", "job": "J004", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 35, "ms": 257.207, "utc": "2026-12-25T07:56:04.773+00:00", "event": "dispatch", "job": "J008", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 36, "ms": 506.752, "utc": "2026-12-25T07:56:05.023+00:00", "event": "completed", "job": "J005", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 37, "ms": 506.837, "utc": "2026-12-25T07:56:05.023+00:00", "event": "dispatch", "job": "J009", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 38, "ms": 506.904, "utc": "2026-12-25T07:56:05.023+00:00", "event": "completed", "job": "J006", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 39, "ms": 506.979, "utc": "2026-12-25T07:56:05.023+00:00", "event": "dispatch", "job": "J010", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 40, "ms": 507.173, "utc": "2026-12-25T07:56:05.023+00:00", "event": "completed", "job": "J007", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 41, "ms": 507.264, "utc": "2026-12-25T07:56:05.023+00:00", "event": "dispatch", "job": "J011", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 42, "ms": 507.433, "utc": "2026-12-25T07:56:05.023+00:00", "event": "completed", "job": "J008", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 43, "ms": 507.5, "utc": "2026-12-25T07:56:05.023+00:00", "event": "dispatch", "job": "J012", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 38, "seq": 44, "ms": 757.146, "utc": "2026-12-25T07:56:05.273+00:00", "event": "completed", "job": "J009", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 38, "seq": 45, "ms": 757.332, "utc": "2026-12-25T07:56:05.273+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 46, "ms": 757.607, "utc": "2026-12-25T07:56:05.274+00:00", "event": "completed", "job": "J011", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 2}
+{"run": 38, "seq": 47, "ms": 757.723, "utc": "2026-12-25T07:56:05.274+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 48, "ms": 757.976, "utc": "2026-12-25T07:56:05.274+00:00", "event": "completed", "job": "J012", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 38, "seq": 49, "ms": 758.095, "utc": "2026-12-25T07:56:05.274+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 38, "seq": 50, "ms": 758.302, "utc": "2026-12-25T07:56:05.274+00:00", "event": "completed", "job": "J010", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 38, "seq": 51, "ms": 758.417, "utc": "2026-12-25T07:56:05.274+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 1, "ms": 0.496, "utc": "2026-12-25T07:56:05.275+00:00", "event": "engine_started", "workers": 4, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 39, "seq": 2, "ms": 1.112, "utc": "2026-12-25T07:56:05.276+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 3, "ms": 1.65, "utc": "2026-12-25T07:56:05.276+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 4, "ms": 2.264, "utc": "2026-12-25T07:56:05.277+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 5, "ms": 2.947, "utc": "2026-12-25T07:56:05.278+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 52, "ms": 762.069, "utc": "2026-12-25T07:56:05.278+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 39, "seq": 53, "ms": 762.349, "utc": "2026-12-25T07:56:05.278+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 4.228, "cpu_ms": 0.155}
+{"run": 39, "seq": 54, "ms": 762.432, "utc": "2026-12-25T07:56:05.278+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 39, "seq": 55, "ms": 762.684, "utc": "2026-12-25T07:56:05.279+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 5.322, "cpu_ms": 0.209}
+{"run": 39, "seq": 56, "ms": 762.762, "utc": "2026-12-25T07:56:05.279+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 39, "seq": 57, "ms": 763.015, "utc": "2026-12-25T07:56:05.279+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 5.264, "cpu_ms": 0.229}
+{"run": 39, "seq": 58, "ms": 763.094, "utc": "2026-12-25T07:56:05.279+00:00", "event": "worker_exit", "worker": "W4"}
+{"run": 39, "seq": 59, "ms": 763.377, "utc": "2026-12-25T07:56:05.279+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 4.88, "cpu_ms": 0.222}
+{"run": 39, "seq": 60, "ms": 763.445, "utc": "2026-12-25T07:56:05.279+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 39, "seq": 61, "ms": 763.903, "utc": "2026-12-25T07:56:05.280+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 39, "seq": 6, "ms": 5.621, "utc": "2026-12-25T07:56:05.280+00:00", "event": "dispatch_held"}
+{"run": 39, "seq": 7, "ms": 5.759, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 39, "seq": 8, "ms": 5.832, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 39, "seq": 9, "ms": 5.886, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 39, "seq": 10, "ms": 5.937, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 39, "seq": 11, "ms": 5.985, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 39, "seq": 12, "ms": 6.032, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 39, "seq": 13, "ms": 6.078, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 39, "seq": 14, "ms": 6.122, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 39, "seq": 15, "ms": 6.167, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 39, "seq": 16, "ms": 6.213, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 39, "seq": 17, "ms": 6.259, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 39, "seq": 18, "ms": 6.304, "utc": "2026-12-25T07:56:05.281+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 39, "seq": 19, "ms": 6.378, "utc": "2026-12-25T07:56:05.281+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 39, "seq": 20, "ms": 6.547, "utc": "2026-12-25T07:56:05.281+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 5.408, "cpu_ms": 0.225}
+{"run": 39, "seq": 21, "ms": 6.658, "utc": "2026-12-25T07:56:05.281+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 39, "seq": 22, "ms": 6.967, "utc": "2026-12-25T07:56:05.282+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 4.006, "cpu_ms": 0.226}
+{"run": 39, "seq": 23, "ms": 7.073, "utc": "2026-12-25T07:56:05.282+00:00", "event": "dispatch", "job": "J002", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 39, "seq": 24, "ms": 7.417, "utc": "2026-12-25T07:56:05.282+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 5.756, "cpu_ms": 0.286}
+{"run": 39, "seq": 25, "ms": 7.522, "utc": "2026-12-25T07:56:05.282+00:00", "event": "dispatch", "job": "J003", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 3}
+{"run": 39, "seq": 26, "ms": 7.784, "utc": "2026-12-25T07:56:05.283+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 5.51, "cpu_ms": 0.312}
+{"run": 39, "seq": 27, "ms": 7.892, "utc": "2026-12-25T07:56:05.283+00:00", "event": "dispatch", "job": "J004", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 28, "ms": 256.938, "utc": "2026-12-25T07:56:05.532+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 29, "ms": 257.117, "utc": "2026-12-25T07:56:05.532+00:00", "event": "dispatch", "job": "J005", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 30, "ms": 257.361, "utc": "2026-12-25T07:56:05.532+00:00", "event": "completed", "job": "J002", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 31, "ms": 257.474, "utc": "2026-12-25T07:56:05.532+00:00", "event": "dispatch", "job": "J006", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 32, "ms": 257.734, "utc": "2026-12-25T07:56:05.533+00:00", "event": "completed", "job": "J003", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 33, "ms": 257.876, "utc": "2026-12-25T07:56:05.533+00:00", "event": "dispatch", "job": "J007", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 34, "ms": 258.106, "utc": "2026-12-25T07:56:05.533+00:00", "event": "completed", "job": "J004", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 35, "ms": 258.245, "utc": "2026-12-25T07:56:05.533+00:00", "event": "dispatch", "job": "J008", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 36, "ms": 507.573, "utc": "2026-12-25T07:56:05.782+00:00", "event": "completed", "job": "J005", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 37, "ms": 507.784, "utc": "2026-12-25T07:56:05.783+00:00", "event": "dispatch", "job": "J009", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 38, "ms": 507.947, "utc": "2026-12-25T07:56:05.783+00:00", "event": "completed", "job": "J006", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 39, "ms": 508.053, "utc": "2026-12-25T07:56:05.783+00:00", "event": "dispatch", "job": "J010", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 40, "ms": 508.456, "utc": "2026-12-25T07:56:05.783+00:00", "event": "completed", "job": "J007", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 41, "ms": 508.599, "utc": "2026-12-25T07:56:05.783+00:00", "event": "dispatch", "job": "J011", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 42, "ms": 508.809, "utc": "2026-12-25T07:56:05.784+00:00", "event": "completed", "job": "J008", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 43, "ms": 508.962, "utc": "2026-12-25T07:56:05.784+00:00", "event": "dispatch", "job": "J012", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 39, "seq": 44, "ms": 758.127, "utc": "2026-12-25T07:56:06.033+00:00", "event": "completed", "job": "J009", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 39, "seq": 45, "ms": 758.304, "utc": "2026-12-25T07:56:06.033+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 46, "ms": 758.65, "utc": "2026-12-25T07:56:06.033+00:00", "event": "completed", "job": "J010", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 2}
+{"run": 39, "seq": 47, "ms": 758.771, "utc": "2026-12-25T07:56:06.034+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 48, "ms": 759.029, "utc": "2026-12-25T07:56:06.034+00:00", "event": "completed", "job": "J011", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 39, "seq": 49, "ms": 759.149, "utc": "2026-12-25T07:56:06.034+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 39, "seq": 50, "ms": 759.275, "utc": "2026-12-25T07:56:06.034+00:00", "event": "completed", "job": "J012", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 39, "seq": 51, "ms": 759.414, "utc": "2026-12-25T07:56:06.034+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 1, "ms": 0.423, "utc": "2026-12-25T07:56:06.035+00:00", "event": "engine_started", "workers": 4, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 40, "seq": 2, "ms": 1.057, "utc": "2026-12-25T07:56:06.036+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 3, "ms": 1.68, "utc": "2026-12-25T07:56:06.036+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 4, "ms": 2.372, "utc": "2026-12-25T07:56:06.037+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 5, "ms": 2.992, "utc": "2026-12-25T07:56:06.038+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 52, "ms": 763.072, "utc": "2026-12-25T07:56:06.038+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 40, "seq": 53, "ms": 763.248, "utc": "2026-12-25T07:56:06.038+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 3.813, "cpu_ms": 0.136}
+{"run": 40, "seq": 54, "ms": 763.308, "utc": "2026-12-25T07:56:06.038+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 40, "seq": 55, "ms": 763.589, "utc": "2026-12-25T07:56:06.038+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 4.793, "cpu_ms": 0.172}
+{"run": 40, "seq": 56, "ms": 763.659, "utc": "2026-12-25T07:56:06.038+00:00", "event": "worker_exit", "worker": "W4"}
+{"run": 40, "seq": 57, "ms": 763.821, "utc": "2026-12-25T07:56:06.039+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 5.495, "cpu_ms": 0.225}
+{"run": 40, "seq": 58, "ms": 763.916, "utc": "2026-12-25T07:56:06.039+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 40, "seq": 59, "ms": 764.154, "utc": "2026-12-25T07:56:06.039+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 4.978, "cpu_ms": 0.189}
+{"run": 40, "seq": 60, "ms": 764.232, "utc": "2026-12-25T07:56:06.039+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 40, "seq": 61, "ms": 764.716, "utc": "2026-12-25T07:56:06.040+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 40, "seq": 6, "ms": 5.348, "utc": "2026-12-25T07:56:06.040+00:00", "event": "dispatch_held"}
+{"run": 40, "seq": 7, "ms": 5.499, "utc": "2026-12-25T07:56:06.040+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 40, "seq": 8, "ms": 5.574, "utc": "2026-12-25T07:56:06.040+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 40, "seq": 9, "ms": 5.624, "utc": "2026-12-25T07:56:06.040+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 40, "seq": 10, "ms": 5.672, "utc": "2026-12-25T07:56:06.040+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 40, "seq": 11, "ms": 5.714, "utc": "2026-12-25T07:56:06.040+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 40, "seq": 12, "ms": 5.756, "utc": "2026-12-25T07:56:06.040+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 40, "seq": 13, "ms": 5.797, "utc": "2026-12-25T07:56:06.041+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 40, "seq": 14, "ms": 5.836, "utc": "2026-12-25T07:56:06.041+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 40, "seq": 15, "ms": 5.876, "utc": "2026-12-25T07:56:06.041+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 40, "seq": 16, "ms": 5.916, "utc": "2026-12-25T07:56:06.041+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 40, "seq": 17, "ms": 5.956, "utc": "2026-12-25T07:56:06.041+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 40, "seq": 18, "ms": 5.996, "utc": "2026-12-25T07:56:06.041+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 40, "seq": 19, "ms": 6.038, "utc": "2026-12-25T07:56:06.041+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 40, "seq": 20, "ms": 6.207, "utc": "2026-12-25T07:56:06.041+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 3.826, "cpu_ms": 0.185}
+{"run": 40, "seq": 21, "ms": 6.309, "utc": "2026-12-25T07:56:06.041+00:00", "event": "dispatch", "job": "J001", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 40, "seq": 22, "ms": 6.514, "utc": "2026-12-25T07:56:06.041+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 3.504, "cpu_ms": 0.225}
+{"run": 40, "seq": 23, "ms": 6.617, "utc": "2026-12-25T07:56:06.041+00:00", "event": "dispatch", "job": "J002", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 40, "seq": 24, "ms": 6.8, "utc": "2026-12-25T07:56:06.042+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 5.73, "cpu_ms": 0.251}
+{"run": 40, "seq": 25, "ms": 6.929, "utc": "2026-12-25T07:56:06.042+00:00", "event": "dispatch", "job": "J003", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 3}
+{"run": 40, "seq": 26, "ms": 7.136, "utc": "2026-12-25T07:56:06.042+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 5.449, "cpu_ms": 0.245}
+{"run": 40, "seq": 27, "ms": 7.238, "utc": "2026-12-25T07:56:06.042+00:00", "event": "dispatch", "job": "J004", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 28, "ms": 256.774, "utc": "2026-12-25T07:56:06.292+00:00", "event": "completed", "job": "J001", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 29, "ms": 256.947, "utc": "2026-12-25T07:56:06.292+00:00", "event": "dispatch", "job": "J005", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 30, "ms": 257.132, "utc": "2026-12-25T07:56:06.292+00:00", "event": "completed", "job": "J003", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 31, "ms": 257.248, "utc": "2026-12-25T07:56:06.292+00:00", "event": "dispatch", "job": "J006", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 32, "ms": 257.616, "utc": "2026-12-25T07:56:06.292+00:00", "event": "completed", "job": "J002", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 33, "ms": 257.751, "utc": "2026-12-25T07:56:06.292+00:00", "event": "dispatch", "job": "J007", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 34, "ms": 257.894, "utc": "2026-12-25T07:56:06.293+00:00", "event": "completed", "job": "J004", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 35, "ms": 257.985, "utc": "2026-12-25T07:56:06.293+00:00", "event": "dispatch", "job": "J008", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 36, "ms": 507.165, "utc": "2026-12-25T07:56:06.542+00:00", "event": "completed", "job": "J005", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 37, "ms": 507.246, "utc": "2026-12-25T07:56:06.542+00:00", "event": "dispatch", "job": "J009", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 38, "ms": 507.433, "utc": "2026-12-25T07:56:06.542+00:00", "event": "completed", "job": "J006", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 39, "ms": 507.519, "utc": "2026-12-25T07:56:06.542+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 40, "ms": 507.904, "utc": "2026-12-25T07:56:06.543+00:00", "event": "completed", "job": "J007", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 41, "ms": 507.976, "utc": "2026-12-25T07:56:06.543+00:00", "event": "dispatch", "job": "J011", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 42, "ms": 508.165, "utc": "2026-12-25T07:56:06.543+00:00", "event": "completed", "job": "J008", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 43, "ms": 508.22, "utc": "2026-12-25T07:56:06.543+00:00", "event": "dispatch", "job": "J012", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 40, "seq": 44, "ms": 757.597, "utc": "2026-12-25T07:56:06.792+00:00", "event": "completed", "job": "J009", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 40, "seq": 45, "ms": 757.774, "utc": "2026-12-25T07:56:06.793+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 46, "ms": 758.01, "utc": "2026-12-25T07:56:06.793+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 2}
+{"run": 40, "seq": 47, "ms": 758.128, "utc": "2026-12-25T07:56:06.793+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 48, "ms": 758.239, "utc": "2026-12-25T07:56:06.793+00:00", "event": "completed", "job": "J011", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 40, "seq": 49, "ms": 758.352, "utc": "2026-12-25T07:56:06.793+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 40, "seq": 50, "ms": 758.697, "utc": "2026-12-25T07:56:06.793+00:00", "event": "completed", "job": "J012", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 40, "seq": 51, "ms": 758.812, "utc": "2026-12-25T07:56:06.794+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 1, "ms": 0.731, "utc": "2026-12-25T07:56:06.795+00:00", "event": "engine_started", "workers": 8, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 41, "seq": 2, "ms": 1.416, "utc": "2026-12-25T07:56:06.795+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 3, "ms": 1.989, "utc": "2026-12-25T07:56:06.796+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 4, "ms": 2.63, "utc": "2026-12-25T07:56:06.797+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 5, "ms": 3.33, "utc": "2026-12-25T07:56:06.797+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 6, "ms": 3.928, "utc": "2026-12-25T07:56:06.798+00:00", "event": "worker_wait", "worker": "W5", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 7, "ms": 4.519, "utc": "2026-12-25T07:56:06.799+00:00", "event": "worker_wait", "worker": "W6", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 8, "ms": 5.211, "utc": "2026-12-25T07:56:06.799+00:00", "event": "worker_wait", "worker": "W7", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 9, "ms": 5.855, "utc": "2026-12-25T07:56:06.800+00:00", "event": "worker_wait", "worker": "W8", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 52, "ms": 765.307, "utc": "2026-12-25T07:56:06.800+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 41, "seq": 53, "ms": 765.559, "utc": "2026-12-25T07:56:06.800+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 7.757, "cpu_ms": 0.206}
+{"run": 41, "seq": 54, "ms": 765.637, "utc": "2026-12-25T07:56:06.800+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 41, "seq": 55, "ms": 765.893, "utc": "2026-12-25T07:56:06.801+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 7.736, "cpu_ms": 0.194}
+{"run": 41, "seq": 56, "ms": 765.97, "utc": "2026-12-25T07:56:06.801+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 41, "seq": 57, "ms": 766.216, "utc": "2026-12-25T07:56:06.801+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 7.376, "cpu_ms": 0.214}
+{"run": 41, "seq": 58, "ms": 766.295, "utc": "2026-12-25T07:56:06.801+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 41, "seq": 59, "ms": 766.539, "utc": "2026-12-25T07:56:06.801+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 8.154, "cpu_ms": 0.221}
+{"run": 41, "seq": 60, "ms": 766.613, "utc": "2026-12-25T07:56:06.801+00:00", "event": "worker_exit", "worker": "W4"}
+{"run": 41, "seq": 61, "ms": 767.068, "utc": "2026-12-25T07:56:06.802+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 41, "seq": 10, "ms": 8.398, "utc": "2026-12-25T07:56:06.802+00:00", "event": "dispatch_held"}
+{"run": 41, "seq": 11, "ms": 8.537, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 41, "seq": 12, "ms": 8.617, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 41, "seq": 13, "ms": 8.676, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 41, "seq": 14, "ms": 8.728, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 41, "seq": 15, "ms": 8.776, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 41, "seq": 16, "ms": 8.823, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 41, "seq": 17, "ms": 8.87, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 41, "seq": 18, "ms": 8.916, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 41, "seq": 19, "ms": 8.962, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 41, "seq": 20, "ms": 9.008, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 41, "seq": 21, "ms": 9.054, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 41, "seq": 22, "ms": 9.101, "utc": "2026-12-25T07:56:06.803+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 41, "seq": 23, "ms": 9.129, "utc": "2026-12-25T07:56:06.803+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 41, "seq": 24, "ms": 9.399, "utc": "2026-12-25T07:56:06.803+00:00", "event": "worker_wake", "worker": "W8", "slept_ms": 3.528, "cpu_ms": 0.192}
+{"run": 41, "seq": 25, "ms": 9.508, "utc": "2026-12-25T07:56:06.804+00:00", "event": "dispatch", "job": "J001", "worker": "W8", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 41, "seq": 26, "ms": 9.797, "utc": "2026-12-25T07:56:06.804+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 8.37, "cpu_ms": 0.226}
+{"run": 41, "seq": 27, "ms": 9.906, "utc": "2026-12-25T07:56:06.804+00:00", "event": "dispatch", "job": "J002", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 41, "seq": 28, "ms": 10.117, "utc": "2026-12-25T07:56:06.804+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 8.107, "cpu_ms": 0.245}
+{"run": 41, "seq": 29, "ms": 10.26, "utc": "2026-12-25T07:56:06.804+00:00", "event": "dispatch", "job": "J003", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 3}
+{"run": 41, "seq": 30, "ms": 10.528, "utc": "2026-12-25T07:56:06.805+00:00", "event": "worker_wake", "worker": "W7", "slept_ms": 5.3, "cpu_ms": 0.233}
+{"run": 41, "seq": 31, "ms": 10.637, "utc": "2026-12-25T07:56:06.805+00:00", "event": "dispatch", "job": "J004", "worker": "W7", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 41, "seq": 32, "ms": 10.862, "utc": "2026-12-25T07:56:06.805+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 8.213, "cpu_ms": 0.349}
+{"run": 41, "seq": 33, "ms": 10.971, "utc": "2026-12-25T07:56:06.805+00:00", "event": "dispatch", "job": "J005", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 5}
+{"run": 41, "seq": 34, "ms": 11.216, "utc": "2026-12-25T07:56:06.805+00:00", "event": "worker_wake", "worker": "W5", "slept_ms": 7.269, "cpu_ms": 0.238}
+{"run": 41, "seq": 35, "ms": 11.323, "utc": "2026-12-25T07:56:06.805+00:00", "event": "dispatch", "job": "J006", "worker": "W5", "priority": 5, "tag": "", "policy": "fcfs", "running": 6}
+{"run": 41, "seq": 36, "ms": 11.636, "utc": "2026-12-25T07:56:06.806+00:00", "event": "worker_wake", "worker": "W6", "slept_ms": 7.101, "cpu_ms": 0.308}
+{"run": 41, "seq": 37, "ms": 11.743, "utc": "2026-12-25T07:56:06.806+00:00", "event": "dispatch", "job": "J007", "worker": "W6", "priority": 5, "tag": "", "policy": "fcfs", "running": 7}
+{"run": 41, "seq": 38, "ms": 11.931, "utc": "2026-12-25T07:56:06.806+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 8.585, "cpu_ms": 0.367}
+{"run": 41, "seq": 39, "ms": 12.041, "utc": "2026-12-25T07:56:06.806+00:00", "event": "dispatch", "job": "J008", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 41, "seq": 40, "ms": 259.939, "utc": "2026-12-25T07:56:07.054+00:00", "event": "completed", "job": "J001", "worker": "W8", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 41, "seq": 41, "ms": 260.117, "utc": "2026-12-25T07:56:07.054+00:00", "event": "dispatch", "job": "J009", "worker": "W8", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 41, "seq": 42, "ms": 260.328, "utc": "2026-12-25T07:56:07.054+00:00", "event": "completed", "job": "J002", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 41, "seq": 43, "ms": 260.447, "utc": "2026-12-25T07:56:07.054+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 41, "seq": 44, "ms": 260.793, "utc": "2026-12-25T07:56:07.055+00:00", "event": "completed", "job": "J003", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 41, "seq": 45, "ms": 260.92, "utc": "2026-12-25T07:56:07.055+00:00", "event": "dispatch", "job": "J011", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 41, "seq": 46, "ms": 261.079, "utc": "2026-12-25T07:56:07.055+00:00", "event": "completed", "job": "J004", "worker": "W7", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 41, "seq": 47, "ms": 261.25, "utc": "2026-12-25T07:56:07.055+00:00", "event": "dispatch", "job": "J012", "worker": "W7", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 41, "seq": 48, "ms": 261.546, "utc": "2026-12-25T07:56:07.056+00:00", "event": "completed", "job": "J006", "worker": "W5", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 41, "seq": 49, "ms": 261.648, "utc": "2026-12-25T07:56:07.056+00:00", "event": "worker_wait", "worker": "W5", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 50, "ms": 261.853, "utc": "2026-12-25T07:56:07.056+00:00", "event": "completed", "job": "J005", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 6}
+{"run": 41, "seq": 51, "ms": 261.971, "utc": "2026-12-25T07:56:07.056+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 52, "ms": 262.176, "utc": "2026-12-25T07:56:07.056+00:00", "event": "completed", "job": "J007", "worker": "W6", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 5}
+{"run": 41, "seq": 53, "ms": 262.296, "utc": "2026-12-25T07:56:07.056+00:00", "event": "worker_wait", "worker": "W6", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 54, "ms": 262.48, "utc": "2026-12-25T07:56:07.057+00:00", "event": "completed", "job": "J008", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 4}
+{"run": 41, "seq": 55, "ms": 262.597, "utc": "2026-12-25T07:56:07.057+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 56, "ms": 511.201, "utc": "2026-12-25T07:56:07.305+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 41, "seq": 57, "ms": 511.272, "utc": "2026-12-25T07:56:07.305+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 58, "ms": 511.326, "utc": "2026-12-25T07:56:07.305+00:00", "event": "completed", "job": "J011", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 2}
+{"run": 41, "seq": 59, "ms": 511.361, "utc": "2026-12-25T07:56:07.305+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 60, "ms": 511.411, "utc": "2026-12-25T07:56:07.305+00:00", "event": "completed", "job": "J009", "worker": "W8", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 41, "seq": 61, "ms": 511.445, "utc": "2026-12-25T07:56:07.305+00:00", "event": "worker_wait", "worker": "W8", "on": "Condition.wait(), no timeout"}
+{"run": 41, "seq": 62, "ms": 511.582, "utc": "2026-12-25T07:56:07.306+00:00", "event": "completed", "job": "J012", "worker": "W7", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 41, "seq": 63, "ms": 511.615, "utc": "2026-12-25T07:56:07.306+00:00", "event": "worker_wait", "worker": "W7", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 1, "ms": 0.185, "utc": "2026-12-25T07:56:07.307+00:00", "event": "engine_started", "workers": 8, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 42, "seq": 2, "ms": 0.459, "utc": "2026-12-25T07:56:07.307+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 3, "ms": 0.899, "utc": "2026-12-25T07:56:07.307+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 4, "ms": 1.73, "utc": "2026-12-25T07:56:07.308+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 5, "ms": 1.904, "utc": "2026-12-25T07:56:07.308+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 6, "ms": 4.757, "utc": "2026-12-25T07:56:07.311+00:00", "event": "worker_wait", "worker": "W5", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 7, "ms": 5.909, "utc": "2026-12-25T07:56:07.312+00:00", "event": "worker_wait", "worker": "W6", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 8, "ms": 6.054, "utc": "2026-12-25T07:56:07.312+00:00", "event": "worker_wait", "worker": "W7", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 9, "ms": 6.904, "utc": "2026-12-25T07:56:07.313+00:00", "event": "worker_wait", "worker": "W8", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 64, "ms": 519.266, "utc": "2026-12-25T07:56:07.313+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 42, "seq": 65, "ms": 519.371, "utc": "2026-12-25T07:56:07.313+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 8.095, "cpu_ms": 0.047}
+{"run": 42, "seq": 66, "ms": 519.389, "utc": "2026-12-25T07:56:07.313+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 42, "seq": 67, "ms": 519.487, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W8", "slept_ms": 8.037, "cpu_ms": 0.037}
+{"run": 42, "seq": 68, "ms": 519.504, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W8"}
+{"run": 42, "seq": 69, "ms": 519.563, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 256.968, "cpu_ms": 0.076}
+{"run": 42, "seq": 70, "ms": 519.577, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W4"}
+{"run": 42, "seq": 71, "ms": 519.628, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 8.264, "cpu_ms": 0.04}
+{"run": 42, "seq": 72, "ms": 519.642, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 42, "seq": 73, "ms": 519.713, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W7", "slept_ms": 8.094, "cpu_ms": 0.034}
+{"run": 42, "seq": 74, "ms": 519.727, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W7"}
+{"run": 42, "seq": 75, "ms": 519.849, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W6", "slept_ms": 257.55, "cpu_ms": 0.085}
+{"run": 42, "seq": 76, "ms": 519.872, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W6"}
+{"run": 42, "seq": 77, "ms": 519.94, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W5", "slept_ms": 258.29, "cpu_ms": 0.08}
+{"run": 42, "seq": 78, "ms": 519.961, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W5"}
+{"run": 42, "seq": 79, "ms": 520.159, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 258.186, "cpu_ms": 0.085}
+{"run": 42, "seq": 80, "ms": 520.181, "utc": "2026-12-25T07:56:07.314+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 42, "seq": 81, "ms": 520.344, "utc": "2026-12-25T07:56:07.314+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 42, "seq": 10, "ms": 8.291, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch_held"}
+{"run": 42, "seq": 11, "ms": 8.34, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 42, "seq": 12, "ms": 8.367, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 42, "seq": 13, "ms": 8.388, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 42, "seq": 14, "ms": 8.409, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 42, "seq": 15, "ms": 8.429, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 42, "seq": 16, "ms": 8.45, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 42, "seq": 17, "ms": 8.469, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 42, "seq": 18, "ms": 8.488, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 42, "seq": 19, "ms": 8.514, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 42, "seq": 20, "ms": 8.535, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 42, "seq": 21, "ms": 8.555, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 42, "seq": 22, "ms": 8.574, "utc": "2026-12-25T07:56:07.315+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 42, "seq": 23, "ms": 8.598, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 42, "seq": 24, "ms": 8.705, "utc": "2026-12-25T07:56:07.315+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 8.24, "cpu_ms": 0.078}
+{"run": 42, "seq": 25, "ms": 8.739, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 42, "seq": 26, "ms": 8.79, "utc": "2026-12-25T07:56:07.315+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 7.889, "cpu_ms": 0.073}
+{"run": 42, "seq": 27, "ms": 8.819, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch", "job": "J002", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 42, "seq": 28, "ms": 8.871, "utc": "2026-12-25T07:56:07.315+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 7.137, "cpu_ms": 0.07}
+{"run": 42, "seq": 29, "ms": 8.902, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch", "job": "J003", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 3}
+{"run": 42, "seq": 30, "ms": 8.95, "utc": "2026-12-25T07:56:07.315+00:00", "event": "worker_wake", "worker": "W8", "slept_ms": 2.042, "cpu_ms": 0.078}
+{"run": 42, "seq": 31, "ms": 8.983, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch", "job": "J004", "worker": "W8", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 42, "seq": 32, "ms": 9.028, "utc": "2026-12-25T07:56:07.315+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 7.12, "cpu_ms": 0.067}
+{"run": 42, "seq": 33, "ms": 9.057, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch", "job": "J005", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 5}
+{"run": 42, "seq": 34, "ms": 9.106, "utc": "2026-12-25T07:56:07.315+00:00", "event": "worker_wake", "worker": "W5", "slept_ms": 4.349, "cpu_ms": 0.084}
+{"run": 42, "seq": 35, "ms": 9.139, "utc": "2026-12-25T07:56:07.315+00:00", "event": "dispatch", "job": "J006", "worker": "W5", "priority": 5, "tag": "", "policy": "fcfs", "running": 6}
+{"run": 42, "seq": 36, "ms": 11.488, "utc": "2026-12-25T07:56:07.318+00:00", "event": "worker_wake", "worker": "W6", "slept_ms": 5.572, "cpu_ms": 0.057}
+{"run": 42, "seq": 37, "ms": 11.531, "utc": "2026-12-25T07:56:07.318+00:00", "event": "dispatch", "job": "J007", "worker": "W6", "priority": 5, "tag": "", "policy": "fcfs", "running": 7}
+{"run": 42, "seq": 38, "ms": 11.586, "utc": "2026-12-25T07:56:07.318+00:00", "event": "worker_wake", "worker": "W7", "slept_ms": 5.53, "cpu_ms": 0.044}
+{"run": 42, "seq": 39, "ms": 11.607, "utc": "2026-12-25T07:56:07.318+00:00", "event": "dispatch", "job": "J008", "worker": "W7", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 42, "seq": 40, "ms": 259.247, "utc": "2026-12-25T07:56:07.566+00:00", "event": "completed", "job": "J004", "worker": "W8", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 42, "seq": 41, "ms": 259.393, "utc": "2026-12-25T07:56:07.566+00:00", "event": "dispatch", "job": "J009", "worker": "W8", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 42, "seq": 42, "ms": 259.599, "utc": "2026-12-25T07:56:07.566+00:00", "event": "completed", "job": "J005", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 42, "seq": 43, "ms": 259.712, "utc": "2026-12-25T07:56:07.566+00:00", "event": "dispatch", "job": "J010", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 42, "seq": 44, "ms": 259.963, "utc": "2026-12-25T07:56:07.566+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 42, "seq": 45, "ms": 260.08, "utc": "2026-12-25T07:56:07.566+00:00", "event": "dispatch", "job": "J011", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 42, "seq": 46, "ms": 260.224, "utc": "2026-12-25T07:56:07.567+00:00", "event": "completed", "job": "J002", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 42, "seq": 47, "ms": 260.316, "utc": "2026-12-25T07:56:07.567+00:00", "event": "dispatch", "job": "J012", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 42, "seq": 48, "ms": 260.497, "utc": "2026-12-25T07:56:07.567+00:00", "event": "completed", "job": "J003", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 42, "seq": 49, "ms": 260.599, "utc": "2026-12-25T07:56:07.567+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 50, "ms": 260.789, "utc": "2026-12-25T07:56:07.567+00:00", "event": "completed", "job": "J006", "worker": "W5", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 6}
+{"run": 42, "seq": 51, "ms": 260.928, "utc": "2026-12-25T07:56:07.567+00:00", "event": "worker_wait", "worker": "W5", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 52, "ms": 261.791, "utc": "2026-12-25T07:56:07.568+00:00", "event": "completed", "job": "J007", "worker": "W6", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 5}
+{"run": 42, "seq": 53, "ms": 261.939, "utc": "2026-12-25T07:56:07.568+00:00", "event": "worker_wait", "worker": "W6", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 54, "ms": 262.147, "utc": "2026-12-25T07:56:07.568+00:00", "event": "completed", "job": "J008", "worker": "W7", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 4}
+{"run": 42, "seq": 55, "ms": 262.275, "utc": "2026-12-25T07:56:07.569+00:00", "event": "worker_wait", "worker": "W7", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 56, "ms": 509.609, "utc": "2026-12-25T07:56:07.816+00:00", "event": "completed", "job": "J009", "worker": "W8", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 42, "seq": 57, "ms": 509.74, "utc": "2026-12-25T07:56:07.816+00:00", "event": "worker_wait", "worker": "W8", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 58, "ms": 509.966, "utc": "2026-12-25T07:56:07.816+00:00", "event": "completed", "job": "J010", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 2}
+{"run": 42, "seq": 59, "ms": 510.065, "utc": "2026-12-25T07:56:07.816+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 60, "ms": 510.223, "utc": "2026-12-25T07:56:07.817+00:00", "event": "completed", "job": "J011", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 42, "seq": 61, "ms": 510.272, "utc": "2026-12-25T07:56:07.817+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 42, "seq": 62, "ms": 510.472, "utc": "2026-12-25T07:56:07.817+00:00", "event": "completed", "job": "J012", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 42, "seq": 63, "ms": 510.549, "utc": "2026-12-25T07:56:07.817+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 1, "ms": 0.4, "utc": "2026-12-25T07:56:07.818+00:00", "event": "engine_started", "workers": 8, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 43, "seq": 2, "ms": 1.017, "utc": "2026-12-25T07:56:07.818+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 3, "ms": 1.531, "utc": "2026-12-25T07:56:07.819+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 4, "ms": 2.103, "utc": "2026-12-25T07:56:07.819+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 5, "ms": 2.591, "utc": "2026-12-25T07:56:07.820+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 6, "ms": 3.145, "utc": "2026-12-25T07:56:07.820+00:00", "event": "worker_wait", "worker": "W5", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 7, "ms": 3.641, "utc": "2026-12-25T07:56:07.821+00:00", "event": "worker_wait", "worker": "W6", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 8, "ms": 4.072, "utc": "2026-12-25T07:56:07.821+00:00", "event": "worker_wait", "worker": "W7", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 9, "ms": 4.622, "utc": "2026-12-25T07:56:07.822+00:00", "event": "worker_wait", "worker": "W8", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 64, "ms": 515.762, "utc": "2026-12-25T07:56:07.822+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 43, "seq": 65, "ms": 516.03, "utc": "2026-12-25T07:56:07.822+00:00", "event": "worker_wake", "worker": "W8", "slept_ms": 6.258, "cpu_ms": 0.133}
+{"run": 43, "seq": 66, "ms": 516.103, "utc": "2026-12-25T07:56:07.822+00:00", "event": "worker_exit", "worker": "W8"}
+{"run": 43, "seq": 67, "ms": 516.328, "utc": "2026-12-25T07:56:07.823+00:00", "event": "worker_wake", "worker": "W7", "slept_ms": 254.027, "cpu_ms": 0.177}
+{"run": 43, "seq": 68, "ms": 516.396, "utc": "2026-12-25T07:56:07.823+00:00", "event": "worker_exit", "worker": "W7"}
+{"run": 43, "seq": 69, "ms": 516.59, "utc": "2026-12-25T07:56:07.823+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 6.498, "cpu_ms": 0.158}
+{"run": 43, "seq": 70, "ms": 516.658, "utc": "2026-12-25T07:56:07.823+00:00", "event": "worker_exit", "worker": "W4"}
+{"run": 43, "seq": 71, "ms": 517.957, "utc": "2026-12-25T07:56:07.824+00:00", "event": "worker_wake", "worker": "W6", "slept_ms": 255.986, "cpu_ms": 0.202}
+{"run": 43, "seq": 72, "ms": 518.031, "utc": "2026-12-25T07:56:07.824+00:00", "event": "worker_exit", "worker": "W6"}
+{"run": 43, "seq": 73, "ms": 518.259, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 257.634, "cpu_ms": 0.199}
+{"run": 43, "seq": 74, "ms": 518.333, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 43, "seq": 75, "ms": 518.564, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 8.266, "cpu_ms": 0.158}
+{"run": 43, "seq": 76, "ms": 518.632, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 43, "seq": 77, "ms": 518.874, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 8.27, "cpu_ms": 0.15}
+{"run": 43, "seq": 78, "ms": 518.944, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 43, "seq": 79, "ms": 519.151, "utc": "2026-12-25T07:56:07.825+00:00", "event": "worker_wake", "worker": "W5", "slept_ms": 258.204, "cpu_ms": 0.196}
+{"run": 43, "seq": 80, "ms": 519.218, "utc": "2026-12-25T07:56:07.826+00:00", "event": "worker_exit", "worker": "W5"}
+{"run": 43, "seq": 81, "ms": 519.674, "utc": "2026-12-25T07:56:07.826+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 43, "seq": 10, "ms": 9.226, "utc": "2026-12-25T07:56:07.827+00:00", "event": "dispatch_held"}
+{"run": 43, "seq": 11, "ms": 9.342, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 43, "seq": 12, "ms": 9.406, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J002", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 2}
+{"run": 43, "seq": 13, "ms": 9.455, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J003", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 3}
+{"run": 43, "seq": 14, "ms": 9.498, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J004", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 4}
+{"run": 43, "seq": 15, "ms": 9.54, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J005", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 5}
+{"run": 43, "seq": 16, "ms": 9.582, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J006", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 6}
+{"run": 43, "seq": 17, "ms": 9.622, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J007", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 7}
+{"run": 43, "seq": 18, "ms": 9.661, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J008", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 8}
+{"run": 43, "seq": 19, "ms": 9.701, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J009", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 9}
+{"run": 43, "seq": 20, "ms": 9.741, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J010", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 10}
+{"run": 43, "seq": 21, "ms": 9.781, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J011", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 11}
+{"run": 43, "seq": 22, "ms": 9.839, "utc": "2026-12-25T07:56:07.827+00:00", "event": "queued", "job": "J012", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 12}
+{"run": 43, "seq": 23, "ms": 9.914, "utc": "2026-12-25T07:56:07.827+00:00", "event": "dispatch_released", "waiting": 12}
+{"run": 43, "seq": 24, "ms": 10.121, "utc": "2026-12-25T07:56:07.827+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 7.996, "cpu_ms": 0.192}
+{"run": 43, "seq": 25, "ms": 10.226, "utc": "2026-12-25T07:56:07.828+00:00", "event": "dispatch", "job": "J001", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 43, "seq": 26, "ms": 10.392, "utc": "2026-12-25T07:56:07.828+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 9.368, "cpu_ms": 0.211}
+{"run": 43, "seq": 27, "ms": 10.472, "utc": "2026-12-25T07:56:07.828+00:00", "event": "dispatch", "job": "J002", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 2}
+{"run": 43, "seq": 28, "ms": 10.684, "utc": "2026-12-25T07:56:07.828+00:00", "event": "worker_wake", "worker": "W6", "slept_ms": 7.031, "cpu_ms": 0.231}
+{"run": 43, "seq": 29, "ms": 10.776, "utc": "2026-12-25T07:56:07.828+00:00", "event": "dispatch", "job": "J003", "worker": "W6", "priority": 5, "tag": "", "policy": "fcfs", "running": 3}
+{"run": 43, "seq": 30, "ms": 11.0, "utc": "2026-12-25T07:56:07.828+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 9.455, "cpu_ms": 0.22}
+{"run": 43, "seq": 31, "ms": 11.102, "utc": "2026-12-25T07:56:07.828+00:00", "event": "dispatch", "job": "J004", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 4}
+{"run": 43, "seq": 32, "ms": 11.234, "utc": "2026-12-25T07:56:07.829+00:00", "event": "worker_wake", "worker": "W7", "slept_ms": 7.162, "cpu_ms": 0.219}
+{"run": 43, "seq": 33, "ms": 11.295, "utc": "2026-12-25T07:56:07.829+00:00", "event": "dispatch", "job": "J005", "worker": "W7", "priority": 5, "tag": "", "policy": "fcfs", "running": 5}
+{"run": 43, "seq": 34, "ms": 11.478, "utc": "2026-12-25T07:56:07.829+00:00", "event": "worker_wake", "worker": "W8", "slept_ms": 6.84, "cpu_ms": 0.24}
+{"run": 43, "seq": 35, "ms": 11.58, "utc": "2026-12-25T07:56:07.829+00:00", "event": "dispatch", "job": "J006", "worker": "W8", "priority": 5, "tag": "", "policy": "fcfs", "running": 6}
+{"run": 43, "seq": 36, "ms": 11.767, "utc": "2026-12-25T07:56:07.829+00:00", "event": "worker_wake", "worker": "W4", "slept_ms": 9.163, "cpu_ms": 0.257}
+{"run": 43, "seq": 37, "ms": 11.888, "utc": "2026-12-25T07:56:07.829+00:00", "event": "dispatch", "job": "J007", "worker": "W4", "priority": 5, "tag": "", "policy": "fcfs", "running": 7}
+{"run": 43, "seq": 38, "ms": 12.072, "utc": "2026-12-25T07:56:07.829+00:00", "event": "worker_wake", "worker": "W5", "slept_ms": 8.915, "cpu_ms": 0.293}
+{"run": 43, "seq": 39, "ms": 12.164, "utc": "2026-12-25T07:56:07.829+00:00", "event": "dispatch", "job": "J008", "worker": "W5", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 43, "seq": 40, "ms": 260.572, "utc": "2026-12-25T07:56:08.078+00:00", "event": "completed", "job": "J001", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 43, "seq": 41, "ms": 260.75, "utc": "2026-12-25T07:56:08.078+00:00", "event": "dispatch", "job": "J009", "worker": "W3", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 43, "seq": 42, "ms": 260.937, "utc": "2026-12-25T07:56:08.078+00:00", "event": "completed", "job": "J002", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 43, "seq": 43, "ms": 261.055, "utc": "2026-12-25T07:56:08.078+00:00", "event": "dispatch", "job": "J010", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 43, "seq": 44, "ms": 261.338, "utc": "2026-12-25T07:56:08.079+00:00", "event": "completed", "job": "J003", "worker": "W6", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 43, "seq": 45, "ms": 261.485, "utc": "2026-12-25T07:56:08.079+00:00", "event": "dispatch", "job": "J011", "worker": "W6", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 43, "seq": 46, "ms": 261.652, "utc": "2026-12-25T07:56:08.079+00:00", "event": "completed", "job": "J004", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 43, "seq": 47, "ms": 261.77, "utc": "2026-12-25T07:56:08.079+00:00", "event": "dispatch", "job": "J012", "worker": "W2", "priority": 5, "tag": "", "policy": "fcfs", "running": 8}
+{"run": 43, "seq": 48, "ms": 261.99, "utc": "2026-12-25T07:56:08.079+00:00", "event": "completed", "job": "J005", "worker": "W7", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 7}
+{"run": 43, "seq": 49, "ms": 262.095, "utc": "2026-12-25T07:56:08.079+00:00", "event": "worker_wait", "worker": "W7", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 50, "ms": 262.365, "utc": "2026-12-25T07:56:08.080+00:00", "event": "completed", "job": "J006", "worker": "W8", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 6}
+{"run": 43, "seq": 51, "ms": 262.482, "utc": "2026-12-25T07:56:08.080+00:00", "event": "worker_wait", "worker": "W8", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 52, "ms": 262.676, "utc": "2026-12-25T07:56:08.080+00:00", "event": "completed", "job": "J007", "worker": "W4", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 5}
+{"run": 43, "seq": 53, "ms": 262.792, "utc": "2026-12-25T07:56:08.080+00:00", "event": "worker_wait", "worker": "W4", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 54, "ms": 263.08, "utc": "2026-12-25T07:56:08.080+00:00", "event": "completed", "job": "J008", "worker": "W5", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 4}
+{"run": 43, "seq": 55, "ms": 263.196, "utc": "2026-12-25T07:56:08.081+00:00", "event": "worker_wait", "worker": "W5", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 56, "ms": 511.051, "utc": "2026-12-25T07:56:08.328+00:00", "event": "completed", "job": "J009", "worker": "W3", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 3}
+{"run": 43, "seq": 57, "ms": 511.214, "utc": "2026-12-25T07:56:08.329+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 58, "ms": 511.428, "utc": "2026-12-25T07:56:08.329+00:00", "event": "completed", "job": "J010", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 2}
+{"run": 43, "seq": 59, "ms": 511.545, "utc": "2026-12-25T07:56:08.329+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 60, "ms": 511.768, "utc": "2026-12-25T07:56:08.329+00:00", "event": "completed", "job": "J011", "worker": "W6", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 1}
+{"run": 43, "seq": 61, "ms": 511.984, "utc": "2026-12-25T07:56:08.329+00:00", "event": "worker_wait", "worker": "W6", "on": "Condition.wait(), no timeout"}
+{"run": 43, "seq": 62, "ms": 512.211, "utc": "2026-12-25T07:56:08.330+00:00", "event": "completed", "job": "J012", "worker": "W2", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 43, "seq": 63, "ms": 512.322, "utc": "2026-12-25T07:56:08.330+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}

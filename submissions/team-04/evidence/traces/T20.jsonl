@@ -1,0 +1,22 @@
+{"run": 31, "seq": 1, "ms": 0.113, "utc": "2026-12-25T07:55:50.703+00:00", "event": "engine_started", "workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 31, "seq": 2, "ms": 0.283, "utc": "2026-12-25T07:55:50.703+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 31, "seq": 11, "ms": 12.387, "utc": "2026-12-25T07:55:50.703+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 31, "seq": 12, "ms": 12.445, "utc": "2026-12-25T07:55:50.703+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 12.067, "cpu_ms": 0.056}
+{"run": 31, "seq": 13, "ms": 12.476, "utc": "2026-12-25T07:55:50.703+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 31, "seq": 14, "ms": 12.565, "utc": "2026-12-25T07:55:50.703+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 31, "seq": 3, "ms": 0.797, "utc": "2026-12-25T07:55:50.703+00:00", "event": "lock_acquired", "thread": "T1", "resource": "A"}
+{"run": 31, "seq": 4, "ms": 0.958, "utc": "2026-12-25T07:55:50.704+00:00", "event": "lock_acquired", "thread": "T2", "resource": "B"}
+{"run": 31, "seq": 5, "ms": 0.989, "utc": "2026-12-25T07:55:50.704+00:00", "event": "lock_waiting", "thread": "T2", "holds": "B", "wants": "A"}
+{"run": 31, "seq": 6, "ms": 1.038, "utc": "2026-12-25T07:55:50.704+00:00", "event": "lock_waiting", "thread": "T1", "holds": "A", "wants": "B"}
+{"run": 31, "seq": 7, "ms": 201.631, "utc": "2026-12-25T07:55:50.904+00:00", "event": "lock_timeout", "thread": "T1", "wanted": "B", "waited_ms": 200.4}
+{"run": 31, "seq": 8, "ms": 201.757, "utc": "2026-12-25T07:55:50.904+00:00", "event": "lock_released", "thread": "T1", "resource": "A"}
+{"run": 31, "seq": 9, "ms": 202.083, "utc": "2026-12-25T07:55:50.905+00:00", "event": "lock_timeout", "thread": "T2", "wanted": "A", "waited_ms": 201.0}
+{"run": 31, "seq": 10, "ms": 202.18, "utc": "2026-12-25T07:55:50.905+00:00", "event": "lock_released", "thread": "T2", "resource": "B"}
+{"run": 31, "seq": 11, "ms": 203.597, "utc": "2026-12-25T07:55:50.906+00:00", "event": "lock_acquired", "thread": "T2", "resource": "A"}
+{"run": 31, "seq": 12, "ms": 203.694, "utc": "2026-12-25T07:55:50.906+00:00", "event": "lock_waiting", "thread": "T2", "holds": "A", "wants": "B"}
+{"run": 31, "seq": 13, "ms": 203.747, "utc": "2026-12-25T07:55:50.906+00:00", "event": "lock_acquired", "thread": "T2", "resource": "B"}
+{"run": 31, "seq": 14, "ms": 224.006, "utc": "2026-12-25T07:55:50.927+00:00", "event": "lock_released", "thread": "T2", "resource": "A"}
+{"run": 31, "seq": 15, "ms": 224.285, "utc": "2026-12-25T07:55:50.927+00:00", "event": "lock_acquired", "thread": "T1", "resource": "A"}
+{"run": 31, "seq": 16, "ms": 224.398, "utc": "2026-12-25T07:55:50.927+00:00", "event": "lock_waiting", "thread": "T1", "holds": "A", "wants": "B"}
+{"run": 31, "seq": 17, "ms": 224.46, "utc": "2026-12-25T07:55:50.927+00:00", "event": "lock_acquired", "thread": "T1", "resource": "B"}
+{"run": 31, "seq": 18, "ms": 245.009, "utc": "2026-12-25T07:55:50.948+00:00", "event": "lock_released", "thread": "T1", "resource": "A"}

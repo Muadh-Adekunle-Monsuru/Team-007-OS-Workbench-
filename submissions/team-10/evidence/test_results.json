@@ -1,0 +1,593 @@
+[
+  {
+    "test_id": "T01",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "W(250)",
+    "expected": "One ID passes Queued, Running, Completed with ordered timestamps",
+    "observed": {
+      "id": "J0001",
+      "events": [
+        "queued",
+        "dispatched",
+        "completed"
+      ],
+      "ordered": true,
+      "run_ms": 250.6
+    },
+    "passed": true,
+    "trace_ref": "traces/T01.jsonl"
+  },
+  {
+    "test_id": "T02",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "W(-1), then W(100)",
+    "expected": "Negative value rejected with a reason; only the valid job runs",
+    "observed": {
+      "rejection": "ms must be from 0 to 600000, got -1",
+      "queued": [
+        "J0001"
+      ],
+      "valid_job": "completed"
+    },
+    "passed": true,
+    "trace_ref": "traces/T02.jsonl"
+  },
+  {
+    "test_id": "T03",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "20 x W(50)",
+    "expected": "20 distinct IDs, one terminal record each",
+    "observed": {
+      "distinct_ids": 20,
+      "terminal_records": 20
+    },
+    "passed": true,
+    "trace_ref": "traces/T03.jsonl"
+  },
+  {
+    "test_id": "T04",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "6 x W(300)",
+    "expected": "All finish, peak running 1, no overlap",
+    "observed": {
+      "completed": 6,
+      "peak_running": 1,
+      "overlaps": 0
+    },
+    "passed": true,
+    "trace_ref": "traces/T04.jsonl"
+  },
+  {
+    "test_id": "T05",
+    "settings": {
+      "workers": 3,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "6 x W(300)",
+    "expected": "All finish, peak running exactly 3",
+    "observed": {
+      "completed": 6,
+      "peak_running": 3
+    },
+    "passed": true,
+    "trace_ref": "traces/T05.jsonl"
+  },
+  {
+    "test_id": "T06",
+    "settings": {
+      "workers": 1,
+      "capacity": 2,
+      "policy": "fcfs"
+    },
+    "input": "1 held job, then 3 x W(100)",
+    "expected": "Two queue, the third is rejected as queue full, three accepted jobs finish",
+    "observed": {
+      "queued": 2,
+      "rejection": "queue full: 2 waiting slots in use",
+      "completed": 3
+    },
+    "passed": true,
+    "trace_ref": "traces/T06.jsonl"
+  },
+  {
+    "test_id": "T07",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "Idle 3 s, then W(100)",
+    "expected": "Worker blocks while idle and wakes on arrival, without polling",
+    "observed": {
+      "blocked_s": 3.001,
+      "wakeups_while_idle": 0,
+      "wakeup_delay_ms": 0.235
+    },
+    "passed": true,
+    "trace_ref": "traces/T07.jsonl"
+  },
+  {
+    "test_id": "T08",
+    "settings": {
+      "workers": 1,
+      "capacity": 100,
+      "policy": "fcfs"
+    },
+    "input": "2 concurrent clients, 50 x W(10) each",
+    "expected": "100 distinct tags match 100 completions, none lost or run twice",
+    "observed": {
+      "distinct_tags": 100,
+      "completions": 100,
+      "dispatches": 100
+    },
+    "passed": true,
+    "trace_ref": "traces/T08.jsonl"
+  },
+  {
+    "test_id": "T09",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "Dispatch held; A, B, C with priorities 3, 1, 2",
+    "expected": "FCFS starts A, B, C",
+    "observed": {
+      "dispatch_log": [
+        "A (priority 3)",
+        "B (priority 1)",
+        "C (priority 2)"
+      ]
+    },
+    "passed": true,
+    "trace_ref": "traces/T09.jsonl"
+  },
+  {
+    "test_id": "T10",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "priority"
+    },
+    "input": "A held at 3; B, C, D at 2, 1, 1",
+    "expected": "A finishes first, then C, D, B",
+    "observed": {
+      "dispatch_log": [
+        "A (priority 3)",
+        "C (priority 1)",
+        "D (priority 1)",
+        "B (priority 2)"
+      ],
+      "a_first": true
+    },
+    "passed": true,
+    "trace_ref": "traces/T10.jsonl"
+  },
+  {
+    "test_id": "T11",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs"
+    },
+    "input": "3 rounds of 10 jobs x 10,000 increments",
+    "expected": "100,000 in every round, at least two workers",
+    "observed": {
+      "totals": [
+        100000,
+        100000,
+        100000
+      ],
+      "workers_used": [
+        3,
+        3,
+        3
+      ],
+      "protected_by": "threading.Lock in SharedCounter.increment"
+    },
+    "passed": true,
+    "trace_ref": "traces/T11.jsonl"
+  },
+  {
+    "test_id": "T12",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs"
+    },
+    "input": "30 file jobs, text OK",
+    "expected": "Exactly 30 valid records that match the accepted IDs",
+    "observed": {
+      "records": 30,
+      "ids_match": true,
+      "workers_used": 3
+    },
+    "passed": true,
+    "trace_ref": "traces/T12.jsonl"
+  },
+  {
+    "test_id": "T13",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs"
+    },
+    "input": "10 rounds: A then B against B then A, held 50 ms",
+    "expected": "Same global lock order; both jobs finish within 5 s in every round",
+    "observed": {
+      "rounds": 10,
+      "acquisition_orders": [
+        "AB"
+      ],
+      "locks_released": 40,
+      "slowest_round_s": 0.14,
+      "two_workers_each_round": true
+    },
+    "passed": true,
+    "trace_ref": "traces/T13.jsonl"
+  },
+  {
+    "test_id": "T14",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs"
+    },
+    "input": "Child job with 7 and 5",
+    "expected": "Distinct PIDs, reply 12, exit code 0",
+    "observed": {
+      "parent_pid": 15924,
+      "child_pid": 13788,
+      "reply": 12,
+      "exit_code": 0,
+      "ipc": "stdin/stdout pipes"
+    },
+    "passed": true,
+    "trace_ref": "traces/T14.jsonl"
+  },
+  {
+    "test_id": "T15",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs",
+      "budget": 4
+    },
+    "input": "Failing helper, then child job with 7 and 5",
+    "expected": "Only the first job fails with code 2; the next returns 12",
+    "observed": {
+      "exit_codes": [
+        2,
+        0
+      ],
+      "first": "failed",
+      "first_error": "ChildProcessError: helper exited with code 2: intentional failure requested by FAIL_MODE",
+      "failure_stderr": "intentional failure requested by FAIL_MODE",
+      "usage_after_failure": 0,
+      "second": "completed",
+      "second_reply": 12
+    },
+    "passed": true,
+    "trace_ref": "traces/T15.jsonl"
+  },
+  {
+    "test_id": "T16",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs",
+      "budget_units": 4
+    },
+    "input": "3 units held, then 2 units and 5 units",
+    "expected": "2 units wait then run; 5 units rejected; usage 0 to 4, back to 0",
+    "observed": {
+      "second_job_waited": true,
+      "rejection": "impossible request: 5 units exceed the budget of 4",
+      "usage_min": 0,
+      "usage_max": 3,
+      "usage_final": 0
+    },
+    "passed": true,
+    "trace_ref": "traces/T16.jsonl"
+  },
+  {
+    "test_id": "T17",
+    "settings": {
+      "workers": [
+        1,
+        2,
+        4
+      ],
+      "capacity": 20,
+      "policy": "fcfs",
+      "trials": 3
+    },
+    "input": "12 x W(250), preloaded",
+    "expected": "Nine raw runs, three summary rows, 12 jobs each",
+    "observed": {
+      "raw_runs": 9,
+      "summary": [
+        {
+          "workers": 1,
+          "trials": 3,
+          "median_elapsed_s": 3.0102,
+          "median_throughput_jobs_s": 3.986,
+          "median_mean_queue_wait_ms": 1379.72
+        },
+        {
+          "workers": 2,
+          "trials": 3,
+          "median_elapsed_s": 1.5049,
+          "median_throughput_jobs_s": 7.974,
+          "median_mean_queue_wait_ms": 627.24
+        },
+        {
+          "workers": 4,
+          "trials": 3,
+          "median_elapsed_s": 0.753,
+          "median_throughput_jobs_s": 15.936,
+          "median_mean_queue_wait_ms": 251.24
+        }
+      ],
+      "explanation": "Median elapsed time fell from 3.01 s with 1 worker to 1.50 s with 2, because two waits overlap and 12 sequential waits become 6 waves. This shows overlapping waits, not CPU speedup."
+    },
+    "passed": true,
+    "trace_ref": "traces/T17.jsonl; traces/T17-2.jsonl; traces/T17-3.jsonl; traces/T17-4.jsonl; traces/T17-5.jsonl; traces/T17-6.jsonl; traces/T17-7.jsonl; traces/T17-8.jsonl; traces/T17-9.jsonl"
+  },
+  {
+    "test_id": "T18",
+    "settings": {
+      "workers": 1,
+      "capacity": 20,
+      "policy": "fcfs"
+    },
+    "input": "1 held, 2 queued, graceful stop, 1 more job, release",
+    "expected": "New job rejected; 3 jobs drain; workers joined; files closed; 0 left",
+    "observed": {
+      "rejection": "scheduler is stopping",
+      "completed": 3,
+      "workers_alive": 0,
+      "log_closed": true,
+      "final_event": "stopped",
+      "final_queued": 0,
+      "final_running": 0
+    },
+    "passed": true,
+    "trace_ref": "traces/T18.jsonl"
+  },
+  {
+    "test_id": "T19",
+    "settings": {
+      "threads": 2,
+      "increments": 100
+    },
+    "input": "Unlocked with barriers, then locked",
+    "expected": "Unlocked run loses updates; locked run gives 200",
+    "observed": {
+      "unlocked": 100,
+      "lost_updates": 100,
+      "locked": 200
+    },
+    "passed": true,
+    "trace_ref": "traces/T19.jsonl"
+  },
+  {
+    "test_id": "T20",
+    "settings": {
+      "timeout_ms": 200,
+      "workers": 2
+    },
+    "input": "A then B against B then A",
+    "expected": "Timeout breaks the circular wait; common order lets both jobs finish",
+    "observed": {
+      "timeouts": 2,
+      "blocked_ms": 212.5,
+      "ordered_jobs_completed": 2,
+      "ordered_ms": 101.1
+    },
+    "passed": true,
+    "trace_ref": "traces/T20.jsonl"
+  },
+  {
+    "test_id": "T21",
+    "settings": {
+      "workers": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "capacity": 20,
+      "policy": "fcfs",
+      "trials": 3
+    },
+    "input": "12 x W(250), preloaded",
+    "expected": "12 raw runs and four median rows",
+    "observed": {
+      "raw_runs": 12,
+      "summary": [
+        {
+          "workers": 1,
+          "trials": 3,
+          "median_elapsed_s": 3.0096,
+          "median_throughput_jobs_s": 3.987,
+          "median_mean_queue_wait_ms": 1379.59
+        },
+        {
+          "workers": 2,
+          "trials": 3,
+          "median_elapsed_s": 1.5052,
+          "median_throughput_jobs_s": 7.972,
+          "median_mean_queue_wait_ms": 627.14
+        },
+        {
+          "workers": 4,
+          "trials": 3,
+          "median_elapsed_s": 0.7539,
+          "median_throughput_jobs_s": 15.918,
+          "median_mean_queue_wait_ms": 251.68
+        },
+        {
+          "workers": 8,
+          "trials": 3,
+          "median_elapsed_s": 0.5025,
+          "median_throughput_jobs_s": 23.881,
+          "median_mean_queue_wait_ms": 84.36
+        }
+      ],
+      "explanation": "Eight workers gave a 5.99x speedup. Twelve jobs on eight workers need two waves (8 + 4), so the ideal is 12 / 2 = 6x, not 8x; four workers are idle in the second wave, and dispatch adds a small overhead."
+    },
+    "passed": true,
+    "trace_ref": "traces/T21.jsonl; traces/T21-2.jsonl; traces/T21-3.jsonl; traces/T21-4.jsonl; traces/T21-5.jsonl; traces/T21-6.jsonl; traces/T21-7.jsonl; traces/T21-8.jsonl; traces/T21-9.jsonl; traces/T21-10.jsonl; traces/T21-11.jsonl; traces/T21-12.jsonl"
+  },
+  {
+    "test_id": "T22",
+    "settings": {
+      "workers": [
+        1,
+        4
+      ],
+      "trials": 3,
+      "jobs": 12
+    },
+    "input": "10,000 locked increments against 12 write-sync-read cycles of 4 KiB",
+    "expected": "Elapsed and process CPU time for both workloads, 12 raw runs",
+    "observed": {
+      "raw_runs": 12,
+      "summary": [
+        {
+          "workload": "cpu",
+          "workers": 1,
+          "trials": 3,
+          "median_elapsed_s": 0.0395,
+          "median_process_cpu_s": 0.0469
+        },
+        {
+          "workload": "cpu",
+          "workers": 4,
+          "trials": 3,
+          "median_elapsed_s": 0.0283,
+          "median_process_cpu_s": 0.0312
+        },
+        {
+          "workload": "file_io",
+          "workers": 1,
+          "trials": 3,
+          "median_elapsed_s": 0.6313,
+          "median_process_cpu_s": 0.2656
+        },
+        {
+          "workload": "file_io",
+          "workers": 4,
+          "trials": 3,
+          "median_elapsed_s": 0.1463,
+          "median_process_cpu_s": 0.1562
+        }
+      ],
+      "note": "The process CPU clock advances in steps of about 16 ms on Windows."
+    },
+    "passed": true,
+    "trace_ref": "traces/T22.jsonl; traces/T22-2.jsonl; traces/T22-3.jsonl; traces/T22-4.jsonl; traces/T22-5.jsonl; traces/T22-6.jsonl; traces/T22-7.jsonl; traces/T22-8.jsonl; traces/T22-9.jsonl; traces/T22-10.jsonl; traces/T22-11.jsonl; traces/T22-12.jsonl"
+  },
+  {
+    "test_id": "T23",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs",
+      "budget_mib": 8
+    },
+    "input": "6 MiB held, then 4 MiB and 9 MiB (simulated)",
+    "expected": "4 MiB waits then completes; 9 MiB rejected; usage returns to 0",
+    "observed": {
+      "second_job_waited": true,
+      "rejection": "impossible request: 9 units exceed the budget of 8",
+      "usage_min": 0,
+      "usage_max": 6,
+      "usage_final": 0
+    },
+    "passed": true,
+    "trace_ref": "traces/T23.jsonl"
+  },
+  {
+    "test_id": "T24",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs",
+      "budget": 4
+    },
+    "input": "Success, error, success, twice",
+    "expected": "Four sums of 12, two exits with code 2, usage back to 0",
+    "observed": {
+      "sums_of_12": 4,
+      "exits_with_2": 2,
+      "failure_diagnostics": [
+        "intentional failure requested by FAIL_MODE",
+        "intentional failure requested by FAIL_MODE"
+      ],
+      "states": [
+        "completed",
+        "failed",
+        "completed",
+        "completed",
+        "failed",
+        "completed"
+      ],
+      "usage_final": 0,
+      "elapsed_ms": 153.6
+    },
+    "passed": true,
+    "trace_ref": "traces/T24.jsonl"
+  },
+  {
+    "test_id": "T25",
+    "settings": {
+      "workers": 3,
+      "capacity": 100,
+      "policy": "fcfs",
+      "sample_interval_ms": 100
+    },
+    "input": "90 jobs x 10,000 increments",
+    "expected": "Timestamped CPU % and RSS samples before, during and after",
+    "observed": {
+      "completed": 90,
+      "before": {
+        "samples": 5,
+        "mean_cpu_percent": 7.8,
+        "max_rss_mib": 27.2
+      },
+      "during": {
+        "samples": 2,
+        "mean_cpu_percent": 91.8,
+        "max_rss_mib": 27.25
+      },
+      "after": {
+        "samples": 5,
+        "mean_cpu_percent": 0.0,
+        "max_rss_mib": 27.25
+      },
+      "elapsed_s": 0.183,
+      "note": "100 % CPU means one fully used core."
+    },
+    "passed": true,
+    "trace_ref": "traces/T25.jsonl"
+  }
+]

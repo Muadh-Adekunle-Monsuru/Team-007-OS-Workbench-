@@ -1,0 +1,19 @@
+{"run": 17, "seq": 1, "ms": 0.294, "utc": "2026-12-25T07:55:33.891+00:00", "event": "engine_started", "workers": 3, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 17, "seq": 2, "ms": 0.725, "utc": "2026-12-25T07:55:33.892+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 17, "seq": 3, "ms": 1.095, "utc": "2026-12-25T07:55:33.892+00:00", "event": "worker_wait", "worker": "W2", "on": "Condition.wait(), no timeout"}
+{"run": 17, "seq": 4, "ms": 1.49, "utc": "2026-12-25T07:55:33.892+00:00", "event": "worker_wait", "worker": "W3", "on": "Condition.wait(), no timeout"}
+{"run": 17, "seq": 205, "ms": 1055.706, "utc": "2026-12-25T07:55:33.892+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 17, "seq": 206, "ms": 1055.865, "utc": "2026-12-25T07:55:33.893+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 130.544, "cpu_ms": 0.122}
+{"run": 17, "seq": 207, "ms": 1055.949, "utc": "2026-12-25T07:55:33.893+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 17, "seq": 208, "ms": 1056.18, "utc": "2026-12-25T07:55:33.893+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 78.848, "cpu_ms": 0.141}
+{"run": 17, "seq": 209, "ms": 1056.238, "utc": "2026-12-25T07:55:33.893+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 17, "seq": 210, "ms": 1056.403, "utc": "2026-12-25T07:55:33.893+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 28.318, "cpu_ms": 0.132}
+{"run": 17, "seq": 211, "ms": 1056.461, "utc": "2026-12-25T07:55:33.893+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 17, "seq": 212, "ms": 1056.686, "utc": "2026-12-25T07:55:33.893+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 17, "seq": 5, "ms": 3.13, "utc": "2026-12-25T07:55:33.894+00:00", "event": "queued", "job": "J001", "type": "child", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 17, "seq": 6, "ms": 3.278, "utc": "2026-12-25T07:55:33.894+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 2.544, "cpu_ms": 0.133}
+{"run": 17, "seq": 7, "ms": 3.358, "utc": "2026-12-25T07:55:33.894+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 17, "seq": 8, "ms": 4.38, "utc": "2026-12-25T07:55:33.895+00:00", "event": "child_started", "job": "J001", "parent_pid": 158402, "child_pid": 158438, "ipc": "stdin/stdout pipes"}
+{"run": 17, "seq": 9, "ms": 62.952, "utc": "2026-12-25T07:55:33.954+00:00", "event": "child_exited", "job": "J001", "parent_pid": 158402, "child_pid": 158438, "exit_code": 0, "sum": 12}
+{"run": 17, "seq": 10, "ms": 63.01, "utc": "2026-12-25T07:55:33.954+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"parent_pid": 158402, "child_pid": 158438, "exit_code": 0, "sum": 12}, "error": "", "running": 0}
+{"run": 17, "seq": 11, "ms": 63.037, "utc": "2026-12-25T07:55:33.954+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
