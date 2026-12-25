@@ -970,17 +970,26 @@
   );
   $("btn-close-trace").addEventListener("click", () => $("trace-panel").classList.add("hidden"));
 
+  function renderSettingsPills(obj) {
+    if (!obj || typeof obj !== "object") return esc(String(obj ?? "-"));
+    const entries = Object.entries(obj).map(([k, v]) => {
+      const val = Array.isArray(v) ? `[${v.join(", ")}]` : typeof v === "object" && v !== null ? JSON.stringify(v) : String(v);
+      return `<span class="kv-pill">${esc(k)}=${esc(val)}</span>`;
+    });
+    return `<div class="kv-pills">${entries.join("")}</div>`;
+  }
+
   async function inspectTest(testItem) {
     const r = testItem.result;
     if (!r) return;
     $("trace-panel").classList.remove("hidden");
     $("trace-title").textContent = `${r.test_id} · ${r.name} (${r.passed ? "PASS" : "FAIL"})`;
     $("trace-meta").innerHTML = `
-      <div><strong>Settings:</strong><br><span class="mono">${esc(JSON.stringify(r.settings))}</span></div>
-      <div><strong>Input:</strong><br>${esc(r.input_summary)}</div>
-      <div><strong>Expected:</strong><br>${esc(r.expected)}</div>
-      <div><strong>Observed:</strong><br>${esc(r.observed)}</div>
-      <div><strong>Trace Ref:</strong><br><span class="mono">${esc(r.trace_ref)}</span></div>
+      <div class="trace-meta-item"><strong>Settings</strong>${renderSettingsPills(r.settings)}</div>
+      <div class="trace-meta-item"><strong>Input</strong>${esc(r.input_summary)}</div>
+      <div class="trace-meta-item"><strong>Expected</strong>${esc(r.expected)}</div>
+      <div class="trace-meta-item"><strong>Observed</strong>${esc(r.observed)}</div>
+      <div class="trace-meta-item"><strong>Trace Ref</strong><span class="mono">${esc(r.trace_ref)}</span></div>
     `;
 
     const tablesEl = $("trace-tables");
@@ -1063,9 +1072,11 @@
             <td><span class="state-pill state-${esc(t.status)}">${esc(t.status)}</span></td>
             <td class="mono">${esc(dur)}</td>
             <td>${esc(obs)}</td>
-            <td class="btn-row">
-              <button class="btn sm primary" data-run="${esc(t.id)}" ${busy ? "disabled" : ""}>Run</button>
-              <button class="btn sm outline" data-inspect="${esc(t.id)}" ${r ? "" : "disabled"}>Visual + JSON</button>
+            <td>
+              <div class="btn-row nowrap">
+                <button class="btn sm primary" data-run="${esc(t.id)}" ${busy ? "disabled" : ""}>Run</button>
+                <button class="btn sm outline" data-inspect="${esc(t.id)}" ${r ? "" : "disabled"}>Visual + JSON</button>
+              </div>
             </td>
           </tr>`;
       })
@@ -1177,7 +1188,7 @@
           </div>`;
       };
       return `
-        <div class="compare-grid">
+        <div class="chart-grid">
           ${grouped("Parallel Efficiency (%) across 1, 2, 4, 8 Workers", "efficiency_pct", "%")}
           ${grouped("Speedup (x vs 1 Worker) across 1, 2, 4, 8 Workers", "speedup_vs_1w", "x")}
           ${grouped("Median Elapsed Time (s)", "median_elapsed_s", "s")}
@@ -1264,7 +1275,7 @@
 
             ${renderE26ComparisonChart(x)}
 
-            <div class="compare-grid">
+            <div class="table-compare-grid">
               <div>
                 <h3>Condition A Summary (${esc(x.factor)}=${esc(ca.factor_value)}${fUnit})</h3>
                 ${buildAutoTable(ca.summary_rows || [])}
@@ -1277,7 +1288,7 @@
 
             <details class="e26-details" open>
               <summary>Raw Trial Results (Condition A: ${(ca.raw_runs || []).length} rows · Condition B: ${(cb.raw_runs || []).length} rows)</summary>
-              <div class="compare-grid" style="margin-top:8px">
+              <div class="table-compare-grid" style="margin-top:8px">
                 <div>
                   <h4 style="margin:4px 0 6px;font-size:12px">Condition A Raw Runs</h4>
                   ${buildAutoTable(ca.raw_runs || [])}
