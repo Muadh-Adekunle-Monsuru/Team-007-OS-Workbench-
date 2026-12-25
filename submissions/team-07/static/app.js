@@ -327,8 +327,66 @@ function renderResults(results) {
   }
 }
 
-$("exportCsv").addEventListener("click", () => window.open("/api/export.csv"));
-$("exportJson").addEventListener("click", () => window.open("/api/export.json"));
+// ---------------------------------------------------------------- export (download + preview)
+let modalData = { content: "", filename: "", mime: "" };
+
+async function fetchExport(kind) {
+  const url = kind === "csv" ? "/api/export.csv" : "/api/export.json";
+  const res = await fetch(url);
+  const data = await res.json();
+  if (kind === "csv") {
+    return { content: data.csv, filename: "export.csv", mime: "text/csv;charset=utf-8" };
+  }
+  return { content: JSON.stringify(data.results, null, 2), filename: "export.json", mime: "application/json" };
+}
+
+function downloadExport(kind) {
+  fetchExport(kind).then((d) => {
+    const blob = new Blob([d.content], { type: d.mime });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = d.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  }).catch((e) => { $("tcSummary").textContent = "export failed: " + e; });
+}
+
+function openExportPreview(kind) {
+  fetchExport(kind).then((d) => {
+    modalData = d;
+    $("modalTitle").textContent = (kind === "csv" ? "CSV" : "JSON") + " export — preview";
+    $("modalContent").textContent = d.content;
+    $("modalHint").textContent = d.content.length + " characters";
+    $("exportModal").style.display = "flex";
+  }).catch((e) => { $("tcSummary").textContent = "preview failed: " + e; });
+}
+
+$("exportCsv").addEventListener("click", () => downloadExport("csv"));
+$("exportJson").addEventListener("click", () => downloadExport("json"));
+$("previewCsv").addEventListener("click", () => openExportPreview("csv"));
+$("previewJson").addEventListener("click", () => openExportPreview("json"));
+$("modalClose").addEventListener("click", () => { $("exportModal").style.display = "none"; });
+$("exportModal").addEventListener("click", (e) => {
+  if (e.target === $("exportModal")) $("exportModal").style.display = "none";
+});
+$("modalDownload").addEventListener("click", () => {
+  const blob = new Blob([modalData.content], { type: modalData.mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = modalData.filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+});
+$("modalCopy").addEventListener("click", () => {
+  navigator.clipboard.writeText(modalData.content).then(() => {
+    $("modalCopy").textContent = "Copied!";
+    setTimeout(() => { $("modalCopy").textContent = "Copy"; }, 1200);
+  });
+});
 
 // ---------------------------------------------------------------- init
 let refreshInFlight = false;

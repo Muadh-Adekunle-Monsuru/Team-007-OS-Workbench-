@@ -180,6 +180,8 @@
         <button id="runAll" class="primary">Run all sequentially</button>
         <button id="exportCsv">Export CSV</button>
         <button id="exportJson">Export JSON</button>
+        <button id="previewCsv">Preview CSV</button>
+        <button id="previewJson">Preview JSON</button>
         <span id="tcSummary" class="hint"></span>
       </div>
       <div id="testList" class="test-list"></div>
@@ -192,6 +194,22 @@
       </table></div>
     </section>
   </main>
+
+  <!-- Export preview modal -->
+  <div id="exportModal" class="modal-overlay" style="display:none">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="modalTitle">Export preview</span>
+        <button id="modalClose" title="Close">✕</button>
+      </div>
+      <pre id="modalContent" class="modal-content"></pre>
+      <div class="modal-actions">
+        <button id="modalDownload" class="primary">⬇ Download</button>
+        <button id="modalCopy">Copy</button>
+        <span id="modalHint" class="hint"></span>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <span>CCIP504 · Operating Systems &amp; System Programming · Kadir Has University</span>

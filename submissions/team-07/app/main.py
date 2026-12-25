@@ -167,13 +167,15 @@ def run_all():
 @app.get("/api/export.csv")
 def export_csv():
     from .export import to_csv
-    return JSONResponse(content={"csv": to_csv(test_center.results)})
+    results = list(test_center.results.values())
+    return JSONResponse(content={"csv": to_csv(results)})
 
 
 @app.get("/api/export.json")
 def export_json():
     from .export import to_json
-    return JSONResponse(content={"results": to_json(test_center.results)})
+    results = list(test_center.results.values())
+    return JSONResponse(content={"results": to_json(results)})
 
 
 @app.get("/api/events")
