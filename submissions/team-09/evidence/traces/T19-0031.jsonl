@@ -1,0 +1,2 @@
+{"seq": 1, "t_ms": 0.031, "run_id": "T19-0031", "test_id": "T19", "event": "race.started", "job_id": null, "worker_id": null, "data": {"locked": true, "threads": 2, "increments_each": 100, "counter": 0}}
+{"seq": 2, "t_ms": 0.746, "run_id": "T19-0031", "test_id": "T19", "event": "race.finished", "job_id": null, "worker_id": null, "data": {"locked": true, "counter": 200, "expected": 200}}
