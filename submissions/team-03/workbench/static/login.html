@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Workbench</title>
+<style>
+body{background:#000;color:#efefef;font:15px ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;padding:40px}
+input,button{font:inherit;color:inherit;background:#000;border:1px solid #555;padding:6px 10px;border-radius:3px}
+#msg{color:#e5484d}
+</style>
+<h1 style="font-size:18px">OS Workbench</h1>
+<form><label>Password <input type="password" autocomplete="current-password" autofocus></label> <button>Log in</button></form>
+<p id="msg" role="status"></p>
+<script>
+async function login(password){
+  const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});
+  if(r.ok)location.replace("/");else document.getElementById("msg").textContent=(await r.json()).error;}
+document.querySelector("form").onsubmit=e=>{e.preventDefault();login(document.querySelector("input").value);};
+// A link /login#<password> logs a device in. The part after # is never sent in the URL.
+if(location.hash.length>1){const p=decodeURIComponent(location.hash.slice(1));history.replaceState(null,"","/login");login(p);}
+</script>
+</html>
