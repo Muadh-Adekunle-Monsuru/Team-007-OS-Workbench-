@@ -388,7 +388,8 @@ def _budget(eng, budget, hold_u, wait_u, big_u, unit):
     jx, jy = eng.jobs[x], eng.jobs[y]
     ok = y_waited and jy.state == "Completed" and jy.started >= jx.finished and "rejected" in z \
         and 0 <= eng.budget_min and eng.budget_peak <= budget and eng.budget_used == 0
-    obs = (f"{wait_u}{unit} job waited while {hold_u}{unit} held: {y_waited}; ran after release: "
+    obs = (f"{wait_u}{unit} job queue wait {round((jy.started - jy.submitted) * 1000, 1)} ms; "
+           f"waited while {hold_u}{unit} held: {y_waited}; ran after release: "
            f"{jy.started >= jx.finished}; {big_u}{unit}: {z.get('rejected', 'ACCEPTED')}; usage range "
            f"[{eng.budget_min}, {eng.budget_peak}] of {budget}{unit}, final {eng.budget_used}")
     return ok, obs
@@ -491,7 +492,7 @@ def t18(eng, **o):
 
 # ---------------------------------------------------------------- T19-T25
 def t19(eng, n=100, **o):
-    out, workers, overlap = {}, {}, {}
+    out, workers, overlap, elapsed = {}, {}, {}, {}
     for locked in (False, True):
         fresh(eng, workers=2, capacity=20)
         start = eng.last_event()
@@ -502,6 +503,7 @@ def t19(eng, n=100, **o):
         eng.wait_idle()
         js = [eng.jobs[i] for i in ids]
         out[locked] = RES.contexts[ctx]["value"]
+        elapsed[locked] = round((max(j.finished for j in js) - min(j.started for j in js)) * 1000, 2)
         workers[locked] = sorted({j.worker for j in js})
         overlap[locked] = ran_concurrently(eng, start, ids) and all(j.state == "Completed" for j in js)
     target = 2 * int(n)
@@ -511,9 +513,9 @@ def t19(eng, n=100, **o):
                 input=f"2 jobs x {n} increments on 2 workers, unlocked then locked",
                 expected=f"Both runs use 2 distinct worker threads running concurrently; unlocked loses "
                          f"updates (< {target}); locked reaches {target}",
-                observed=f"unlocked final {out[False]} (lost {target - out[False]}), workers "
-                         f"{workers[False]}, concurrent {overlap[False]}; locked final {out[True]}, "
-                         f"workers {workers[True]}, concurrent {overlap[True]}", passed=ok)
+                observed=f"unlocked final {out[False]} (lost {target - out[False]}), {elapsed[False]} ms, "
+                         f"workers {workers[False]}, concurrent {overlap[False]}; locked final {out[True]}, "
+                         f"{elapsed[True]} ms, workers {workers[True]}, concurrent {overlap[True]}", passed=ok)
 
 
 def t20(eng, timeout_ms=200, **o):
@@ -523,14 +525,17 @@ def t20(eng, timeout_ms=200, **o):
                           "barrier": threading.Barrier(2, timeout=5)}
     a = eng.submit("deadlock", {"ctx": "dl", "first": "A", "second": "B", "timeout_ms": int(timeout_ms)})["id"]
     b = eng.submit("deadlock", {"ctx": "dl", "first": "B", "second": "A", "timeout_ms": int(timeout_ms)})["id"]
+    t0 = time.perf_counter()
     finished = eng.wait_idle(5)
+    total_ms = round((time.perf_counter() - t0) * 1000, 1)
     timeouts = ev(eng, start, "lock_timeout")
     glob = ev(eng, start, "lock_acquire", phase="global-order")
     ok = finished and eng.jobs[a].state == eng.jobs[b].state == "Completed" and timeouts and len(glob) == 4
     return dict(settings="2 workers; barrier after the first lock",
                 input=f"job1 A then B, job2 B then A; {timeout_ms} ms timeout on second lock",
                 expected="Circular wait detected by timeout; both then finish using common order A->B",
-                observed=f"timeouts on second lock: {len(timeouts)}; global-order acquisitions {len(glob)}; "
+                observed=f"both jobs finished in {total_ms} ms; timeouts on second lock: {len(timeouts)}; "
+                         f"global-order acquisitions {len(glob)}; "
                          f"states {eng.jobs[a].state}/{eng.jobs[b].state}", passed=ok)
 
 
