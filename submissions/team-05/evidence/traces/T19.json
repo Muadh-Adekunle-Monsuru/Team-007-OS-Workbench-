@@ -1,0 +1,193 @@
+{
+  "test_id": "T19",
+  "iterations_per_thread": 100,
+  "unlocked_final": 100,
+  "lost_updates": 100,
+  "locked_final": 200,
+  "events": [
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.611,
+      "event": "unlocked_read",
+      "details": {
+        "thread": "T2",
+        "step": 0,
+        "read_old": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.706,
+      "event": "unlocked_read",
+      "details": {
+        "thread": "T1",
+        "step": 0,
+        "read_old": 0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.737,
+      "event": "unlocked_write",
+      "details": {
+        "thread": "T1",
+        "step": 0,
+        "wrote": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.792,
+      "event": "unlocked_write",
+      "details": {
+        "thread": "T2",
+        "step": 0,
+        "wrote": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.885,
+      "event": "unlocked_read",
+      "details": {
+        "thread": "T1",
+        "step": 1,
+        "read_old": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.936,
+      "event": "unlocked_read",
+      "details": {
+        "thread": "T2",
+        "step": 1,
+        "read_old": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 0.962,
+      "event": "unlocked_write",
+      "details": {
+        "thread": "T2",
+        "step": 1,
+        "wrote": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 1.004,
+      "event": "unlocked_write",
+      "details": {
+        "thread": "T1",
+        "step": 1,
+        "wrote": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 1.106,
+      "event": "unlocked_read",
+      "details": {
+        "thread": "T2",
+        "step": 2,
+        "read_old": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 1.153,
+      "event": "unlocked_read",
+      "details": {
+        "thread": "T1",
+        "step": 2,
+        "read_old": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 1.179,
+      "event": "unlocked_write",
+      "details": {
+        "thread": "T1",
+        "step": 2,
+        "wrote": 3
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.628Z",
+      "monotonic_ms": 1.223,
+      "event": "unlocked_write",
+      "details": {
+        "thread": "T2",
+        "step": 2,
+        "wrote": 3
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.632Z",
+      "monotonic_ms": 4.806,
+      "event": "unlocked_complete",
+      "details": {
+        "final": 100,
+        "expected": 200,
+        "lost_updates": 100
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.632Z",
+      "monotonic_ms": 4.982,
+      "event": "locked_increment",
+      "details": {
+        "thread": "T1",
+        "step": 0,
+        "old": 0,
+        "new": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.632Z",
+      "monotonic_ms": 4.989,
+      "event": "locked_increment",
+      "details": {
+        "thread": "T1",
+        "step": 1,
+        "old": 1,
+        "new": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.632Z",
+      "monotonic_ms": 5.09,
+      "event": "locked_increment",
+      "details": {
+        "thread": "T2",
+        "step": 0,
+        "old": 100,
+        "new": 101
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.632Z",
+      "monotonic_ms": 5.096,
+      "event": "locked_increment",
+      "details": {
+        "thread": "T2",
+        "step": 1,
+        "old": 101,
+        "new": 102
+      }
+    },
+    {
+      "timestamp": "2026-12-25T06:55:02.632Z",
+      "monotonic_ms": 5.215,
+      "event": "locked_complete",
+      "details": {
+        "final": 200,
+        "expected": 200,
+        "lost_updates": 0
+      }
+    }
+  ]
+}

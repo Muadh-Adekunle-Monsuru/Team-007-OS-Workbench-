@@ -1,0 +1,546 @@
+{
+  "test_id": "T25",
+  "counter_final": 900000,
+  "samples": [
+    {
+      "timestamp": "2026-12-25T06:55:21.379Z",
+      "monotonic_ms": 11.293,
+      "phase": "before",
+      "pid": 85185,
+      "cpu_percent": 66.28,
+      "rss_mib": 32.25,
+      "process_cpu_s": 0.813276
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.435Z",
+      "monotonic_ms": 66.639,
+      "phase": "before",
+      "pid": 85185,
+      "cpu_percent": 0.63,
+      "rss_mib": 32.25,
+      "process_cpu_s": 0.813622
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.442Z",
+      "monotonic_ms": 68.112,
+      "phase": "during",
+      "pid": 85185,
+      "cpu_percent": 101.32,
+      "rss_mib": 32.297,
+      "process_cpu_s": 0.815114
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.460Z",
+      "monotonic_ms": 92.352,
+      "phase": "during",
+      "pid": 85185,
+      "cpu_percent": 100.04,
+      "rss_mib": 32.328,
+      "process_cpu_s": 0.839365
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.524Z",
+      "monotonic_ms": 136.44,
+      "phase": "during",
+      "pid": 85185,
+      "cpu_percent": 100.27,
+      "rss_mib": 32.328,
+      "process_cpu_s": 0.883573
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.529Z",
+      "monotonic_ms": 160.488,
+      "phase": "during",
+      "pid": 85185,
+      "cpu_percent": 99.5,
+      "rss_mib": 32.359,
+      "process_cpu_s": 0.9075
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.579Z",
+      "monotonic_ms": 210.972,
+      "phase": "after",
+      "pid": 85185,
+      "cpu_percent": 0.97,
+      "rss_mib": 32.328,
+      "process_cpu_s": 0.907991
+    },
+    {
+      "timestamp": "2026-12-25T06:55:21.634Z",
+      "monotonic_ms": 266.359,
+      "phase": "after",
+      "pid": 85185,
+      "cpu_percent": 0.69,
+      "rss_mib": 32.328,
+      "process_cpu_s": 0.908374
+    }
+  ],
+  "events_tail": [
+    {
+      "seq": 262,
+      "timestamp": "2026-12-25T06:55:21.519Z",
+      "monotonic_ms": 151.091,
+      "event": "job_dispatched",
+      "job_id": "J0083",
+      "worker_id": "W1",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-83",
+        "policy": "fcfs",
+        "worker_tid": 2027827,
+        "queue_wait_ms": 83.08,
+        "waiting": 7,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 263,
+      "timestamp": "2026-12-25T06:55:21.520Z",
+      "monotonic_ms": 152.069,
+      "event": "job_completed",
+      "job_id": "J0083",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 0.978,
+        "result": {
+          "increments": 10000,
+          "counter_after": 819335,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 7,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 264,
+      "timestamp": "2026-12-25T06:55:21.520Z",
+      "monotonic_ms": 152.082,
+      "event": "job_dispatched",
+      "job_id": "J0084",
+      "worker_id": "W1",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-84",
+        "policy": "fcfs",
+        "worker_tid": 2027827,
+        "queue_wait_ms": 84.06,
+        "waiting": 6,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 265,
+      "timestamp": "2026-12-25T06:55:21.521Z",
+      "monotonic_ms": 153.131,
+      "event": "job_completed",
+      "job_id": "J0084",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 1.042,
+        "result": {
+          "increments": 10000,
+          "counter_after": 829335,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 6,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 266,
+      "timestamp": "2026-12-25T06:55:21.521Z",
+      "monotonic_ms": 153.145,
+      "event": "job_dispatched",
+      "job_id": "J0085",
+      "worker_id": "W1",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-85",
+        "policy": "fcfs",
+        "worker_tid": 2027827,
+        "queue_wait_ms": 85.112,
+        "waiting": 5,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 267,
+      "timestamp": "2026-12-25T06:55:21.522Z",
+      "monotonic_ms": 154.218,
+      "event": "job_completed",
+      "job_id": "J0085",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 1.056,
+        "result": {
+          "increments": 10000,
+          "counter_after": 839335,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 5,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 268,
+      "timestamp": "2026-12-25T06:55:21.522Z",
+      "monotonic_ms": 154.247,
+      "event": "job_dispatched",
+      "job_id": "J0086",
+      "worker_id": "W1",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-86",
+        "policy": "fcfs",
+        "worker_tid": 2027827,
+        "queue_wait_ms": 86.201,
+        "waiting": 4,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 269,
+      "timestamp": "2026-12-25T06:55:21.523Z",
+      "monotonic_ms": 155.231,
+      "event": "job_completed",
+      "job_id": "J0086",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 0.984,
+        "result": {
+          "increments": 10000,
+          "counter_after": 849335,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 4,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 270,
+      "timestamp": "2026-12-25T06:55:21.523Z",
+      "monotonic_ms": 155.245,
+      "event": "job_dispatched",
+      "job_id": "J0087",
+      "worker_id": "W1",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-87",
+        "policy": "fcfs",
+        "worker_tid": 2027827,
+        "queue_wait_ms": 87.186,
+        "waiting": 3,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 271,
+      "timestamp": "2026-12-25T06:55:21.524Z",
+      "monotonic_ms": 156.586,
+      "event": "job_completed",
+      "job_id": "J0081",
+      "worker_id": "W2",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 7.344,
+        "result": {
+          "increments": 10000,
+          "counter_after": 861980,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 3,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 272,
+      "timestamp": "2026-12-25T06:55:21.525Z",
+      "monotonic_ms": 156.605,
+      "event": "job_dispatched",
+      "job_id": "J0088",
+      "worker_id": "W2",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-88",
+        "policy": "fcfs",
+        "worker_tid": 2027828,
+        "queue_wait_ms": 88.531,
+        "waiting": 2,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 273,
+      "timestamp": "2026-12-25T06:55:21.525Z",
+      "monotonic_ms": 157.552,
+      "event": "job_completed",
+      "job_id": "J0088",
+      "worker_id": "W2",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 0.947,
+        "result": {
+          "increments": 10000,
+          "counter_after": 871980,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 2,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 274,
+      "timestamp": "2026-12-25T06:55:21.525Z",
+      "monotonic_ms": 157.565,
+      "event": "job_dispatched",
+      "job_id": "J0089",
+      "worker_id": "W2",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-89",
+        "policy": "fcfs",
+        "worker_tid": 2027828,
+        "queue_wait_ms": 89.477,
+        "waiting": 1,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 275,
+      "timestamp": "2026-12-25T06:55:21.526Z",
+      "monotonic_ms": 158.539,
+      "event": "job_completed",
+      "job_id": "J0089",
+      "worker_id": "W2",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 0.963,
+        "result": {
+          "increments": 10000,
+          "counter_after": 881980,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 1,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 276,
+      "timestamp": "2026-12-25T06:55:21.526Z",
+      "monotonic_ms": 158.56,
+      "event": "job_dispatched",
+      "job_id": "J0090",
+      "worker_id": "W2",
+      "details": {
+        "type": "cpu",
+        "priority": 5,
+        "client_tag": "M-90",
+        "policy": "fcfs",
+        "worker_tid": 2027828,
+        "queue_wait_ms": 90.46,
+        "waiting": 0,
+        "running": 3,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 277,
+      "timestamp": "2026-12-25T06:55:21.528Z",
+      "monotonic_ms": 159.605,
+      "event": "job_completed",
+      "job_id": "J0090",
+      "worker_id": "W2",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 1.037,
+        "result": {
+          "increments": 10000,
+          "counter_after": 891980,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 0,
+        "running": 2,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 278,
+      "timestamp": "2026-12-25T06:55:21.528Z",
+      "monotonic_ms": 159.618,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W2",
+      "details": {
+        "tid": 2027828,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 279,
+      "timestamp": "2026-12-25T06:55:21.528Z",
+      "monotonic_ms": 160.228,
+      "event": "job_completed",
+      "job_id": "J0075",
+      "worker_id": "W3",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 17.704,
+        "result": {
+          "increments": 10000,
+          "counter_after": 897859,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 0,
+        "running": 1,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 280,
+      "timestamp": "2026-12-25T06:55:21.528Z",
+      "monotonic_ms": 160.237,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W3",
+      "details": {
+        "tid": 2027829,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 281,
+      "timestamp": "2026-12-25T06:55:21.528Z",
+      "monotonic_ms": 160.459,
+      "event": "job_completed",
+      "job_id": "J0087",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 5.209,
+        "result": {
+          "increments": 10000,
+          "counter_after": 900000,
+          "sync_primitive": "threading.Lock (SharedCounter._lock)"
+        },
+        "error": null,
+        "waiting": 0,
+        "running": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 282,
+      "timestamp": "2026-12-25T06:55:21.528Z",
+      "monotonic_ms": 160.469,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W1",
+      "details": {
+        "tid": 2027827,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 283,
+      "timestamp": "2026-12-25T06:55:21.529Z",
+      "monotonic_ms": 160.772,
+      "event": "worker_wakeup",
+      "job_id": null,
+      "worker_id": "W2",
+      "details": {
+        "tid": 2027828,
+        "idle_wait_ms": 1.152,
+        "wake_reason": "job_finished:J0087"
+      }
+    },
+    {
+      "seq": 284,
+      "timestamp": "2026-12-25T06:55:21.529Z",
+      "monotonic_ms": 160.784,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W2",
+      "details": {
+        "tid": 2027828,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 285,
+      "timestamp": "2026-12-25T06:55:21.529Z",
+      "monotonic_ms": 160.8,
+      "event": "worker_wakeup",
+      "job_id": null,
+      "worker_id": "W3",
+      "details": {
+        "tid": 2027829,
+        "idle_wait_ms": 0.562,
+        "wake_reason": "job_finished:J0087"
+      }
+    },
+    {
+      "seq": 286,
+      "timestamp": "2026-12-25T06:55:21.529Z",
+      "monotonic_ms": 160.807,
+      "event": "worker_wait_enter",
+      "job_id": null,
+      "worker_id": "W3",
+      "details": {
+        "tid": 2027829,
+        "mechanism": "threading.Condition.wait() (blocking, no timeout)",
+        "waiting_jobs": 0,
+        "budget_used": 0
+      }
+    }
+  ]
+}

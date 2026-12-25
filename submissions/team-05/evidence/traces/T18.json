@@ -1,0 +1,411 @@
+{
+  "test_id": "T18",
+  "shutdown_requested": {
+    "waiting": 2,
+    "running": 1,
+    "open_files": 0
+  },
+  "shutdown_complete": {
+    "waiting": 0,
+    "running": 0,
+    "alive_workers": [],
+    "joined_workers": 1,
+    "closed_files": 1,
+    "open_files": 0,
+    "budget_used": 0
+  },
+  "rejections": [
+    {
+      "id": "R0001",
+      "type": "wait",
+      "params": {
+        "duration_ms": 50
+      },
+      "priority": 5,
+      "reason": "Service is shutting down or stopped; new submissions are rejected",
+      "code": "shutting_down",
+      "timestamp": "2026-12-25T06:55:02.526Z",
+      "monotonic_ms": 1.682,
+      "client_tag": "S4-rejected"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J0001",
+      "seq": 1,
+      "type": "wait",
+      "params": {
+        "duration_ms": 40,
+        "hold_gate": "t18_hold"
+      },
+      "priority": 5,
+      "client_tag": "S1",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W1",
+      "worker_tid": 2027407,
+      "submitted_at": "2026-12-25T06:55:02.525Z",
+      "submitted_ms": 1.057,
+      "started_at": "2026-12-25T06:55:02.525Z",
+      "started_ms": 1.229,
+      "finished_at": "2026-12-25T06:55:02.570Z",
+      "finished_ms": 46.446,
+      "queue_wait_ms": 0.173,
+      "exec_ms": 45.217,
+      "result": {
+        "slept_ms": 40.0
+      },
+      "error": null
+    },
+    {
+      "id": "J0002",
+      "seq": 2,
+      "type": "file_append",
+      "params": {
+        "text": "OK",
+        "filename": "t18_shutdown.jsonl"
+      },
+      "priority": 5,
+      "client_tag": "S2",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W1",
+      "worker_tid": 2027407,
+      "submitted_at": "2026-12-25T06:55:02.525Z",
+      "submitted_ms": 1.395,
+      "started_at": "2026-12-25T06:55:02.571Z",
+      "started_ms": 46.743,
+      "finished_at": "2026-12-25T06:55:02.573Z",
+      "finished_ms": 48.732,
+      "queue_wait_ms": 45.348,
+      "exec_ms": 1.99,
+      "result": {
+        "filename": "t18_shutdown.jsonl",
+        "record": {
+          "job_id": "J0002",
+          "text": "OK",
+          "worker_id": "W1"
+        },
+        "sync_primitive": "threading.Lock (ManagedFileStore._lock)"
+      },
+      "error": null
+    },
+    {
+      "id": "J0003",
+      "seq": 3,
+      "type": "wait",
+      "params": {
+        "duration_ms": 50
+      },
+      "priority": 5,
+      "client_tag": "S3",
+      "resource_units": 0,
+      "state": "Completed",
+      "worker_id": "W1",
+      "worker_tid": 2027407,
+      "submitted_at": "2026-12-25T06:55:02.525Z",
+      "submitted_ms": 1.508,
+      "started_at": "2026-12-25T06:55:02.573Z",
+      "started_ms": 48.829,
+      "finished_at": "2026-12-25T06:55:02.623Z",
+      "finished_ms": 99.351,
+      "queue_wait_ms": 47.321,
+      "exec_ms": 50.522,
+      "result": {
+        "slept_ms": 50.0
+      },
+      "error": null
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "timestamp": "2026-12-25T06:55:02.525Z",
+      "monotonic_ms": 0.983,
+      "event": "pool_started",
+      "job_id": null,
+      "worker_id": null,
+      "details": {
+        "worker_count": 1,
+        "queue_capacity": 100,
+        "policy": "fcfs",
+        "resource_budget": 0,
+        "budget_unit": "units"
+      }
+    },
+    {
+      "seq": 2,
+      "timestamp": "2026-12-25T06:55:02.525Z",
+      "monotonic_ms": 1.124,
+      "event": "job_queued",
+      "job_id": "J0001",
+      "worker_id": null,
+      "details": {
+        "type": "wait",
+        "priority": 5,
+        "client_tag": "S1",
+        "resource_units": 0,
+        "params": {
+          "duration_ms": 40,
+          "hold_gate": "t18_hold"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "seq": 3,
+      "timestamp": "2026-12-25T06:55:02.525Z",
+      "monotonic_ms": 1.265,
+      "event": "job_dispatched",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "type": "wait",
+        "priority": 5,
+        "client_tag": "S1",
+        "policy": "fcfs",
+        "worker_tid": 2027407,
+        "queue_wait_ms": 0.173,
+        "waiting": 0,
+        "running": 1,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 4,
+      "timestamp": "2026-12-25T06:55:02.525Z",
+      "monotonic_ms": 1.318,
+      "event": "job_hold_enter",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "gate": "t18_hold"
+      }
+    },
+    {
+      "seq": 5,
+      "timestamp": "2026-12-25T06:55:02.525Z",
+      "monotonic_ms": 1.45,
+      "event": "job_queued",
+      "job_id": "J0002",
+      "worker_id": null,
+      "details": {
+        "type": "file_append",
+        "priority": 5,
+        "client_tag": "S2",
+        "resource_units": 0,
+        "params": {
+          "text": "OK",
+          "filename": "t18_shutdown.jsonl"
+        },
+        "waiting": 1
+      }
+    },
+    {
+      "seq": 6,
+      "timestamp": "2026-12-25T06:55:02.525Z",
+      "monotonic_ms": 1.547,
+      "event": "job_queued",
+      "job_id": "J0003",
+      "worker_id": null,
+      "details": {
+        "type": "wait",
+        "priority": 5,
+        "client_tag": "S3",
+        "resource_units": 0,
+        "params": {
+          "duration_ms": 50
+        },
+        "waiting": 2
+      }
+    },
+    {
+      "seq": 7,
+      "timestamp": "2026-12-25T06:55:02.526Z",
+      "monotonic_ms": 1.605,
+      "event": "shutdown_requested",
+      "job_id": null,
+      "worker_id": null,
+      "details": {
+        "waiting": 2,
+        "running": 1,
+        "open_files": 0
+      }
+    },
+    {
+      "seq": 8,
+      "timestamp": "2026-12-25T06:55:02.526Z",
+      "monotonic_ms": 1.732,
+      "event": "job_rejected",
+      "job_id": null,
+      "worker_id": null,
+      "details": {
+        "id": "R0001",
+        "type": "wait",
+        "params": {
+          "duration_ms": 50
+        },
+        "priority": 5,
+        "reason": "Service is shutting down or stopped; new submissions are rejected",
+        "code": "shutting_down",
+        "timestamp": "2026-12-25T06:55:02.526Z",
+        "monotonic_ms": 1.682,
+        "client_tag": "S4-rejected"
+      }
+    },
+    {
+      "seq": 9,
+      "timestamp": "2026-12-25T06:55:02.526Z",
+      "monotonic_ms": 1.816,
+      "event": "gate_released",
+      "job_id": null,
+      "worker_id": null,
+      "details": {
+        "gate": "t18_hold"
+      }
+    },
+    {
+      "seq": 10,
+      "timestamp": "2026-12-25T06:55:02.526Z",
+      "monotonic_ms": 1.889,
+      "event": "job_hold_release",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "gate": "t18_hold"
+      }
+    },
+    {
+      "seq": 11,
+      "timestamp": "2026-12-25T06:55:02.571Z",
+      "monotonic_ms": 46.61,
+      "event": "job_completed",
+      "job_id": "J0001",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 45.217,
+        "result": {
+          "slept_ms": 40.0
+        },
+        "error": null,
+        "waiting": 2,
+        "running": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 12,
+      "timestamp": "2026-12-25T06:55:02.571Z",
+      "monotonic_ms": 46.786,
+      "event": "job_dispatched",
+      "job_id": "J0002",
+      "worker_id": "W1",
+      "details": {
+        "type": "file_append",
+        "priority": 5,
+        "client_tag": "S2",
+        "policy": "fcfs",
+        "worker_tid": 2027407,
+        "queue_wait_ms": 45.348,
+        "waiting": 1,
+        "running": 1,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 13,
+      "timestamp": "2026-12-25T06:55:02.573Z",
+      "monotonic_ms": 48.788,
+      "event": "job_completed",
+      "job_id": "J0002",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 1.99,
+        "result": {
+          "filename": "t18_shutdown.jsonl",
+          "record": {
+            "job_id": "J0002",
+            "text": "OK",
+            "worker_id": "W1"
+          },
+          "sync_primitive": "threading.Lock (ManagedFileStore._lock)"
+        },
+        "error": null,
+        "waiting": 1,
+        "running": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 14,
+      "timestamp": "2026-12-25T06:55:02.573Z",
+      "monotonic_ms": 48.842,
+      "event": "job_dispatched",
+      "job_id": "J0003",
+      "worker_id": "W1",
+      "details": {
+        "type": "wait",
+        "priority": 5,
+        "client_tag": "S3",
+        "policy": "fcfs",
+        "worker_tid": 2027407,
+        "queue_wait_ms": 47.321,
+        "waiting": 0,
+        "running": 1,
+        "resource_units": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 15,
+      "timestamp": "2026-12-25T06:55:02.623Z",
+      "monotonic_ms": 99.483,
+      "event": "job_completed",
+      "job_id": "J0003",
+      "worker_id": "W1",
+      "details": {
+        "state": "Completed",
+        "exec_ms": 50.522,
+        "result": {
+          "slept_ms": 50.0
+        },
+        "error": null,
+        "waiting": 0,
+        "running": 0,
+        "budget_used": 0
+      }
+    },
+    {
+      "seq": 16,
+      "timestamp": "2026-12-25T06:55:02.624Z",
+      "monotonic_ms": 99.596,
+      "event": "worker_exit",
+      "job_id": null,
+      "worker_id": "W1",
+      "details": {
+        "tid": 2027407
+      }
+    },
+    {
+      "seq": 17,
+      "timestamp": "2026-12-25T06:55:02.624Z",
+      "monotonic_ms": 100.112,
+      "event": "shutdown_complete",
+      "job_id": null,
+      "worker_id": null,
+      "details": {
+        "waiting": 0,
+        "running": 0,
+        "alive_workers": [],
+        "joined_workers": 1,
+        "closed_files": 1,
+        "open_files": 0,
+        "budget_used": 0
+      }
+    }
+  ]
+}
