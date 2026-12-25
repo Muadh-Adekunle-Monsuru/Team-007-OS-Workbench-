@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS Workbench · CCIP504</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:32px 4%;background:#f3f5f7;color:#17283a;font:15px system-ui}
+header,form,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+h1{letter-spacing:-1.4px;font-size:34px;margin:4px 0 20px}h2{font-size:17px;margin:0 0 14px}
+small,label,th{font:600 12px system-ui;color:#506477}small{letter-spacing:1.5px}
+section{background:white;border:1px solid #dbe2e8;border-radius:14px;padding:20px;margin-bottom:16px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}form{align-items:end}input,select,button,a{font:inherit;border-radius:7px;padding:10px;border:1px solid #cad5dd;background:white;color:inherit}
+input,select{display:block;margin-top:6px;width:100%;font:14px system-ui}label{flex:1;min-width:84px}
+button,a{cursor:pointer;background:#163b50;color:white;border:0;font-size:14px;text-decoration:none}button:hover,a:hover{background:#176c69}button:disabled{opacity:.5;cursor:wait}
+#stats{background:#133446;color:white;display:flex;justify-content:space-around;flex-wrap:wrap;gap:14px}b{font-size:23px;margin-right:6px}
+.scroll{overflow:auto;max-height:300px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:9px;border-bottom:1px solid #e5ebee}td,pre{font:13px monospace}
+pre{line-height:1.7;margin:0}#queue,#workers,#results{display:flex;gap:8px;flex-wrap:wrap;max-height:180px;overflow:auto}
+span{background:#edf2f6;padding:8px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}.live{color:#086956;background:#dcf5ed}.bad,#error{color:#a52d22}#error{margin-bottom:12px}
+@media(max-width:830px){.grid{display:block}body{padding:18px 3%}}
+#members{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start}
+#members button{width:100%}
+#members output{display:block;white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.6;margin-top:8px}
+</style>
+<header><div><small>CCIP504 &nbsp; / &nbsp; OPERATING SYSTEMS</small><h1>OS Workbench</h1></div><span id="status">Connecting…</span></header>
+<section id="stats"></section>
+<div class="grid">
+<section><h2>Run settings</h2><form id="config">
+<label>Workers<input id="count" type="number" min="1" max="32" required></label>
+<label>Waiting slots<input id="slots" type="number" min="1" max="1000" required></label>
+<label>Policy<select id="policy"><option>FCFS</option><option>Priority</option></select></label>
+<label>Budget<input id="budget" type="number" min="1" max="1000" required></label>
+<button>New run</button></form>
+<p id="usage"></p><form id="stop"><button>Graceful stop</button></form></section>
+<section><h2>Submit job</h2><form id="job">
+<label>Job type<select id="kind"><option>Wait</option><option>CPU</option><option>File</option><option>Child</option><option>Locks</option></select></label>
+<label>Units<input id="units" type="number" min="0" value="0" required></label>
+<label id="waitLabel">Wait (ms)<input id="duration" type="number" value="1500" required></label>
+<label>Priority ↓<input id="priority" type="number" value="1" required></label>
+<label>Tag<input id="tag" maxlength="64" placeholder="Optional"></label>
+<label id="childLabel" hidden>Helper<select id="helper"><option>7 + 5</option><option>Exit 2</option></select></label>
+<label id="lockLabel" hidden>Request<select id="order"><option>AB</option><option>BA</option></select></label>
+<button>Submit</button></form></section></div>
+<div id="error" role="alert"></div>
+<div class="grid"><section><h2>Worker threads</h2><div id="workers"></div></section>
+<section><h2>Queue · next first</h2><div id="queue"></div></section></div>
+<section><h2>Job history · milliseconds since run start</h2><div class="scroll"><table>
+<thead><tr><th>ID / tag<th>Type<th>Units<th>Wait<th>Priority<th>State<th>Worker<th>Submitted<th>Started<th>Finished<th>Result</tr></thead>
+<tbody id="history"></tbody></table></div></section>
+<section><div class="row"><h2>Test Center</h2><a href="/export" download="workbench.json">Export JSON</a></div>
+<form id="test"><label>Each test starts a clean run<select id="cases"><option value="0">Run all · T01–T25</option></select></label><button>Run tests</button></form>
+<p id="progress"></p><div id="results"></div></section>
+<section><h2>E26 · Individual experiments</h2>
+<p>Record your prediction first. Click your button to run both settings. The trace and note template are saved in <code>private/e26/</code>.</p>
+<form id="members">
+<div><button value="T21">A · T21 · Scaling</button><output id="T21"></output></div>
+<div><button value="T22">B · T22 · File I/O</button><output id="T22"></output></div>
+<div><button value="T23">C · T23 · Memory budget</button><output id="T23"></output></div>
+<div><button value="T24">D · T24 · Fault injection</button><output id="T24"></output></div>
+</form></section>
+<section id="experiments" hidden><h2>Experiment measurements</h2>
+<label>Completed experiment<select id="experiment"></select></label>
+<p id="interpretation"></p><div id="readings"></div></section>
+<section id="benchmark" hidden>
+<h2>T17 · Wait benchmark</h2>
+<p>12 × 250 ms · FCFS · 100 waiting slots · Three trials per worker count</p>
+<p id="finding"></p>
+<div class="scroll"><table><thead><tr><th>Workers<th>Median elapsed (s)<th>Throughput (jobs/s)<th>Mean queue wait (ms)</tr></thead><tbody id="medians"></tbody></table></div>
+<h3>Raw trials</h3>
+<div class="scroll"><table><thead><tr><th>Workers<th>Trial<th>Elapsed (s)<th>Throughput (jobs/s)<th>Mean queue wait (ms)</tr></thead><tbody id="trials"></tbody></table></div>
+</section>
+<section><h2>Event trace · latest first</h2><pre class="scroll" id="events"></pre></section>
+<script>
+const $=id=>document.getElementById(id)
+const chip=(value,style='')=>{const el=document.createElement('span');el.textContent=value;el.className=style;return el}
+const nameOf=j=>j.id.slice(0,8)+(j.tag?' / '+j.tag:'')
+let settings=''
+function showBenchmark(data){
+ $('benchmark').hidden=!data
+ if(!data)return
+ function table(id,rows){
+  $(id).replaceChildren(...rows.map(r=>{
+   const tr=document.createElement('tr')
+   const cells=[r.workers]
+   if(r.trial)cells.push(r.trial)
+   cells.push(r.elapsed_s.toFixed(3),r.jobs_per_s.toFixed(2),r.mean_wait_ms.toFixed(2))
+   cells.forEach(value=>tr.insertCell().textContent=value)
+   return tr
+  }))
+ }
+ table('trials',data.runs)
+ table('medians',data.medians)
+ const [one,,four]=data.medians
+ $('finding').textContent=data.error || (four?
+  'Four workers delivered '+(four.jobs_per_s/one.jobs_per_s).toFixed(2)+'× the median throughput of one worker. Overlapping waits reduce the ideal number of waves from 12 to 3. This measures wait concurrency, not CPU speedup.':
+  data.runs.length+' of 9 trials complete')
+}
+let lastExperiments=''
+function showExperiments(data){
+ const signature=JSON.stringify(data)
+ if(signature===lastExperiments)return
+ lastExperiments=signature
+ const names=Object.keys(data)
+ $('experiments').hidden=!names.length
+ if(!names.length)return
+ const menu=$('experiment')
+ menu.replaceChildren(...names.map(name=>new Option(name+' · '+$('cases').querySelector('[value="'+name.slice(1)+'"]').text.split(' · ')[1],name)))
+ menu.value=names.at(-1)
+ menu.onchange=()=>{
+  const item=data[menu.value]
+  const target=$('readings')
+  target.replaceChildren()
+  $('interpretation').textContent=item.error||''
+  function table(title,rows){
+   if(!rows.length)return
+   const heading=document.createElement('h3')
+   heading.textContent=title
+   const wrap=document.createElement('div')
+   wrap.className='scroll'
+   const grid=document.createElement('table')
+   const keys=Object.keys(rows[0]).filter(k=>k!=='events')
+   const header=grid.createTHead().insertRow()
+   keys.forEach(k=>{const th=document.createElement('th');th.textContent=k.replaceAll('_',' ');header.append(th)})
+   const body=grid.createTBody()
+   rows.forEach(row=>{
+    const line=body.insertRow()
+    keys.forEach(k=>{
+     const v=row[k]
+     line.insertCell().textContent=typeof v==='number'&&!Number.isInteger(v)?v.toFixed(5):v??'—'
+    })
+   })
+   wrap.append(grid);target.append(heading,wrap)
+  }
+  if(item.medians?.length){
+   table('Medians',item.medians)
+   const speed=item.medians[0].elapsed_s/item.medians.at(-1).elapsed_s
+   $('interpretation').textContent='Eight workers achieved '+speed.toFixed(2)+'× speedup. Twelve waits still need two waves, with only four workers busy in the second wave. Scheduling adds overhead.'
+  }
+  table('Observations',item.runs)
+  item.runs.filter(r=>r.events).forEach(r=>table(r.mode+' lock trace',r.events))
+ }
+ menu.onchange()
+}
+const levels={T21:['3 workers','6 workers'],T22:['4 KiB','64 KiB'],T23:['8 MiB','10 MiB'],T24:['1 error','3 errors']}
+function render(d){
+ for(const [id,labels] of Object.entries(levels)){
+  const result=d.individual?.[id]
+  let message=labels.join(' vs ')
+  if(d.current==='E26 · '+id)message='Running both settings…'
+  else if(result?.error)message='Failed · '+result.error
+  else if(result)message=labels.map((label,i)=>label+' → '+result.values[i].toFixed(id==='T24'?0:4)+' '+result.unit).join('\n')+'\nSaved · '+result.file
+  if($(id).textContent!==message)$(id).textContent=message
+ }
+
+ showBenchmark(d.benchmark)
+ const s=d.settings
+ if(settings!==JSON.stringify(s)){
+  settings=JSON.stringify(s);$('budget').value=s.budget;$('count').value=s.workers;$('slots').value=s.capacity;$('policy').value=s.policy
+ }
+ $('status').textContent=(d.stopped?'Stopped · ':d.closed?'Draining · ':'● Live · ')+s.policy;$('status').className='live'
+ $('usage').textContent='Resource units '+d.used+' / '+s.budget+' · Counter '+d.counter+(d.stopped?' · Select New run to restart':'')
+ $('stats').replaceChildren(...[[d.running+'/'+s.workers,'Running'],[d.queue.length+'/'+s.capacity,'Waiting'],[d.peak,'Peak'],[d.jobs.filter(j=>j.state==='Completed').length,'Completed'],[d.rejected,'Rejected']].map(([v,k])=>{
+  const el=document.createElement('div'),num=document.createElement('b');num.textContent=v;el.append(num,k);return el
+ }))
+ const jobs=new Map(d.jobs.map(j=>[j.id,j]))
+ $('workers').replaceChildren(...Array.from({length:s.workers},(_,i)=>{
+  if(d.stopped)return chip('W'+(i+1)+' · Joined');const j=d.jobs.find(j=>j.worker===i+1&&j.state==='Running')
+  return chip('W'+(i+1)+' · '+(j?nameOf(j):'Idle'),j?'live':'')
+ }))
+ $('queue').replaceChildren(...(d.queue.length?d.queue.map(id=>chip(nameOf(jobs.get(id))+' · P'+jobs.get(id).priority)):['Empty']))
+ $('history').replaceChildren(...d.jobs.slice().reverse().map(j=>{
+  const row=document.createElement('tr');row.title=j.id
+  for(const v of [nameOf(j),j.type,j.units,j.type==='Wait'?j.ms:'—',j.priority,j.state,j.worker,j.submitted.toFixed(1),j.start?.toFixed(1),j.finish?.toFixed(1),j.result])row.insertCell().textContent=v??'—'
+  return row
+ }))
+ if($('cases').length===1)Object.entries(d.cases).forEach(([n,c])=>$('cases').add(new Option('T'+n.padStart(2,'0')+' · '+c,n)))
+ showExperiments(d.experiments)
+ $('progress').textContent=d.current?'Running '+d.current:d.results.length+' results saved in this session'
+ $('results').replaceChildren(...d.results.map(r=>chip(r.test+(r.passed?' ✓':' failed'),r.passed?'live':'bad')))
+ document.querySelectorAll('button').forEach(b=>b.disabled=!!d.current||(['stop','job'].includes(b.form.id)?d.closed:!!(d.running+d.queue.length)))
+ $('events').textContent=d.events.reverse().map(({ms,event,...fields})=>ms.toFixed(2)+' ms  '+event+'  '+JSON.stringify(fields)).join('\n')
+}
+async function refresh(){
+ try{render(await (await fetch('/state')).json())}catch{$('status').textContent='Disconnected';$('status').className='bad'}
+ setTimeout(refresh,250)
+}
+function bind(id,path,body){
+ $(id).onsubmit=async e=>{
+  e.preventDefault()
+  try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body(e))})
+   $('error').textContent=(await r.json()).error||''
+  }catch{$('error').textContent='Service unavailable'}
+ }
+}
+$('kind').onchange=()=>{
+ const k=$('kind').value
+ $('waitLabel').hidden=k!=='Wait'
+ $('childLabel').hidden=k!=='Child'
+ $('lockLabel').hidden=k!=='Locks'
+ $('units').value=k==='Wait'?0:1
+}
+bind('members','/e26',e=>({case:e.submitter.value}))
+bind('stop','/stop',()=>({}))
+bind('config','/reset',()=>({budget:+$('budget').value,workers:+$('count').value,capacity:+$('slots').value,policy:$('policy').value}))
+bind('job','/jobs',()=>({kind:$('kind').value,units:+$('units').value,fail:$('kind').value==='Child'&&$('helper').selectedIndex===1,order:$('order').value,ms:$('kind').value==='Wait'?+$('duration').value:100,priority:+$('priority').value,tag:$('tag').value}))
+bind('test','/tests',()=>({case:+$('cases').value}))
+refresh()
+</script>
+</html>

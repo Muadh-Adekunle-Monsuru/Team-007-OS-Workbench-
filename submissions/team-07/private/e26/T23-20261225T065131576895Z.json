@@ -1,0 +1,325 @@
+{
+  "case": "T23",
+  "factor": "budget_MiB",
+  "unit": "ms",
+  "measurements": [
+    {
+      "setting": 8,
+      "value": 350.606386,
+      "trace": {
+        "used": 0,
+        "counter": 0,
+        "closed": false,
+        "stopped": false,
+        "settings": {
+          "workers": 2,
+          "capacity": 100,
+          "policy": "FCFS",
+          "budget": 8
+        },
+        "peak": 1,
+        "rejected": 0,
+        "jobs": [
+          {
+            "id": "acb48e77dce3414bb4bb229c72106a40",
+            "type": "Wait",
+            "units": 6,
+            "order": "AB",
+            "fail": false,
+            "ms": 100,
+            "priority": 1,
+            "tag": "",
+            "state": "Completed",
+            "worker": 1,
+            "start": 1.066245,
+            "finish": 351.832951,
+            "result": "Waited 100 ms",
+            "submitted": 0.874013
+          },
+          {
+            "id": "39f728d047c3478abd95aff9b09884a5",
+            "type": "Wait",
+            "units": 4,
+            "order": "AB",
+            "fail": false,
+            "ms": 100,
+            "priority": 1,
+            "tag": "",
+            "state": "Completed",
+            "worker": 1,
+            "start": 351.896781,
+            "finish": 452.205854,
+            "result": "Waited 100 ms",
+            "submitted": 1.290395
+          }
+        ],
+        "events": [
+          {
+            "ms": 0.362398,
+            "event": "Blocked",
+            "worker": 1
+          },
+          {
+            "ms": 0.703009,
+            "event": "Blocked",
+            "worker": 2
+          },
+          {
+            "ms": 0.874013,
+            "event": "Queued",
+            "id": "acb48e77dce3414bb4bb229c72106a40",
+            "kind": "Wait",
+            "units": 6,
+            "order": "AB",
+            "fail": false,
+            "tag": "",
+            "duration": 100,
+            "priority": 1
+          },
+          {
+            "ms": 1.031467,
+            "event": "Wake",
+            "worker": 1
+          },
+          {
+            "ms": 1.066245,
+            "event": "Running",
+            "used": 6,
+            "worker": 1,
+            "id": "acb48e77dce3414bb4bb229c72106a40",
+            "tag": "",
+            "priority": 1
+          },
+          {
+            "ms": 1.290395,
+            "event": "Queued",
+            "id": "39f728d047c3478abd95aff9b09884a5",
+            "kind": "Wait",
+            "units": 4,
+            "order": "AB",
+            "fail": false,
+            "tag": "",
+            "duration": 100,
+            "priority": 1
+          },
+          {
+            "ms": 1.426087,
+            "event": "Wake",
+            "worker": 2
+          },
+          {
+            "ms": 1.441083,
+            "event": "Blocked",
+            "worker": 2
+          },
+          {
+            "ms": 251.472591,
+            "event": "Gate released",
+            "used": 6
+          },
+          {
+            "ms": 251.632729,
+            "event": "Wake",
+            "worker": 2
+          },
+          {
+            "ms": 251.647512,
+            "event": "Blocked",
+            "worker": 2
+          },
+          {
+            "ms": 351.832951,
+            "event": "Completed",
+            "worker": 1,
+            "id": "acb48e77dce3414bb4bb229c72106a40",
+            "used": 0,
+            "result": "Waited 100 ms"
+          },
+          {
+            "ms": 351.896781,
+            "event": "Running",
+            "used": 4,
+            "worker": 1,
+            "id": "39f728d047c3478abd95aff9b09884a5",
+            "tag": "",
+            "priority": 1
+          },
+          {
+            "ms": 352.077869,
+            "event": "Wake",
+            "worker": 2
+          },
+          {
+            "ms": 352.091257,
+            "event": "Blocked",
+            "worker": 2
+          },
+          {
+            "ms": 452.205854,
+            "event": "Completed",
+            "worker": 1,
+            "id": "39f728d047c3478abd95aff9b09884a5",
+            "used": 0,
+            "result": "Waited 100 ms"
+          },
+          {
+            "ms": 452.26755,
+            "event": "Blocked",
+            "worker": 1
+          }
+        ],
+        "queue": [],
+        "running": 0
+      }
+    },
+    {
+      "setting": 10,
+      "value": 0.12495699999999998,
+      "trace": {
+        "used": 0,
+        "counter": 0,
+        "closed": false,
+        "stopped": false,
+        "settings": {
+          "workers": 2,
+          "capacity": 100,
+          "policy": "FCFS",
+          "budget": 10
+        },
+        "peak": 2,
+        "rejected": 0,
+        "jobs": [
+          {
+            "id": "8ca0c447541946d7948738e4f17ac1e9",
+            "type": "Wait",
+            "units": 6,
+            "order": "AB",
+            "fail": false,
+            "ms": 100,
+            "priority": 1,
+            "tag": "",
+            "state": "Completed",
+            "worker": 2,
+            "start": 1.276292,
+            "finish": 351.9289,
+            "result": "Waited 100 ms",
+            "submitted": 1.124154
+          },
+          {
+            "id": "60d48680c9764f3e817136c9633b4afd",
+            "type": "Wait",
+            "units": 4,
+            "order": "AB",
+            "fail": false,
+            "ms": 100,
+            "priority": 1,
+            "tag": "",
+            "state": "Completed",
+            "worker": 1,
+            "start": 1.635967,
+            "finish": 351.877326,
+            "result": "Waited 100 ms",
+            "submitted": 1.51101
+          }
+        ],
+        "events": [
+          {
+            "ms": 0.486104,
+            "event": "Blocked",
+            "worker": 1
+          },
+          {
+            "ms": 0.893302,
+            "event": "Blocked",
+            "worker": 2
+          },
+          {
+            "ms": 1.124154,
+            "event": "Queued",
+            "id": "8ca0c447541946d7948738e4f17ac1e9",
+            "kind": "Wait",
+            "units": 6,
+            "order": "AB",
+            "fail": false,
+            "tag": "",
+            "duration": 100,
+            "priority": 1
+          },
+          {
+            "ms": 1.245524,
+            "event": "Wake",
+            "worker": 2
+          },
+          {
+            "ms": 1.276292,
+            "event": "Running",
+            "used": 6,
+            "worker": 2,
+            "id": "8ca0c447541946d7948738e4f17ac1e9",
+            "tag": "",
+            "priority": 1
+          },
+          {
+            "ms": 1.51101,
+            "event": "Queued",
+            "id": "60d48680c9764f3e817136c9633b4afd",
+            "kind": "Wait",
+            "units": 4,
+            "order": "AB",
+            "fail": false,
+            "tag": "",
+            "duration": 100,
+            "priority": 1
+          },
+          {
+            "ms": 1.60926,
+            "event": "Wake",
+            "worker": 1
+          },
+          {
+            "ms": 1.635967,
+            "event": "Running",
+            "used": 10,
+            "worker": 1,
+            "id": "60d48680c9764f3e817136c9633b4afd",
+            "tag": "",
+            "priority": 1
+          },
+          {
+            "ms": 251.739764,
+            "event": "Gate released",
+            "used": 10
+          },
+          {
+            "ms": 351.877326,
+            "event": "Completed",
+            "worker": 1,
+            "id": "60d48680c9764f3e817136c9633b4afd",
+            "used": 6,
+            "result": "Waited 100 ms"
+          },
+          {
+            "ms": 351.903835,
+            "event": "Blocked",
+            "worker": 1
+          },
+          {
+            "ms": 351.9289,
+            "event": "Completed",
+            "worker": 2,
+            "id": "8ca0c447541946d7948738e4f17ac1e9",
+            "used": 0,
+            "result": "Waited 100 ms"
+          },
+          {
+            "ms": 351.942718,
+            "event": "Blocked",
+            "worker": 2
+          }
+        ],
+        "queue": [],
+        "running": 0
+      }
+    }
+  ]
+}

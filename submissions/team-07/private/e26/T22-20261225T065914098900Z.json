@@ -1,0 +1,343 @@
+{
+  "case": "T22",
+  "factor": "block_KiB",
+  "unit": "ms",
+  "measurements": [
+    {
+      "setting": 4,
+      "value": 229.776168,
+      "trace": [
+        {
+          "trial": 1,
+          "elapsed_ms": 212.36378,
+          "jobs": [
+            {
+              "job": 0,
+              "verified_cycles": 12
+            },
+            {
+              "job": 1,
+              "verified_cycles": 12
+            },
+            {
+              "job": 2,
+              "verified_cycles": 12
+            },
+            {
+              "job": 3,
+              "verified_cycles": 12
+            },
+            {
+              "job": 4,
+              "verified_cycles": 12
+            },
+            {
+              "job": 5,
+              "verified_cycles": 12
+            },
+            {
+              "job": 6,
+              "verified_cycles": 12
+            },
+            {
+              "job": 7,
+              "verified_cycles": 12
+            },
+            {
+              "job": 8,
+              "verified_cycles": 12
+            },
+            {
+              "job": 9,
+              "verified_cycles": 12
+            },
+            {
+              "job": 10,
+              "verified_cycles": 12
+            },
+            {
+              "job": 11,
+              "verified_cycles": 12
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "elapsed_ms": 229.776168,
+          "jobs": [
+            {
+              "job": 0,
+              "verified_cycles": 12
+            },
+            {
+              "job": 1,
+              "verified_cycles": 12
+            },
+            {
+              "job": 2,
+              "verified_cycles": 12
+            },
+            {
+              "job": 3,
+              "verified_cycles": 12
+            },
+            {
+              "job": 4,
+              "verified_cycles": 12
+            },
+            {
+              "job": 5,
+              "verified_cycles": 12
+            },
+            {
+              "job": 6,
+              "verified_cycles": 12
+            },
+            {
+              "job": 7,
+              "verified_cycles": 12
+            },
+            {
+              "job": 8,
+              "verified_cycles": 12
+            },
+            {
+              "job": 9,
+              "verified_cycles": 12
+            },
+            {
+              "job": 10,
+              "verified_cycles": 12
+            },
+            {
+              "job": 11,
+              "verified_cycles": 12
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "elapsed_ms": 237.775858,
+          "jobs": [
+            {
+              "job": 0,
+              "verified_cycles": 12
+            },
+            {
+              "job": 1,
+              "verified_cycles": 12
+            },
+            {
+              "job": 2,
+              "verified_cycles": 12
+            },
+            {
+              "job": 3,
+              "verified_cycles": 12
+            },
+            {
+              "job": 4,
+              "verified_cycles": 12
+            },
+            {
+              "job": 5,
+              "verified_cycles": 12
+            },
+            {
+              "job": 6,
+              "verified_cycles": 12
+            },
+            {
+              "job": 7,
+              "verified_cycles": 12
+            },
+            {
+              "job": 8,
+              "verified_cycles": 12
+            },
+            {
+              "job": 9,
+              "verified_cycles": 12
+            },
+            {
+              "job": 10,
+              "verified_cycles": 12
+            },
+            {
+              "job": 11,
+              "verified_cycles": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "setting": 64,
+      "value": 243.876238,
+      "trace": [
+        {
+          "trial": 1,
+          "elapsed_ms": 243.876238,
+          "jobs": [
+            {
+              "job": 0,
+              "verified_cycles": 12
+            },
+            {
+              "job": 1,
+              "verified_cycles": 12
+            },
+            {
+              "job": 2,
+              "verified_cycles": 12
+            },
+            {
+              "job": 3,
+              "verified_cycles": 12
+            },
+            {
+              "job": 4,
+              "verified_cycles": 12
+            },
+            {
+              "job": 5,
+              "verified_cycles": 12
+            },
+            {
+              "job": 6,
+              "verified_cycles": 12
+            },
+            {
+              "job": 7,
+              "verified_cycles": 12
+            },
+            {
+              "job": 8,
+              "verified_cycles": 12
+            },
+            {
+              "job": 9,
+              "verified_cycles": 12
+            },
+            {
+              "job": 10,
+              "verified_cycles": 12
+            },
+            {
+              "job": 11,
+              "verified_cycles": 12
+            }
+          ]
+        },
+        {
+          "trial": 2,
+          "elapsed_ms": 244.784055,
+          "jobs": [
+            {
+              "job": 0,
+              "verified_cycles": 12
+            },
+            {
+              "job": 1,
+              "verified_cycles": 12
+            },
+            {
+              "job": 2,
+              "verified_cycles": 12
+            },
+            {
+              "job": 3,
+              "verified_cycles": 12
+            },
+            {
+              "job": 4,
+              "verified_cycles": 12
+            },
+            {
+              "job": 5,
+              "verified_cycles": 12
+            },
+            {
+              "job": 6,
+              "verified_cycles": 12
+            },
+            {
+              "job": 7,
+              "verified_cycles": 12
+            },
+            {
+              "job": 8,
+              "verified_cycles": 12
+            },
+            {
+              "job": 9,
+              "verified_cycles": 12
+            },
+            {
+              "job": 10,
+              "verified_cycles": 12
+            },
+            {
+              "job": 11,
+              "verified_cycles": 12
+            }
+          ]
+        },
+        {
+          "trial": 3,
+          "elapsed_ms": 241.09966,
+          "jobs": [
+            {
+              "job": 0,
+              "verified_cycles": 12
+            },
+            {
+              "job": 1,
+              "verified_cycles": 12
+            },
+            {
+              "job": 2,
+              "verified_cycles": 12
+            },
+            {
+              "job": 3,
+              "verified_cycles": 12
+            },
+            {
+              "job": 4,
+              "verified_cycles": 12
+            },
+            {
+              "job": 5,
+              "verified_cycles": 12
+            },
+            {
+              "job": 6,
+              "verified_cycles": 12
+            },
+            {
+              "job": 7,
+              "verified_cycles": 12
+            },
+            {
+              "job": 8,
+              "verified_cycles": 12
+            },
+            {
+              "job": 9,
+              "verified_cycles": 12
+            },
+            {
+              "job": 10,
+              "verified_cycles": 12
+            },
+            {
+              "job": 11,
+              "verified_cycles": 12
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

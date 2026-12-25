@@ -1,0 +1,4176 @@
+{
+  "case": "T21",
+  "factor": "workers",
+  "unit": "s",
+  "measurements": [
+    {
+      "setting": 3,
+      "value": 1.001783415,
+      "trace": [
+        {
+          "workers": 3,
+          "trial": 1,
+          "elapsed_s": 1.002109584,
+          "jobs_per_s": 11.974738283712492,
+          "mean_wait_ms": 375.6845834166666,
+          "release_ms": 0.914394,
+          "trace": {
+            "used": 0,
+            "counter": 0,
+            "closed": false,
+            "stopped": false,
+            "settings": {
+              "workers": 3,
+              "capacity": 100,
+              "policy": "FCFS",
+              "budget": 4
+            },
+            "peak": 3,
+            "rejected": 0,
+            "jobs": [
+              {
+                "id": "524bbc4cc3f240cdab707c4bae59d17c",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 0.942229,
+                "finish": 251.467243,
+                "result": "Waited 250 ms",
+                "submitted": 0.600993
+              },
+              {
+                "id": "99fa84082fab4aceb67b65a59eda7975",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 0.971848,
+                "finish": 251.143764,
+                "result": "Waited 250 ms",
+                "submitted": 0.637186
+              },
+              {
+                "id": "367d895e4f714a93babf85ad5cc9d642",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 0.995305,
+                "finish": 251.686861,
+                "result": "Waited 250 ms",
+                "submitted": 0.655753
+              },
+              {
+                "id": "75ec5829da104742acddaf514bbfd1f0",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 251.23407,
+                "finish": 501.505603,
+                "result": "Waited 250 ms",
+                "submitted": 0.672438
+              },
+              {
+                "id": "03846d3f801a461d9db9abbccf163e1a",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 251.531362,
+                "finish": 501.744008,
+                "result": "Waited 250 ms",
+                "submitted": 0.686317
+              },
+              {
+                "id": "e070e643a773449291c7a9d4a4df0426",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 251.72939,
+                "finish": 502.021778,
+                "result": "Waited 250 ms",
+                "submitted": 0.695125
+              },
+              {
+                "id": "b9b3940815d84c1eb16d874d06f721c3",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 501.59373,
+                "finish": 751.857365,
+                "result": "Waited 250 ms",
+                "submitted": 0.70552
+              },
+              {
+                "id": "75a815a6d043446d94866e6fd1bdf31e",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 501.78861,
+                "finish": 752.017444,
+                "result": "Waited 250 ms",
+                "submitted": 0.747551
+              },
+              {
+                "id": "9094aafb5078478683f72c8550f4becc",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 502.076054,
+                "finish": 752.276124,
+                "result": "Waited 250 ms",
+                "submitted": 0.758351
+              },
+              {
+                "id": "3e7a7f7ae08f4957bbf88016216c5286",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 751.925172,
+                "finish": 1002.208887,
+                "result": "Waited 250 ms",
+                "submitted": 0.797557
+              },
+              {
+                "id": "8b6c011e7ceb4b3dabb91a1410e6505a",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 752.0685,
+                "finish": 1002.507632,
+                "result": "Waited 250 ms",
+                "submitted": 0.808193
+              },
+              {
+                "id": "cdcbf58aa7bc4766bdb39bb3510b327c",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 752.331459,
+                "finish": 1003.023978,
+                "result": "Waited 250 ms",
+                "submitted": 0.910266
+              }
+            ],
+            "events": [
+              {
+                "ms": 0.258259,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 0.375974,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 0.528512,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 0.600993,
+                "event": "Queued",
+                "id": "524bbc4cc3f240cdab707c4bae59d17c",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.637186,
+                "event": "Queued",
+                "id": "99fa84082fab4aceb67b65a59eda7975",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.655753,
+                "event": "Queued",
+                "id": "367d895e4f714a93babf85ad5cc9d642",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.672438,
+                "event": "Queued",
+                "id": "75ec5829da104742acddaf514bbfd1f0",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.686317,
+                "event": "Queued",
+                "id": "03846d3f801a461d9db9abbccf163e1a",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.695125,
+                "event": "Queued",
+                "id": "e070e643a773449291c7a9d4a4df0426",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.70552,
+                "event": "Queued",
+                "id": "b9b3940815d84c1eb16d874d06f721c3",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.747551,
+                "event": "Queued",
+                "id": "75a815a6d043446d94866e6fd1bdf31e",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.758351,
+                "event": "Queued",
+                "id": "9094aafb5078478683f72c8550f4becc",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.797557,
+                "event": "Queued",
+                "id": "3e7a7f7ae08f4957bbf88016216c5286",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.808193,
+                "event": "Queued",
+                "id": "8b6c011e7ceb4b3dabb91a1410e6505a",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.910266,
+                "event": "Queued",
+                "id": "cdcbf58aa7bc4766bdb39bb3510b327c",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 0.914394,
+                "event": "Dispatch released"
+              },
+              {
+                "ms": 0.935421,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 0.942229,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "524bbc4cc3f240cdab707c4bae59d17c",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 0.96417,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 0.971848,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "99fa84082fab4aceb67b65a59eda7975",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 0.989533,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 0.995305,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "367d895e4f714a93babf85ad5cc9d642",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 251.143764,
+                "event": "Completed",
+                "worker": 1,
+                "id": "99fa84082fab4aceb67b65a59eda7975",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 251.23407,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "75ec5829da104742acddaf514bbfd1f0",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 251.467243,
+                "event": "Completed",
+                "worker": 3,
+                "id": "524bbc4cc3f240cdab707c4bae59d17c",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 251.531362,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "03846d3f801a461d9db9abbccf163e1a",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 251.686861,
+                "event": "Completed",
+                "worker": 2,
+                "id": "367d895e4f714a93babf85ad5cc9d642",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 251.72939,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "e070e643a773449291c7a9d4a4df0426",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 501.505603,
+                "event": "Completed",
+                "worker": 1,
+                "id": "75ec5829da104742acddaf514bbfd1f0",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 501.59373,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "b9b3940815d84c1eb16d874d06f721c3",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 501.744008,
+                "event": "Completed",
+                "worker": 3,
+                "id": "03846d3f801a461d9db9abbccf163e1a",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 501.78861,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "75a815a6d043446d94866e6fd1bdf31e",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 502.021778,
+                "event": "Completed",
+                "worker": 2,
+                "id": "e070e643a773449291c7a9d4a4df0426",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 502.076054,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "9094aafb5078478683f72c8550f4becc",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 751.857365,
+                "event": "Completed",
+                "worker": 1,
+                "id": "b9b3940815d84c1eb16d874d06f721c3",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 751.925172,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "3e7a7f7ae08f4957bbf88016216c5286",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 752.017444,
+                "event": "Completed",
+                "worker": 3,
+                "id": "75a815a6d043446d94866e6fd1bdf31e",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 752.0685,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "8b6c011e7ceb4b3dabb91a1410e6505a",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 752.276124,
+                "event": "Completed",
+                "worker": 2,
+                "id": "9094aafb5078478683f72c8550f4becc",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 752.331459,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "cdcbf58aa7bc4766bdb39bb3510b327c",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 1002.208887,
+                "event": "Completed",
+                "worker": 1,
+                "id": "3e7a7f7ae08f4957bbf88016216c5286",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1002.276956,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1002.507632,
+                "event": "Completed",
+                "worker": 3,
+                "id": "8b6c011e7ceb4b3dabb91a1410e6505a",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1002.571011,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1002.698479,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 1002.716059,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1003.023978,
+                "event": "Completed",
+                "worker": 2,
+                "id": "cdcbf58aa7bc4766bdb39bb3510b327c",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1003.080477,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1003.190627,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 1003.211992,
+                "event": "Blocked",
+                "worker": 3
+              }
+            ],
+            "queue": [],
+            "running": 0
+          }
+        },
+        {
+          "workers": 3,
+          "trial": 2,
+          "elapsed_s": 1.001783415,
+          "jobs_per_s": 11.978637118882627,
+          "mean_wait_ms": 375.81099075,
+          "release_ms": 3.821968,
+          "trace": {
+            "used": 0,
+            "counter": 0,
+            "closed": false,
+            "stopped": false,
+            "settings": {
+              "workers": 3,
+              "capacity": 100,
+              "policy": "FCFS",
+              "budget": 4
+            },
+            "peak": 3,
+            "rejected": 0,
+            "jobs": [
+              {
+                "id": "6d5ba6e5feee441ead776c56f1a7473b",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 3.954903,
+                "finish": 254.186803,
+                "result": "Waited 250 ms",
+                "submitted": 2.224311
+              },
+              {
+                "id": "689d49db206a4ad8a3b12ba53accb43d",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 4.101522,
+                "finish": 254.364692,
+                "result": "Waited 250 ms",
+                "submitted": 2.377872
+              },
+              {
+                "id": "eca30f0884544ed98a8b021dc3c4408b",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 4.229622,
+                "finish": 254.700047,
+                "result": "Waited 250 ms",
+                "submitted": 2.450069
+              },
+              {
+                "id": "6103aeabbd974e95aee4fd9ca6e7887a",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 254.256673,
+                "finish": 504.477661,
+                "result": "Waited 250 ms",
+                "submitted": 2.49766
+              },
+              {
+                "id": "22ceef9107e243f0826ff485cb569fcb",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 254.4241,
+                "finish": 504.773257,
+                "result": "Waited 250 ms",
+                "submitted": 2.606622
+              },
+              {
+                "id": "76f2a5a7e21d4c68a4f82ce4d9ded1e7",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 254.792274,
+                "finish": 505.037506,
+                "result": "Waited 250 ms",
+                "submitted": 2.660916
+              },
+              {
+                "id": "b4835b1be77f4d4e9d9a41854f64d0e4",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 504.580462,
+                "finish": 754.859381,
+                "result": "Waited 250 ms",
+                "submitted": 2.706453
+              },
+              {
+                "id": "821a9ed62fe4485ea802c411048a94a6",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 504.831531,
+                "finish": 755.011883,
+                "result": "Waited 250 ms",
+                "submitted": 3.409408
+              },
+              {
+                "id": "ed291e142fc946e0bbabbd7b78ec88cf",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 505.083538,
+                "finish": 755.281003,
+                "result": "Waited 250 ms",
+                "submitted": 3.511012
+              },
+              {
+                "id": "e252e43901444e34b6bd6f39f06c626c",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 754.928414,
+                "finish": 1005.102781,
+                "result": "Waited 250 ms",
+                "submitted": 3.629853
+              },
+              {
+                "id": "b1c8c4a0a5af460b90b45cac15f208d7",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 755.069968,
+                "finish": 1005.349651,
+                "result": "Waited 250 ms",
+                "submitted": 3.68509
+              },
+              {
+                "id": "26348eae01f3445fb68d87d47a6aa070",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 755.342498,
+                "finish": 1005.605383,
+                "result": "Waited 250 ms",
+                "submitted": 3.789318
+              }
+            ],
+            "events": [
+              {
+                "ms": 0.472095,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1.407323,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1.940764,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 2.224311,
+                "event": "Queued",
+                "id": "6d5ba6e5feee441ead776c56f1a7473b",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.377872,
+                "event": "Queued",
+                "id": "689d49db206a4ad8a3b12ba53accb43d",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.450069,
+                "event": "Queued",
+                "id": "eca30f0884544ed98a8b021dc3c4408b",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.49766,
+                "event": "Queued",
+                "id": "6103aeabbd974e95aee4fd9ca6e7887a",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.606622,
+                "event": "Queued",
+                "id": "22ceef9107e243f0826ff485cb569fcb",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.660916,
+                "event": "Queued",
+                "id": "76f2a5a7e21d4c68a4f82ce4d9ded1e7",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.706453,
+                "event": "Queued",
+                "id": "b4835b1be77f4d4e9d9a41854f64d0e4",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.163467,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 3.180488,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 3.409408,
+                "event": "Queued",
+                "id": "821a9ed62fe4485ea802c411048a94a6",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.511012,
+                "event": "Queued",
+                "id": "ed291e142fc946e0bbabbd7b78ec88cf",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.629853,
+                "event": "Queued",
+                "id": "e252e43901444e34b6bd6f39f06c626c",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.68509,
+                "event": "Queued",
+                "id": "b1c8c4a0a5af460b90b45cac15f208d7",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.789318,
+                "event": "Queued",
+                "id": "26348eae01f3445fb68d87d47a6aa070",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.821968,
+                "event": "Dispatch released"
+              },
+              {
+                "ms": 3.921749,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 3.954903,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "6d5ba6e5feee441ead776c56f1a7473b",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.068821,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 4.101522,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "689d49db206a4ad8a3b12ba53accb43d",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.197972,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 4.229622,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "eca30f0884544ed98a8b021dc3c4408b",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.186803,
+                "event": "Completed",
+                "worker": 1,
+                "id": "6d5ba6e5feee441ead776c56f1a7473b",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.256673,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "6103aeabbd974e95aee4fd9ca6e7887a",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.364692,
+                "event": "Completed",
+                "worker": 2,
+                "id": "689d49db206a4ad8a3b12ba53accb43d",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.4241,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "22ceef9107e243f0826ff485cb569fcb",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.700047,
+                "event": "Completed",
+                "worker": 3,
+                "id": "eca30f0884544ed98a8b021dc3c4408b",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.792274,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "76f2a5a7e21d4c68a4f82ce4d9ded1e7",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 504.477661,
+                "event": "Completed",
+                "worker": 1,
+                "id": "6103aeabbd974e95aee4fd9ca6e7887a",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 504.580462,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "b4835b1be77f4d4e9d9a41854f64d0e4",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 504.773257,
+                "event": "Completed",
+                "worker": 2,
+                "id": "22ceef9107e243f0826ff485cb569fcb",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 504.831531,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "821a9ed62fe4485ea802c411048a94a6",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 505.037506,
+                "event": "Completed",
+                "worker": 3,
+                "id": "76f2a5a7e21d4c68a4f82ce4d9ded1e7",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.083538,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "ed291e142fc946e0bbabbd7b78ec88cf",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 754.859381,
+                "event": "Completed",
+                "worker": 1,
+                "id": "b4835b1be77f4d4e9d9a41854f64d0e4",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 754.928414,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "e252e43901444e34b6bd6f39f06c626c",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 755.011883,
+                "event": "Completed",
+                "worker": 2,
+                "id": "821a9ed62fe4485ea802c411048a94a6",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 755.069968,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "b1c8c4a0a5af460b90b45cac15f208d7",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 755.281003,
+                "event": "Completed",
+                "worker": 3,
+                "id": "ed291e142fc946e0bbabbd7b78ec88cf",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 755.342498,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "26348eae01f3445fb68d87d47a6aa070",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 1005.102781,
+                "event": "Completed",
+                "worker": 1,
+                "id": "e252e43901444e34b6bd6f39f06c626c",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1005.158832,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1005.349651,
+                "event": "Completed",
+                "worker": 2,
+                "id": "b1c8c4a0a5af460b90b45cac15f208d7",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1005.397707,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1005.45949,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 1005.471851,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1005.605383,
+                "event": "Completed",
+                "worker": 3,
+                "id": "26348eae01f3445fb68d87d47a6aa070",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1005.664002,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1005.715217,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 1005.763267,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1005.921185,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 1005.937324,
+                "event": "Blocked",
+                "worker": 1
+              }
+            ],
+            "queue": [],
+            "running": 0
+          }
+        },
+        {
+          "workers": 3,
+          "trial": 3,
+          "elapsed_s": 1.0016786530000001,
+          "jobs_per_s": 11.979889921843027,
+          "mean_wait_ms": 375.82461341666664,
+          "release_ms": 2.504826,
+          "trace": {
+            "used": 0,
+            "counter": 0,
+            "closed": false,
+            "stopped": false,
+            "settings": {
+              "workers": 3,
+              "capacity": 100,
+              "policy": "FCFS",
+              "budget": 4
+            },
+            "peak": 3,
+            "rejected": 0,
+            "jobs": [
+              {
+                "id": "63103156790b405ba782772454a0bc1b",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 2.673172,
+                "finish": 252.941465,
+                "result": "Waited 250 ms",
+                "submitted": 1.477997
+              },
+              {
+                "id": "717b996eafe047d7931b901184d7b3f0",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 2.978504,
+                "finish": 253.227963,
+                "result": "Waited 250 ms",
+                "submitted": 1.621823
+              },
+              {
+                "id": "d88921d43b8e438bba2e661ba16aa5f7",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 3.158401,
+                "finish": 253.43153,
+                "result": "Waited 250 ms",
+                "submitted": 1.715708
+              },
+              {
+                "id": "9ab66259b10f48749d621e50e73b601b",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 253.01183,
+                "finish": 503.241266,
+                "result": "Waited 250 ms",
+                "submitted": 1.869582
+              },
+              {
+                "id": "adb680d754b44d7f9c235545b0bb7624",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 253.297661,
+                "finish": 503.471477,
+                "result": "Waited 250 ms",
+                "submitted": 1.950427
+              },
+              {
+                "id": "0dfbc65fcd904d549f9bddec8c2bdaad",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 253.491347,
+                "finish": 503.639298,
+                "result": "Waited 250 ms",
+                "submitted": 2.030644
+              },
+              {
+                "id": "15f8bda5800b49e2a54b8ae3d2e20d24",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 503.26452,
+                "finish": 753.484207,
+                "result": "Waited 250 ms",
+                "submitted": 2.1023
+              },
+              {
+                "id": "a4628d7d4c39491b847e6f94d20b3aef",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 503.486095,
+                "finish": 753.630808,
+                "result": "Waited 250 ms",
+                "submitted": 2.169614
+              },
+              {
+                "id": "4691aec89d7a430f9a3b2e874079f49f",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 503.655078,
+                "finish": 753.74915,
+                "result": "Waited 250 ms",
+                "submitted": 2.239302
+              },
+              {
+                "id": "6111e088b76847f9b77ea6aab96b64a9",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 753.515131,
+                "finish": 1003.7273,
+                "result": "Waited 250 ms",
+                "submitted": 2.312693
+              },
+              {
+                "id": "48e717a14ee74ee0a139443336127182",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 753.654091,
+                "finish": 1004.030043,
+                "result": "Waited 250 ms",
+                "submitted": 2.384101
+              },
+              {
+                "id": "8d7b0a0067a448c590fd6080c73bc9d9",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 753.767443,
+                "finish": 1004.183479,
+                "result": "Waited 250 ms",
+                "submitted": 2.455743
+              }
+            ],
+            "events": [
+              {
+                "ms": 0.493338,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 0.871884,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1.20674,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1.477997,
+                "event": "Queued",
+                "id": "63103156790b405ba782772454a0bc1b",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 1.621823,
+                "event": "Queued",
+                "id": "717b996eafe047d7931b901184d7b3f0",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 1.715708,
+                "event": "Queued",
+                "id": "d88921d43b8e438bba2e661ba16aa5f7",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 1.869582,
+                "event": "Queued",
+                "id": "9ab66259b10f48749d621e50e73b601b",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 1.950427,
+                "event": "Queued",
+                "id": "adb680d754b44d7f9c235545b0bb7624",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.030644,
+                "event": "Queued",
+                "id": "0dfbc65fcd904d549f9bddec8c2bdaad",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.1023,
+                "event": "Queued",
+                "id": "15f8bda5800b49e2a54b8ae3d2e20d24",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.169614,
+                "event": "Queued",
+                "id": "a4628d7d4c39491b847e6f94d20b3aef",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.239302,
+                "event": "Queued",
+                "id": "4691aec89d7a430f9a3b2e874079f49f",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.312693,
+                "event": "Queued",
+                "id": "6111e088b76847f9b77ea6aab96b64a9",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.384101,
+                "event": "Queued",
+                "id": "48e717a14ee74ee0a139443336127182",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.455743,
+                "event": "Queued",
+                "id": "8d7b0a0067a448c590fd6080c73bc9d9",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 2.504826,
+                "event": "Dispatch released"
+              },
+              {
+                "ms": 2.642859,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 2.673172,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "63103156790b405ba782772454a0bc1b",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 2.942729,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 2.978504,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "717b996eafe047d7931b901184d7b3f0",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 3.123677,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 3.158401,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "d88921d43b8e438bba2e661ba16aa5f7",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 252.941465,
+                "event": "Completed",
+                "worker": 2,
+                "id": "63103156790b405ba782772454a0bc1b",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 253.01183,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "9ab66259b10f48749d621e50e73b601b",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 253.227963,
+                "event": "Completed",
+                "worker": 1,
+                "id": "717b996eafe047d7931b901184d7b3f0",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 253.297661,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "adb680d754b44d7f9c235545b0bb7624",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 253.43153,
+                "event": "Completed",
+                "worker": 3,
+                "id": "d88921d43b8e438bba2e661ba16aa5f7",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 253.491347,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "0dfbc65fcd904d549f9bddec8c2bdaad",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 503.241266,
+                "event": "Completed",
+                "worker": 2,
+                "id": "9ab66259b10f48749d621e50e73b601b",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 503.26452,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "15f8bda5800b49e2a54b8ae3d2e20d24",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 503.471477,
+                "event": "Completed",
+                "worker": 1,
+                "id": "adb680d754b44d7f9c235545b0bb7624",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 503.486095,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "a4628d7d4c39491b847e6f94d20b3aef",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 503.639298,
+                "event": "Completed",
+                "worker": 3,
+                "id": "0dfbc65fcd904d549f9bddec8c2bdaad",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 503.655078,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "4691aec89d7a430f9a3b2e874079f49f",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 753.484207,
+                "event": "Completed",
+                "worker": 2,
+                "id": "15f8bda5800b49e2a54b8ae3d2e20d24",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 753.515131,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "6111e088b76847f9b77ea6aab96b64a9",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 753.630808,
+                "event": "Completed",
+                "worker": 1,
+                "id": "a4628d7d4c39491b847e6f94d20b3aef",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 753.654091,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "48e717a14ee74ee0a139443336127182",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 753.74915,
+                "event": "Completed",
+                "worker": 3,
+                "id": "4691aec89d7a430f9a3b2e874079f49f",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 753.767443,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "8d7b0a0067a448c590fd6080c73bc9d9",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 1003.7273,
+                "event": "Completed",
+                "worker": 2,
+                "id": "6111e088b76847f9b77ea6aab96b64a9",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1003.814358,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1004.030043,
+                "event": "Completed",
+                "worker": 1,
+                "id": "48e717a14ee74ee0a139443336127182",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1004.075172,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1004.183479,
+                "event": "Completed",
+                "worker": 3,
+                "id": "8d7b0a0067a448c590fd6080c73bc9d9",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 1004.230482,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1004.316938,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 1004.32814,
+                "event": "Blocked",
+                "worker": 2
+              }
+            ],
+            "queue": [],
+            "running": 0
+          }
+        }
+      ]
+    },
+    {
+      "setting": 6,
+      "value": 0.502221586,
+      "trace": [
+        {
+          "workers": 6,
+          "trial": 1,
+          "elapsed_s": 0.502221586,
+          "jobs_per_s": 23.893835578783744,
+          "mean_wait_ms": 125.68474233333335,
+          "release_ms": 4.026949,
+          "trace": {
+            "used": 0,
+            "counter": 0,
+            "closed": false,
+            "stopped": false,
+            "settings": {
+              "workers": 6,
+              "capacity": 100,
+              "policy": "FCFS",
+              "budget": 4
+            },
+            "peak": 6,
+            "rejected": 0,
+            "jobs": [
+              {
+                "id": "ad3f7032b1dd42c5b3ff56d0e065deeb",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 4,
+                "start": 4.135065,
+                "finish": 254.363363,
+                "result": "Waited 250 ms",
+                "submitted": 3.121094
+              },
+              {
+                "id": "d61d0a3703534053a53198df3626379c",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 4.253268,
+                "finish": 255.399405,
+                "result": "Waited 250 ms",
+                "submitted": 3.265643
+              },
+              {
+                "id": "9cd507340f174b8298a425b839eb3e33",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 4.390123,
+                "finish": 254.546999,
+                "result": "Waited 250 ms",
+                "submitted": 3.383809
+              },
+              {
+                "id": "43ed3ff8f007476bb5cf7312d52e54c9",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 5,
+                "start": 4.561359,
+                "finish": 254.753641,
+                "result": "Waited 250 ms",
+                "submitted": 3.424443
+              },
+              {
+                "id": "b2b8d31ac7a848f5ab6eaec7be13a86c",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 6,
+                "start": 4.743894,
+                "finish": 254.940486,
+                "result": "Waited 250 ms",
+                "submitted": 3.464241
+              },
+              {
+                "id": "964fe2054dcf41e08cb7d10c9014745f",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 4.935177,
+                "finish": 255.151769,
+                "result": "Waited 250 ms",
+                "submitted": 3.504176
+              },
+              {
+                "id": "6304c07d16d24ac8a5ae964a88dc8a7d",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 4,
+                "start": 254.44163,
+                "finish": 504.610101,
+                "result": "Waited 250 ms",
+                "submitted": 3.57024
+              },
+              {
+                "id": "17cf4b32d88941d19c818761db8379a6",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 254.582622,
+                "finish": 504.733731,
+                "result": "Waited 250 ms",
+                "submitted": 3.627897
+              },
+              {
+                "id": "f0a7ee84ea1e4977bcec3cd0bc09a0d3",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 5,
+                "start": 254.81761,
+                "finish": 504.994842,
+                "result": "Waited 250 ms",
+                "submitted": 3.793842
+              },
+              {
+                "id": "87336677de7e4379999c44469565e43c",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 6,
+                "start": 254.998022,
+                "finish": 505.160311,
+                "result": "Waited 250 ms",
+                "submitted": 3.900871
+              },
+              {
+                "id": "64455a1d4e16400d96c498141b777cdc",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 255.200792,
+                "finish": 506.248535,
+                "result": "Waited 250 ms",
+                "submitted": 3.947228
+              },
+              {
+                "id": "da6d3918193148fa95dc28fcdda2e3da",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 255.480734,
+                "finish": 505.633051,
+                "result": "Waited 250 ms",
+                "submitted": 3.996813
+              }
+            ],
+            "events": [
+              {
+                "ms": 0.498025,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 0.919495,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1.346666,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1.924037,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 2.390068,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 2.974725,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 3.121094,
+                "event": "Queued",
+                "id": "ad3f7032b1dd42c5b3ff56d0e065deeb",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.265643,
+                "event": "Queued",
+                "id": "d61d0a3703534053a53198df3626379c",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.383809,
+                "event": "Queued",
+                "id": "9cd507340f174b8298a425b839eb3e33",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.424443,
+                "event": "Queued",
+                "id": "43ed3ff8f007476bb5cf7312d52e54c9",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.464241,
+                "event": "Queued",
+                "id": "b2b8d31ac7a848f5ab6eaec7be13a86c",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.504176,
+                "event": "Queued",
+                "id": "964fe2054dcf41e08cb7d10c9014745f",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.57024,
+                "event": "Queued",
+                "id": "6304c07d16d24ac8a5ae964a88dc8a7d",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.627897,
+                "event": "Queued",
+                "id": "17cf4b32d88941d19c818761db8379a6",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.793842,
+                "event": "Queued",
+                "id": "f0a7ee84ea1e4977bcec3cd0bc09a0d3",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.900871,
+                "event": "Queued",
+                "id": "87336677de7e4379999c44469565e43c",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.947228,
+                "event": "Queued",
+                "id": "64455a1d4e16400d96c498141b777cdc",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.996813,
+                "event": "Queued",
+                "id": "da6d3918193148fa95dc28fcdda2e3da",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.026949,
+                "event": "Dispatch released"
+              },
+              {
+                "ms": 4.097738,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 4.135065,
+                "event": "Running",
+                "used": 0,
+                "worker": 4,
+                "id": "ad3f7032b1dd42c5b3ff56d0e065deeb",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.227012,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 4.253268,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "d61d0a3703534053a53198df3626379c",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.368244,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 4.390123,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "9cd507340f174b8298a425b839eb3e33",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.531564,
+                "event": "Wake",
+                "worker": 5
+              },
+              {
+                "ms": 4.561359,
+                "event": "Running",
+                "used": 0,
+                "worker": 5,
+                "id": "43ed3ff8f007476bb5cf7312d52e54c9",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.715147,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 4.743894,
+                "event": "Running",
+                "used": 0,
+                "worker": 6,
+                "id": "b2b8d31ac7a848f5ab6eaec7be13a86c",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.904836,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 4.935177,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "964fe2054dcf41e08cb7d10c9014745f",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.363363,
+                "event": "Completed",
+                "worker": 4,
+                "id": "ad3f7032b1dd42c5b3ff56d0e065deeb",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.44163,
+                "event": "Running",
+                "used": 0,
+                "worker": 4,
+                "id": "6304c07d16d24ac8a5ae964a88dc8a7d",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.546999,
+                "event": "Completed",
+                "worker": 1,
+                "id": "9cd507340f174b8298a425b839eb3e33",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.582622,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "17cf4b32d88941d19c818761db8379a6",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.753641,
+                "event": "Completed",
+                "worker": 5,
+                "id": "43ed3ff8f007476bb5cf7312d52e54c9",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.81761,
+                "event": "Running",
+                "used": 0,
+                "worker": 5,
+                "id": "f0a7ee84ea1e4977bcec3cd0bc09a0d3",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.940486,
+                "event": "Completed",
+                "worker": 6,
+                "id": "b2b8d31ac7a848f5ab6eaec7be13a86c",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.998022,
+                "event": "Running",
+                "used": 0,
+                "worker": 6,
+                "id": "87336677de7e4379999c44469565e43c",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.151769,
+                "event": "Completed",
+                "worker": 2,
+                "id": "964fe2054dcf41e08cb7d10c9014745f",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.200792,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "64455a1d4e16400d96c498141b777cdc",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.399405,
+                "event": "Completed",
+                "worker": 3,
+                "id": "d61d0a3703534053a53198df3626379c",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.480734,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "da6d3918193148fa95dc28fcdda2e3da",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 504.610101,
+                "event": "Completed",
+                "worker": 4,
+                "id": "6304c07d16d24ac8a5ae964a88dc8a7d",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 504.663394,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 504.733731,
+                "event": "Completed",
+                "worker": 1,
+                "id": "17cf4b32d88941d19c818761db8379a6",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 504.772101,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 504.994842,
+                "event": "Completed",
+                "worker": 5,
+                "id": "f0a7ee84ea1e4977bcec3cd0bc09a0d3",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.060628,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 505.160311,
+                "event": "Completed",
+                "worker": 6,
+                "id": "87336677de7e4379999c44469565e43c",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.205361,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 505.321361,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 505.332038,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 505.437545,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 505.479366,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 505.633051,
+                "event": "Completed",
+                "worker": 3,
+                "id": "da6d3918193148fa95dc28fcdda2e3da",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.697179,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 505.75449,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 505.766235,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 505.873335,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 505.880465,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 505.964838,
+                "event": "Wake",
+                "worker": 5
+              },
+              {
+                "ms": 505.974729,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 506.042446,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 506.052917,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 506.248535,
+                "event": "Completed",
+                "worker": 2,
+                "id": "64455a1d4e16400d96c498141b777cdc",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.431133,
+                "event": "Blocked",
+                "worker": 2
+              }
+            ],
+            "queue": [],
+            "running": 0
+          }
+        },
+        {
+          "workers": 6,
+          "trial": 2,
+          "elapsed_s": 0.502426499,
+          "jobs_per_s": 23.884090556298464,
+          "mean_wait_ms": 125.75683275,
+          "release_ms": 4.37769,
+          "trace": {
+            "used": 0,
+            "counter": 0,
+            "closed": false,
+            "stopped": false,
+            "settings": {
+              "workers": 6,
+              "capacity": 100,
+              "policy": "FCFS",
+              "budget": 4
+            },
+            "peak": 6,
+            "rejected": 0,
+            "jobs": [
+              {
+                "id": "8ac31a72a0494c609371decec549fcbc",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 6,
+                "start": 4.487205,
+                "finish": 254.800077,
+                "result": "Waited 250 ms",
+                "submitted": 3.179254
+              },
+              {
+                "id": "f02dc1c34d3a486296bb408c0b27806a",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 4.599748,
+                "finish": 255.490159,
+                "result": "Waited 250 ms",
+                "submitted": 3.546271
+              },
+              {
+                "id": "2d808acb712a40c89a830a5d6b4945bf",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 4.710861,
+                "finish": 256.091243,
+                "result": "Waited 250 ms",
+                "submitted": 3.691444
+              },
+              {
+                "id": "35bd8decfeaf421da1cd44c45af88952",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 4,
+                "start": 4.802057,
+                "finish": 255.006249,
+                "result": "Waited 250 ms",
+                "submitted": 3.768746
+              },
+              {
+                "id": "b43d0cdf96eb47728898ddac8e2536bd",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 4.923604,
+                "finish": 255.884766,
+                "result": "Waited 250 ms",
+                "submitted": 3.818924
+              },
+              {
+                "id": "6465f02f76ac4bb0b9c96ec8f1393bd5",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 5,
+                "start": 5.055891,
+                "finish": 255.273461,
+                "result": "Waited 250 ms",
+                "submitted": 3.890285
+              },
+              {
+                "id": "08182ed6ad9d456c9973b88cbdb0b0de",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 6,
+                "start": 254.901318,
+                "finish": 505.166513,
+                "result": "Waited 250 ms",
+                "submitted": 3.96553
+              },
+              {
+                "id": "4d260661eb074d4b9b2752e9e8b25424",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 4,
+                "start": 255.088181,
+                "finish": 505.486177,
+                "result": "Waited 250 ms",
+                "submitted": 4.028739
+              },
+              {
+                "id": "6b915ec970274ecda23d1ab59f8f62a8",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 5,
+                "start": 255.317843,
+                "finish": 506.073222,
+                "result": "Waited 250 ms",
+                "submitted": 4.178093
+              },
+              {
+                "id": "4ea9fa83a83d425fab5a1ffb63caa55a",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 255.582079,
+                "finish": 505.745707,
+                "result": "Waited 250 ms",
+                "submitted": 4.235104
+              },
+              {
+                "id": "ae5f478fabb04d0fa5f58b9470fa8544",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 255.941832,
+                "finish": 506.462758,
+                "result": "Waited 250 ms",
+                "submitted": 4.305952
+              },
+              {
+                "id": "3e1b2b8b729d440db0e1f40c00b36296",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 256.203654,
+                "finish": 506.804189,
+                "result": "Waited 250 ms",
+                "submitted": 4.358115
+              }
+            ],
+            "events": [
+              {
+                "ms": 0.708627,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 1.177845,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1.584261,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1.96132,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 2.480711,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 2.851125,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 3.179254,
+                "event": "Queued",
+                "id": "8ac31a72a0494c609371decec549fcbc",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.546271,
+                "event": "Queued",
+                "id": "f02dc1c34d3a486296bb408c0b27806a",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.691444,
+                "event": "Queued",
+                "id": "2d808acb712a40c89a830a5d6b4945bf",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.768746,
+                "event": "Queued",
+                "id": "35bd8decfeaf421da1cd44c45af88952",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.818924,
+                "event": "Queued",
+                "id": "b43d0cdf96eb47728898ddac8e2536bd",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.890285,
+                "event": "Queued",
+                "id": "6465f02f76ac4bb0b9c96ec8f1393bd5",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.96553,
+                "event": "Queued",
+                "id": "08182ed6ad9d456c9973b88cbdb0b0de",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.028739,
+                "event": "Queued",
+                "id": "4d260661eb074d4b9b2752e9e8b25424",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.178093,
+                "event": "Queued",
+                "id": "6b915ec970274ecda23d1ab59f8f62a8",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.235104,
+                "event": "Queued",
+                "id": "4ea9fa83a83d425fab5a1ffb63caa55a",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.305952,
+                "event": "Queued",
+                "id": "ae5f478fabb04d0fa5f58b9470fa8544",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.358115,
+                "event": "Queued",
+                "id": "3e1b2b8b729d440db0e1f40c00b36296",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.37769,
+                "event": "Dispatch released"
+              },
+              {
+                "ms": 4.454563,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 4.487205,
+                "event": "Running",
+                "used": 0,
+                "worker": 6,
+                "id": "8ac31a72a0494c609371decec549fcbc",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.565443,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 4.599748,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "f02dc1c34d3a486296bb408c0b27806a",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.689017,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 4.710861,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "2d808acb712a40c89a830a5d6b4945bf",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.778867,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 4.802057,
+                "event": "Running",
+                "used": 0,
+                "worker": 4,
+                "id": "35bd8decfeaf421da1cd44c45af88952",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 4.899552,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 4.923604,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "b43d0cdf96eb47728898ddac8e2536bd",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 5.023664,
+                "event": "Wake",
+                "worker": 5
+              },
+              {
+                "ms": 5.055891,
+                "event": "Running",
+                "used": 0,
+                "worker": 5,
+                "id": "6465f02f76ac4bb0b9c96ec8f1393bd5",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 254.800077,
+                "event": "Completed",
+                "worker": 6,
+                "id": "8ac31a72a0494c609371decec549fcbc",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 254.901318,
+                "event": "Running",
+                "used": 0,
+                "worker": 6,
+                "id": "08182ed6ad9d456c9973b88cbdb0b0de",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.006249,
+                "event": "Completed",
+                "worker": 4,
+                "id": "35bd8decfeaf421da1cd44c45af88952",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.088181,
+                "event": "Running",
+                "used": 0,
+                "worker": 4,
+                "id": "4d260661eb074d4b9b2752e9e8b25424",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.273461,
+                "event": "Completed",
+                "worker": 5,
+                "id": "6465f02f76ac4bb0b9c96ec8f1393bd5",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.317843,
+                "event": "Running",
+                "used": 0,
+                "worker": 5,
+                "id": "6b915ec970274ecda23d1ab59f8f62a8",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.490159,
+                "event": "Completed",
+                "worker": 1,
+                "id": "f02dc1c34d3a486296bb408c0b27806a",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.582079,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "4ea9fa83a83d425fab5a1ffb63caa55a",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.884766,
+                "event": "Completed",
+                "worker": 2,
+                "id": "b43d0cdf96eb47728898ddac8e2536bd",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.941832,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "ae5f478fabb04d0fa5f58b9470fa8544",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 256.091243,
+                "event": "Completed",
+                "worker": 3,
+                "id": "2d808acb712a40c89a830a5d6b4945bf",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 256.203654,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "3e1b2b8b729d440db0e1f40c00b36296",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 505.166513,
+                "event": "Completed",
+                "worker": 6,
+                "id": "08182ed6ad9d456c9973b88cbdb0b0de",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.233878,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 505.486177,
+                "event": "Completed",
+                "worker": 4,
+                "id": "4d260661eb074d4b9b2752e9e8b25424",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.529792,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 505.607717,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 505.627935,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 505.745707,
+                "event": "Completed",
+                "worker": 1,
+                "id": "4ea9fa83a83d425fab5a1ffb63caa55a",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 505.802286,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 506.073222,
+                "event": "Completed",
+                "worker": 5,
+                "id": "6b915ec970274ecda23d1ab59f8f62a8",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.160764,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 506.226939,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 506.241407,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 506.347968,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 506.361952,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 506.462758,
+                "event": "Completed",
+                "worker": 2,
+                "id": "ae5f478fabb04d0fa5f58b9470fa8544",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.505148,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 506.568822,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 506.588614,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 506.690818,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 506.705056,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 506.804189,
+                "event": "Completed",
+                "worker": 3,
+                "id": "3e1b2b8b729d440db0e1f40c00b36296",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.850605,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 506.938367,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 506.952477,
+                "event": "Blocked",
+                "worker": 1
+              }
+            ],
+            "queue": [],
+            "running": 0
+          }
+        },
+        {
+          "workers": 6,
+          "trial": 3,
+          "elapsed_s": 0.502007817,
+          "jobs_per_s": 23.904010243728937,
+          "mean_wait_ms": 125.62467833333334,
+          "release_ms": 5.411785,
+          "trace": {
+            "used": 0,
+            "counter": 0,
+            "closed": false,
+            "stopped": false,
+            "settings": {
+              "workers": 6,
+              "capacity": 100,
+              "policy": "FCFS",
+              "budget": 4
+            },
+            "peak": 6,
+            "rejected": 0,
+            "jobs": [
+              {
+                "id": "cc12004ad8284454843373574838b6e3",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 5,
+                "start": 5.520244,
+                "finish": 255.736225,
+                "result": "Waited 250 ms",
+                "submitted": 2.930963
+              },
+              {
+                "id": "efdb5f95921c49f189817ea2e89a40d2",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 5.652496,
+                "finish": 255.859279,
+                "result": "Waited 250 ms",
+                "submitted": 3.806398
+              },
+              {
+                "id": "f184da45f55d40acae8d591cfc8ac674",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 4,
+                "start": 5.808351,
+                "finish": 256.168282,
+                "result": "Waited 250 ms",
+                "submitted": 3.906631
+              },
+              {
+                "id": "6e8a76330e8845efa6b3775248e30da9",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 6,
+                "start": 5.923605,
+                "finish": 256.073328,
+                "result": "Waited 250 ms",
+                "submitted": 3.979221
+              },
+              {
+                "id": "c509206fd1a743028267a72743903efb",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 6.214674,
+                "finish": 256.35371,
+                "result": "Waited 250 ms",
+                "submitted": 4.05076
+              },
+              {
+                "id": "ba1062d4423346e6ba2ad511341953af",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 6.36373,
+                "finish": 256.561311,
+                "result": "Waited 250 ms",
+                "submitted": 4.09062
+              },
+              {
+                "id": "4ded1b249db34394bed0e2ef749690f3",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 5,
+                "start": 255.792332,
+                "finish": 506.018116,
+                "result": "Waited 250 ms",
+                "submitted": 4.841419
+              },
+              {
+                "id": "90b2b5eb80ad4e77a310971cfeee34ee",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 2,
+                "start": 255.882363,
+                "finish": 506.108738,
+                "result": "Waited 250 ms",
+                "submitted": 5.176869
+              },
+              {
+                "id": "db8bbf95a61d4d54968d7d87b748451d",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 6,
+                "start": 256.110864,
+                "finish": 506.260837,
+                "result": "Waited 250 ms",
+                "submitted": 5.243993
+              },
+              {
+                "id": "26dff97da3154edfa8ce7847e9cb36e7",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 4,
+                "start": 256.190773,
+                "finish": 506.591326,
+                "result": "Waited 250 ms",
+                "submitted": 5.290359
+              },
+              {
+                "id": "42c27fb28525436cb3edb8c71cb853d1",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 1,
+                "start": 256.380845,
+                "finish": 506.474117,
+                "result": "Waited 250 ms",
+                "submitted": 5.353383
+              },
+              {
+                "id": "de9ae746ed054a1bafc8cc7668abfb3b",
+                "type": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "ms": 250,
+                "priority": 1,
+                "tag": "",
+                "state": "Completed",
+                "worker": 3,
+                "start": 256.597283,
+                "finish": 507.419602,
+                "result": "Waited 250 ms",
+                "submitted": 5.392945
+              }
+            ],
+            "events": [
+              {
+                "ms": 0.501791,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 0.824833,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 1.20868,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 1.637543,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 2.155913,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 2.669399,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 2.930963,
+                "event": "Queued",
+                "id": "cc12004ad8284454843373574838b6e3",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.806398,
+                "event": "Queued",
+                "id": "efdb5f95921c49f189817ea2e89a40d2",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.906631,
+                "event": "Queued",
+                "id": "f184da45f55d40acae8d591cfc8ac674",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 3.979221,
+                "event": "Queued",
+                "id": "6e8a76330e8845efa6b3775248e30da9",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.05076,
+                "event": "Queued",
+                "id": "c509206fd1a743028267a72743903efb",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.09062,
+                "event": "Queued",
+                "id": "ba1062d4423346e6ba2ad511341953af",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 4.132,
+                "event": "Wake",
+                "worker": 5
+              },
+              {
+                "ms": 4.149189,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 4.237695,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 4.24876,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 4.330742,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 4.349674,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 4.486206,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 4.501541,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 4.669813,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 4.683369,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 4.841419,
+                "event": "Queued",
+                "id": "4ded1b249db34394bed0e2ef749690f3",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 5.176869,
+                "event": "Queued",
+                "id": "90b2b5eb80ad4e77a310971cfeee34ee",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 5.243993,
+                "event": "Queued",
+                "id": "db8bbf95a61d4d54968d7d87b748451d",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 5.290359,
+                "event": "Queued",
+                "id": "26dff97da3154edfa8ce7847e9cb36e7",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 5.353383,
+                "event": "Queued",
+                "id": "42c27fb28525436cb3edb8c71cb853d1",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 5.392945,
+                "event": "Queued",
+                "id": "de9ae746ed054a1bafc8cc7668abfb3b",
+                "kind": "Wait",
+                "units": 0,
+                "order": "AB",
+                "fail": false,
+                "tag": "",
+                "duration": 250,
+                "priority": 1
+              },
+              {
+                "ms": 5.411785,
+                "event": "Dispatch released"
+              },
+              {
+                "ms": 5.48963,
+                "event": "Wake",
+                "worker": 5
+              },
+              {
+                "ms": 5.520244,
+                "event": "Running",
+                "used": 0,
+                "worker": 5,
+                "id": "cc12004ad8284454843373574838b6e3",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 5.624484,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 5.652496,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "efdb5f95921c49f189817ea2e89a40d2",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 5.77941,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 5.808351,
+                "event": "Running",
+                "used": 0,
+                "worker": 4,
+                "id": "f184da45f55d40acae8d591cfc8ac674",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 5.898041,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 5.923605,
+                "event": "Running",
+                "used": 0,
+                "worker": 6,
+                "id": "6e8a76330e8845efa6b3775248e30da9",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 6.18661,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 6.214674,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "c509206fd1a743028267a72743903efb",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 6.33485,
+                "event": "Wake",
+                "worker": 3
+              },
+              {
+                "ms": 6.36373,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "ba1062d4423346e6ba2ad511341953af",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.736225,
+                "event": "Completed",
+                "worker": 5,
+                "id": "cc12004ad8284454843373574838b6e3",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.792332,
+                "event": "Running",
+                "used": 0,
+                "worker": 5,
+                "id": "4ded1b249db34394bed0e2ef749690f3",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 255.859279,
+                "event": "Completed",
+                "worker": 2,
+                "id": "efdb5f95921c49f189817ea2e89a40d2",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 255.882363,
+                "event": "Running",
+                "used": 0,
+                "worker": 2,
+                "id": "90b2b5eb80ad4e77a310971cfeee34ee",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 256.073328,
+                "event": "Completed",
+                "worker": 6,
+                "id": "6e8a76330e8845efa6b3775248e30da9",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 256.110864,
+                "event": "Running",
+                "used": 0,
+                "worker": 6,
+                "id": "db8bbf95a61d4d54968d7d87b748451d",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 256.168282,
+                "event": "Completed",
+                "worker": 4,
+                "id": "f184da45f55d40acae8d591cfc8ac674",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 256.190773,
+                "event": "Running",
+                "used": 0,
+                "worker": 4,
+                "id": "26dff97da3154edfa8ce7847e9cb36e7",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 256.35371,
+                "event": "Completed",
+                "worker": 1,
+                "id": "c509206fd1a743028267a72743903efb",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 256.380845,
+                "event": "Running",
+                "used": 0,
+                "worker": 1,
+                "id": "42c27fb28525436cb3edb8c71cb853d1",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 256.561311,
+                "event": "Completed",
+                "worker": 3,
+                "id": "ba1062d4423346e6ba2ad511341953af",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 256.597283,
+                "event": "Running",
+                "used": 0,
+                "worker": 3,
+                "id": "de9ae746ed054a1bafc8cc7668abfb3b",
+                "tag": "",
+                "priority": 1
+              },
+              {
+                "ms": 506.018116,
+                "event": "Completed",
+                "worker": 5,
+                "id": "4ded1b249db34394bed0e2ef749690f3",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.052804,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 506.108738,
+                "event": "Completed",
+                "worker": 2,
+                "id": "90b2b5eb80ad4e77a310971cfeee34ee",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.168005,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 506.260837,
+                "event": "Completed",
+                "worker": 6,
+                "id": "db8bbf95a61d4d54968d7d87b748451d",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.319397,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 506.386985,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 506.396517,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 506.474117,
+                "event": "Completed",
+                "worker": 1,
+                "id": "42c27fb28525436cb3edb8c71cb853d1",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.496476,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 506.591326,
+                "event": "Completed",
+                "worker": 4,
+                "id": "26dff97da3154edfa8ce7847e9cb36e7",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 506.658355,
+                "event": "Blocked",
+                "worker": 4
+              },
+              {
+                "ms": 506.816422,
+                "event": "Wake",
+                "worker": 5
+              },
+              {
+                "ms": 506.827418,
+                "event": "Blocked",
+                "worker": 5
+              },
+              {
+                "ms": 507.049855,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 507.060554,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 507.171122,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 507.181894,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 507.293275,
+                "event": "Wake",
+                "worker": 1
+              },
+              {
+                "ms": 507.304242,
+                "event": "Blocked",
+                "worker": 1
+              },
+              {
+                "ms": 507.419602,
+                "event": "Completed",
+                "worker": 3,
+                "id": "de9ae746ed054a1bafc8cc7668abfb3b",
+                "used": 0,
+                "result": "Waited 250 ms"
+              },
+              {
+                "ms": 507.479984,
+                "event": "Blocked",
+                "worker": 3
+              },
+              {
+                "ms": 507.554128,
+                "event": "Wake",
+                "worker": 2
+              },
+              {
+                "ms": 507.562905,
+                "event": "Blocked",
+                "worker": 2
+              },
+              {
+                "ms": 507.641881,
+                "event": "Wake",
+                "worker": 6
+              },
+              {
+                "ms": 507.6527,
+                "event": "Blocked",
+                "worker": 6
+              },
+              {
+                "ms": 507.740271,
+                "event": "Wake",
+                "worker": 4
+              },
+              {
+                "ms": 507.760554,
+                "event": "Blocked",
+                "worker": 4
+              }
+            ],
+            "queue": [],
+            "running": 0
+          }
+        }
+      ]
+    }
+  ]
+}
