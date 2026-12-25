@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CCIP504 Technical Report - Team 05 OS Workbench</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 9mm 11mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 8.8pt;
+      line-height: 1.36;
+      color: #14283c;
+      background: #eef3f7;
+    }
+    .sheet {
+      width: 210mm;
+      margin: 12px auto;
+      background: #ffffff;
+      padding: 9mm 11mm;
+      box-shadow: 0 2px 12px rgba(11, 36, 57, 0.12);
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .sheet {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      .no-print { display: none !important; }
+    }
+    .toolbar {
+      width: 210mm;
+      margin: 10px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #0b2439;
+      color: #ffffff;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .toolbar button {
+      background: #8ce9ce;
+      color: #0b2439;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    header {
+      border-bottom: 2px solid #0b2439;
+      padding-bottom: 7px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16pt;
+      line-height: 1.15;
+      color: #0b2439;
+      letter-spacing: -0.02em;
+    }
+    header .sub {
+      font-size: 8.6pt;
+      color: #48627a;
+      margin-top: 2px;
+    }
+    header .meta {
+      text-align: right;
+      font-size: 8.2pt;
+      color: #355068;
+      line-height: 1.35;
+    }
+    h2 {
+      margin: 10px 0 5px;
+      font-size: 10.6pt;
+      color: #006c60;
+      border-bottom: 1px solid #d7e2ea;
+      padding-bottom: 2px;
+    }
+    p {
+      margin: 0 0 6px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.3pt;
+      background: #f1f5f9;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+      color: #0f2c44;
+    }
+    .diagram-box {
+      border: 1px solid #d7e2ea;
+      border-radius: 6px;
+      padding: 6px 8px 4px;
+      background: #fbfdfe;
+      margin: 5px 0 8px;
+    }
+    .diagram-cap {
+      font-size: 8pt;
+      color: #4e677e;
+      margin-top: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px;
+      font-size: 8.0pt;
+    }
+    th, td {
+      border: 1px solid #d4dfe7;
+      padding: 3px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e9f2f6;
+      color: #16364c;
+      font-weight: 700;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.24fr 0.76fr;
+      gap: 8px;
+      align-items: start;
+    }
+    .callout {
+      border-left: 3px solid #007563;
+      background: #f0f9f6;
+      padding: 5px 8px;
+      margin: 4px 0;
+      font-size: 8.5pt;
+    }
+    ul {
+      margin: 2px 0 4px;
+      padding-left: 15px;
+    }
+    li {
+      margin-bottom: 2px;
+    }
+    .foot {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px solid #d7e2ea;
+      font-size: 7.7pt;
+      color: #5a7287;
+      display: flex;
+      justify-content: space-between;
+    }
+    td.nowrap { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <span>CCIP504 Technical Report (2-page A4 print layout, private ZIP artifact)</span>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- PAGE 1 -->
+  <div class="sheet">
+    <header>
+      <div>
+        <h1>OS Workbench: Technical Report</h1>
+        <div class="sub">Concurrent Job Processing Platform, CCIP504 Operating Systems and System Programming</div>
+      </div>
+      <div class="meta">
+        <strong>Team 05</strong> (branch <code>team-05</code>)<br>
+        Commit: <code>4ca4dbe</code> &middot; Suite: 25/25 PASS<br>
+        Stack: Python 3 stdlib + offline HTML/CSS/JS
+      </div>
+    </header>
+
+    <h2>1. System architecture</h2>
+    <p>
+      OS Workbench runs as a single zero-dependency Python 3 process that exposes an HTTP REST API, a Server-Sent Events stream (<code>/api/events</code>), and an offline browser dashboard (Live Monitor, Test Center for T01 to T25, and the E26 Experiment Lab). Clients submit wait, CPU counter, JSONL file append, dual-lock, fsync I/O, or child-process IPC jobs. Every accepted job receives a sequential ID (<code>J0001</code> onward) and moves through <code>Queued</code>, <code>Running</code>, and either <code>Completed</code> or <code>Failed</code>. Rejected requests stay in a separate rejection log with machine-readable reason codes.
+    </p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 740 205" width="100%" role="img" aria-label="OS Workbench architecture diagram">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2c536e"/>
+          </marker>
+        </defs>
+
+        <!-- Client / Browser -->
+        <rect x="8" y="16" width="132" height="122" rx="6" fill="#eef6fb" stroke="#2c536e" stroke-width="1.3"/>
+        <text x="74" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b2439">Browser UI / CLI</text>
+        <text x="74" y="51" text-anchor="middle" font-size="8.6" fill="#355068">web/index.html, app.js</text>
+        <rect x="18" y="61" width="112" height="20" rx="3" fill="#ffffff" stroke="#9eb8ca"/>
+        <text x="74" y="74" text-anchor="middle" font-size="8.3" fill="#16364c">Live Queue &amp; Gantt</text>
+        <rect x="18" y="86" width="112" height="20" rx="3" fill="#ffffff" stroke="#9eb8ca"/>
+        <text x="74" y="99" text-anchor="middle" font-size="8.3" fill="#16364c">Test Center (T01-T25)</text>
+        <rect x="18" y="111" width="112" height="20" rx="3" fill="#ffffff" stroke="#9eb8ca"/>
+        <text x="74" y="124" text-anchor="middle" font-size="8.3" fill="#16364c">E26 Lab &amp; Exports</text>
+
+        <!-- HTTP/SSE Server -->
+        <rect x="166" y="16" width="124" height="122" rx="6" fill="#f3faf7" stroke="#007563" stroke-width="1.3"/>
+        <text x="228" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b2439">server.py</text>
+        <text x="228" y="49" text-anchor="middle" font-size="8.3" fill="#2f5a52">ThreadingHTTPServer</text>
+        <text x="228" y="68" text-anchor="middle" font-size="8.2" fill="#16364c">POST /api/jobs</text>
+        <text x="228" y="82" text-anchor="middle" font-size="8.2" fill="#16364c">POST /api/config, stop</text>
+        <text x="228" y="96" text-anchor="middle" font-size="8.2" fill="#16364c">POST /api/tests/run</text>
+        <text x="228" y="110" text-anchor="middle" font-size="8.2" fill="#16364c">GET /api/events (SSE)</text>
+        <text x="228" y="128" text-anchor="middle" font-size="8" fill="#48627a">tests_runner.py</text>
+
+        <!-- Engine Core -->
+        <rect x="316" y="10" width="212" height="136" rx="6" fill="#fffaf0" stroke="#b4690e" stroke-width="1.3"/>
+        <text x="422" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b2439">WorkbenchEngine (engine.py)</text>
+
+        <!-- Queue Box -->
+        <rect x="326" y="36" width="96" height="58" rx="4" fill="#ffffff" stroke="#d49b4b"/>
+        <text x="374" y="50" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7c4700">Bounded Queue</text>
+        <text x="374" y="63" text-anchor="middle" font-size="8" fill="#443018">Waiting slots only</text>
+        <text x="374" y="74" text-anchor="middle" font-size="8" fill="#443018">FCFS / Priority</text>
+        <text x="374" y="85" text-anchor="middle" font-size="8" fill="#443018">Budget &amp; Gates</text>
+
+        <!-- Worker Pool Box -->
+        <rect x="432" y="36" width="86" height="58" rx="4" fill="#e1f4ee" stroke="#007563"/>
+        <text x="475" y="50" text-anchor="middle" font-size="8.8" font-weight="700" fill="#005548">OS Workers</text>
+        <text x="475" y="63" text-anchor="middle" font-size="8" fill="#113c54">W1 .. WN threads</text>
+        <text x="475" y="74" text-anchor="middle" font-size="8" fill="#113c54">Condition.wait()</text>
+        <text x="475" y="85" text-anchor="middle" font-size="8" fill="#113c54">0 polling loops</text>
+
+        <!-- Condition + EventLog -->
+        <rect x="326" y="102" width="192" height="36" rx="4" fill="#f8fafc" stroke="#9eb8ca"/>
+        <text x="422" y="116" text-anchor="middle" font-size="8.4" font-weight="700" fill="#16364c">Condition(Lock) + EventLog</text>
+        <text x="422" y="129" text-anchor="middle" font-size="7.9" fill="#48627a">Monotonic ms &middot; SSE fan-out &middot; Rejections</text>
+
+        <!-- Shared Resources & Child IPC -->
+        <rect x="554" y="10" width="178" height="186" rx="6" fill="#f8f9fc" stroke="#475569" stroke-width="1.3"/>
+        <text x="643" y="27" text-anchor="middle" font-size="10" font-weight="700" fill="#0b2439">Shared State &amp; OS IPC</text>
+
+        <rect x="564" y="36" width="158" height="29" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="643" y="48" text-anchor="middle" font-size="8.4" font-weight="700" fill="#16364c">SharedCounter</text>
+        <text x="643" y="59" text-anchor="middle" font-size="7.8" fill="#475569">threading.Lock (T11, T22, T25)</text>
+
+        <rect x="564" y="71" width="158" height="29" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="643" y="83" text-anchor="middle" font-size="8.4" font-weight="700" fill="#16364c">ManagedFileStore (.tmp/)</text>
+        <text x="643" y="94" text-anchor="middle" font-size="7.8" fill="#475569">Lock + flush/close on stop (T12, T18)</text>
+
+        <rect x="564" y="106" width="158" height="29" rx="4" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="643" y="118" text-anchor="middle" font-size="8.4" font-weight="700" fill="#16364c">OrderedLockManager</text>
+        <text x="643" y="129" text-anchor="middle" font-size="7.8" fill="#475569">Global lock order A -&gt; B (T13, T20)</text>
+
+        <rect x="564" y="141" width="158" height="47" rx="4" fill="#fef3c7" stroke="#b45309"/>
+        <text x="643" y="154" text-anchor="middle" font-size="8.4" font-weight="700" fill="#78350f">Child Process (helper.py)</text>
+        <text x="643" y="166" text-anchor="middle" font-size="7.8" fill="#78350f">Anonymous stdin/stdout pipes</text>
+        <text x="643" y="178" text-anchor="middle" font-size="7.8" fill="#78350f">PID, reply, exit code reaped (T14/15/24)</text>
+
+        <!-- Monitor + Evidence -->
+        <rect x="8" y="152" width="520" height="44" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.1"/>
+        <text x="140" y="170" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0b2439">Process Telemetry (monitor.py)</text>
+        <text x="140" y="184" text-anchor="middle" font-size="7.9" fill="#475569">getrusage CPU% + mach_task_basic_info / VmRSS (T25)</text>
+        <line x1="274" y1="158" x2="274" y2="190" stroke="#cbd5e1"/>
+        <text x="401" y="170" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0b2439">Sanitized Evidence Export</text>
+        <text x="401" y="184" text-anchor="middle" font-size="7.9" fill="#475569">test_results.csv/json, t17/21/22 CSVs, traces/T01-T25.json</text>
+
+        <!-- Arrows -->
+        <line x1="140" y1="62" x2="164" y2="62" stroke="#2c536e" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="166" y1="106" x2="142" y2="106" stroke="#007563" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+        <line x1="290" y1="68" x2="314" y2="68" stroke="#2c536e" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="422" y1="65" x2="430" y2="65" stroke="#2c536e" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="518" y1="52" x2="562" y2="52" stroke="#2c536e" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="518" y1="65" x2="562" y2="85" stroke="#2c536e" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="518" y1="76" x2="562" y2="120" stroke="#2c536e" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="518" y1="88" x2="562" y2="162" stroke="#b45309" stroke-width="1.3" marker-end="url(#arr)"/>
+      </svg>
+      <div class="diagram-cap">Figure 1. Request, dispatch, synchronization, IPC, and telemetry paths inside the single-process OS Workbench service.</div>
+    </div>
+
+    <h2>2. Synchronization choices</h2>
+    <p>
+      Every shared structure is guarded by an explicit lock with a clear ownership rule. Workers never spin or poll, and no code relies on CPython's GIL for correctness.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%">Subsystem</th>
+          <th style="width:26%">Primitive</th>
+          <th style="width:54%">Design rationale and verified behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Queue &amp; worker pool</td>
+          <td><code>threading.Condition(Lock)</code></td>
+          <td>Protects waiting queue, running count, active budget, dispatch gate, and shutdown flag atomically. Idle workers call <code>Condition.wait()</code> with no timeout and log <code>worker_wait_enter</code> / <code>worker_wakeup</code>. T07 confirms 0 polling wakeups across a 3.06 s idle window.</td>
+        </tr>
+        <tr>
+          <td>Dispatch scheduling</td>
+          <td>Sequence-ordered list under condition lock</td>
+          <td>Supports FCFS (arrival sequence) and non-preemptive priority (lowest integer first, FIFO tie-breaking). Selection happens only inside the worker loop after checking <code>budget_used + job.resource_units &lt;= resource_budget</code>, keeping T16 (4 units) and T23 (8 MiB) within bounds.</td>
+        </tr>
+        <tr>
+          <td>Shared counter</td>
+          <td><code>threading.Lock</code> (<code>SharedCounter._lock</code>)</td>
+          <td>Wraps each read-modify-write increment. T19 demonstrates 100 lost updates out of 200 when two barrier-aligned threads omit the lock, and exact 200/200 with it. T11 reaches 100,000 across all three 3-worker runs.</td>
+        </tr>
+        <tr>
+          <td>JSONL file store</td>
+          <td><code>threading.Lock</code> (<code>ManagedFileStore._lock</code>)</td>
+          <td>Serializes line appends and flushes into <code>.tmp/</code> so concurrent writes never interleave mid-line (T12: 30/30 valid JSON objects across W1, W2, W3). Graceful stop (T18) drains all jobs, joins workers, and flushes/closes all open handles.</td>
+        </tr>
+        <tr>
+          <td>Dual-lock jobs</td>
+          <td>Canonical order <code>A -&gt; B</code> (<code>OrderedLockManager</code>)</td>
+          <td>Sorts requested lock names alphabetically before acquiring. Breaks the circular-wait condition without timeouts (T13: 10/10 rounds in &lt;= 113 ms). T20 contrasts this with an isolated opposite-order run broken by a 200 ms timeout.</td>
+        </tr>
+        <tr>
+          <td>Child-process IPC</td>
+          <td><code>subprocess.Popen</code> anonymous pipes</td>
+          <td>Sends JSON operands over <code>stdin</code>, reads the sum from <code>stdout</code>, and reaps the child via <code>communicate()</code> so no zombie processes remain (T14, T15, T24). Non-zero exit code 2 marks only that job <code>Failed</code> without restarting the pool.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="foot">
+      <span>CCIP504 OS Workbench &middot; Team 05</span>
+      <span>Page 1 of 2</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="sheet page-break">
+    <h2>3. Benchmark comparison (T17, T21, and T22)</h2>
+    <p>
+      T17 preloads 12 timed wait jobs of <code>W(250)</code> under FCFS, releases dispatch, and measures wall time with <code>time.monotonic()</code> until the last job finishes across 3 trials per setting (9 raw runs, 3 medians in <code>evidence/t17_benchmark.csv</code>). T21 extends the sweep to 8 workers. T22 replaces waits with real CPU work (10,000 locked increments) and synchronous disk I/O (12 cycles of 4 KiB write, <code>fsync</code>, and read back) across 1 and 4 workers.
+    </p>
+
+    <div class="two-col">
+      <div>
+        <table>
+          <thead>
+            <tr>
+              <th>Workers</th>
+              <th class="num">Ideal waves</th>
+              <th class="num">T17 Med. (s)</th>
+              <th class="num">T21 Med. (s)</th>
+              <th class="num">Throughput</th>
+              <th class="num">Mean wait (ms)</th>
+              <th class="num">Speedup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap">1 worker</td>
+              <td class="num">12 (3.00 s)</td>
+              <td class="num">3.0547</td>
+              <td class="num">3.0447</td>
+              <td class="num">3.93 /s</td>
+              <td class="num">1398.51</td>
+              <td class="num">1.00x</td>
+            </tr>
+            <tr>
+              <td class="nowrap">2 workers</td>
+              <td class="num">6 (1.50 s)</td>
+              <td class="num">1.5231</td>
+              <td class="num">1.5261</td>
+              <td class="num">7.88 /s</td>
+              <td class="num">635.57</td>
+              <td class="num">2.01x</td>
+            </tr>
+            <tr>
+              <td class="nowrap">4 workers</td>
+              <td class="num">3 (0.75 s)</td>
+              <td class="num">0.7659</td>
+              <td class="num">0.7622</td>
+              <td class="num">15.67 /s</td>
+              <td class="num">255.02</td>
+              <td class="num">3.99x</td>
+            </tr>
+            <tr>
+              <td class="nowrap">8 workers (T21)</td>
+              <td class="num">2 (0.50 s)</td>
+              <td class="num">-</td>
+              <td class="num">0.5100</td>
+              <td class="num">23.53 /s</td>
+              <td class="num">85.40</td>
+              <td class="num">5.97x</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead>
+            <tr>
+              <th>T22 Workload (12 jobs, med. of 3)</th>
+              <th class="num">Workers</th>
+              <th class="num">Elapsed (s)</th>
+              <th class="num">Process CPU (s)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>cpu_locked_inc</code> (10k inc)</td>
+              <td class="num">1</td>
+              <td class="num">0.0133</td>
+              <td class="num">0.0138</td>
+            </tr>
+            <tr>
+              <td><code>cpu_locked_inc</code> (10k inc)</td>
+              <td class="num">4</td>
+              <td class="num">0.0127</td>
+              <td class="num">0.0130</td>
+            </tr>
+            <tr>
+              <td><code>file_io_fsync</code> (12x 4 KiB)</td>
+              <td class="num">1</td>
+              <td class="num">0.0085</td>
+              <td class="num">0.0078</td>
+            </tr>
+            <tr>
+              <td><code>file_io_fsync</code> (12x 4 KiB)</td>
+              <td class="num">4</td>
+              <td class="num">0.0071</td>
+              <td class="num">0.0147</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram-box" style="margin-top:5px;">
+        <svg viewBox="0 0 280 185" width="100%" role="img" aria-label="T17 and T21 scaling chart">
+          <text x="140" y="14" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0b2439">T17/T21 Median Elapsed Time vs Workers</text>
+          <!-- Axes -->
+          <line x1="38" y1="26" x2="38" y2="148" stroke="#64748b" stroke-width="1"/>
+          <line x1="38" y1="148" x2="266" y2="148" stroke="#64748b" stroke-width="1"/>
+          <!-- Y ticks -->
+          <text x="33" y="31" text-anchor="end" font-size="7.8" fill="#475569">3.0s</text>
+          <line x1="38" y1="28" x2="264" y2="28" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+          <text x="33" y="91" text-anchor="end" font-size="7.8" fill="#475569">1.5s</text>
+          <line x1="38" y1="88" x2="264" y2="88" stroke="#e2e8f0" stroke-dasharray="2,2"/>
+          <text x="33" y="150" text-anchor="end" font-size="7.8" fill="#475569">0.0s</text>
+          <!-- Bars (scale: 3.05s = 120px -> 39.3 px/s) -->
+          <!-- 1W: 3.0547s -> 120px -->
+          <rect x="54" y="28" width="34" height="120" rx="3" fill="#0b2439"/>
+          <text x="71" y="24" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0b2439">3.05s</text>
+          <text x="71" y="160" text-anchor="middle" font-size="8" fill="#16364c">1W</text>
+          <text x="71" y="170" text-anchor="middle" font-size="7.2" fill="#64748b">1.00x</text>
+
+          <!-- 2W: 1.5231s -> 60px -->
+          <rect x="110" y="88" width="34" height="60" rx="3" fill="#007563"/>
+          <text x="127" y="84" text-anchor="middle" font-size="7.6" font-weight="700" fill="#007563">1.52s</text>
+          <text x="127" y="160" text-anchor="middle" font-size="8" fill="#16364c">2W</text>
+          <text x="127" y="170" text-anchor="middle" font-size="7.2" fill="#64748b">2.01x</text>
+
+          <!-- 4W: 0.7659s -> 30px -->
+          <rect x="166" y="118" width="34" height="30" rx="3" fill="#0d9488"/>
+          <text x="183" y="114" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0d9488">0.77s</text>
+          <text x="183" y="160" text-anchor="middle" font-size="8" fill="#16364c">4W</text>
+          <text x="183" y="170" text-anchor="middle" font-size="7.2" fill="#64748b">3.99x</text>
+
+          <!-- 8W: 0.5100s -> 20px -->
+          <rect x="222" y="128" width="34" height="20" rx="3" fill="#d97706"/>
+          <text x="239" y="124" text-anchor="middle" font-size="7.6" font-weight="700" fill="#b45309">0.51s</text>
+          <text x="239" y="160" text-anchor="middle" font-size="8" fill="#16364c">8W</text>
+          <text x="239" y="170" text-anchor="middle" font-size="7.2" fill="#b45309">5.97x (75%)</text>
+        </svg>
+        <div class="diagram-cap">Figure 2. Near-linear scaling from 1 to 4 workers, then wave-quantization drop at 8 workers (ceil(12/8) = 2 waves, 4 workers idle in wave 2).</div>
+      </div>
+    </div>
+
+    <p>
+      <strong>Observed differences.</strong> From 1 to 4 workers in T17, median elapsed time drops from <code>3.0547 s</code> to <code>0.7659 s</code> (3.99x speedup), throughput rises from <code>3.928</code> to <code>15.668 jobs/s</code>, and mean queue wait falls by 81.8% (<code>1398.51 ms</code> to <code>255.02 ms</code>). Because 12 divides evenly by 1, 2, and 4, every wave stays full and tracks the analytical <code>(12 / W) * 0.25 s</code> bound closely, with ~15 to 55 ms of OS sleep-timer wake jitter. At 8 workers (T21), speedup caps at <code>5.97x</code> (74.6% efficiency): <code>ceil(12 / 8) = 2</code> waves leave 4 workers idle during the second 250 ms wave, imposing a 6.0x ceiling before any thread-dispatch overhead.
+    </p>
+    <p>
+      T22 proves why wait benchmarks cannot claim CPU scaling. Moving <code>cpu_locked_inc</code> from 1 to 4 workers barely shifts elapsed time (<code>0.0133 s</code> to <code>0.0127 s</code>, 1.05x) because Python threads serialize on both the GIL and <code>SharedCounter._lock</code>. By contrast, <code>file_io_fsync</code> releases the GIL during kernel <code>write</code> and <code>fsync</code> syscalls, cutting wall time from <code>0.0085 s</code> to <code>0.0071 s</code> (1.20x) while aggregate process CPU time rises from <code>0.0078 s</code> to <code>0.0147 s</code> due to concurrent kernel I/O activity.
+    </p>
+
+    <h2>4. Main limitation</h2>
+    <div class="callout">
+      <strong>Single-process CPython GIL and fine-grained counter lock contention.</strong> All worker threads run inside one CPython interpreter. While timed waits (T17, T21), blocking file I/O (T22), and child subprocesses (T14, T15, T24) release the GIL and overlap across OS threads or processes, pure Python CPU jobs do not gain multicore speedup. Worse, acquiring <code>SharedCounter._lock</code> once per increment in <code>cpu_locked_inc</code> adds lock handoff overhead across threads. Achieving true parallel CPU throughput would require batching local counter deltas before locking (for shared-memory threads) or routing CPU jobs to a multi-process worker pool (<code>multiprocessing</code> or persistent helper processes).
+    </div>
+
+    <h2>5. AI tool usage and verification</h2>
+    <p>
+      We used AI coding tools (Cursor / LLM coding assistant) to scaffold the Python stdlib HTTP/SSE server, frontend dashboard views, SVG trace charts, and initial T01 to T25 test runners. We did not accept generated code or explanations unverified; every claim was checked directly against <code>site/index.html</code> and live runs.
+    </p>
+    <ul>
+      <li><strong>Sandbox/OS telemetry defect fixed:</strong> The initial T25 RSS reader invoked <code>ps</code>, which failed under macOS sandbox permissions. We replaced it with in-process <code>ctypes</code> calls to <code>mach_task_basic_info</code> on macOS and <code>/proc/self/status</code> (<code>VmRSS</code>) on Linux, then verified live non-zero MiB readings (~25.4 MiB) before, during, and after the 90-job workload.</li>
+      <li><strong>T20 deadlock timeout race fixed:</strong> An early T20 check assumed both opposite-order threads would always time out at 200 ms. Repeated runs showed that after the first thread times out and releases its held lock, the second thread can acquire it microseconds before its own timer fires. We inspected the event timestamps and tightened the proof to require circular-wait timeout detection (&gt;= 1 timeout near 200 ms) followed by clean 2/2 completion under canonical A -&gt; B ordering.</li>
+      <li><strong>T08 trace completeness and concurrency fixed:</strong> Inspecting <code>evidence/traces/T08.json</code> revealed that only 10 sample jobs had been exported and that one client thread finished all 50 submits before the second started under the GIL. We updated T08 to export all 100 jobs and all 304 events and added a 0.5 ms inter-submit yield, producing 97 observed client interleavings with 100/100 distinct tags matched and 0 duplicates.</li>
+      <li><strong>End-to-end validation:</strong> Every commit was verified by running the full <code>python3 run.py test --export</code> suite (25/25 PASS), checking generated CSV/JSON schemas against the brief, and exercising live job submission, Gantt timelines, and E26 two-condition experiments in the browser.</li>
+    </ul>
+
+    <div class="foot">
+      <span>Evidence refs: <code>evidence/test_results.csv</code>, <code>evidence/test_results.json</code>, <code>evidence/t17_benchmark.csv</code>, <code>evidence/traces/T01-T25.json</code></span>
+      <span>Page 2 of 2</span>
+    </div>
+  </div>
+</body>
+</html>

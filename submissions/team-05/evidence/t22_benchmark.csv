@@ -1,0 +1,17 @@
+row_type,workload,workers,trial,jobs_completed,elapsed_s,process_cpu_s
+raw,cpu_locked_inc,1,1,12,0.0209,0.0218
+raw,cpu_locked_inc,1,2,12,0.0133,0.0138
+raw,cpu_locked_inc,1,3,12,0.0127,0.0129
+raw,cpu_locked_inc,4,1,12,0.0133,0.0137
+raw,cpu_locked_inc,4,2,12,0.0127,0.013
+raw,cpu_locked_inc,4,3,12,0.0125,0.0129
+raw,file_io_fsync,1,1,12,0.0093,0.0088
+raw,file_io_fsync,1,2,12,0.0085,0.0078
+raw,file_io_fsync,1,3,12,0.0077,0.0072
+raw,file_io_fsync,4,1,12,0.0081,0.0168
+raw,file_io_fsync,4,2,12,0.0071,0.0147
+raw,file_io_fsync,4,3,12,0.0066,0.0136
+median_summary,cpu_locked_inc,1,median_of_3,12,0.0133,0.0138
+median_summary,cpu_locked_inc,4,median_of_3,12,0.0127,0.013
+median_summary,file_io_fsync,1,median_of_3,12,0.0085,0.0078
+median_summary,file_io_fsync,4,median_of_3,12,0.0071,0.0147
