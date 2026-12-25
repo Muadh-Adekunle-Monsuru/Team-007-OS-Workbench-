@@ -75,11 +75,12 @@ def job_rows(eng, ids):
 # ---------------------------------------------------------------- T01-T10
 def t01(eng, **o):
     fresh(eng)
+    start = eng.last_event()
     r = eng.submit("wait", {"ms": 250})
     eng.wait_idle()
     j = eng.jobs[r["id"]]
-    states = [e["event"] for e in eng.events if e.get("job_id") == j.id
-              and e["event"] in ("queued", "started", "completed", "failed")]
+    states = [e["event"] for e in ev(eng, start, job_id=j.id)
+              if e["event"] in ("queued", "started", "completed", "failed")]
     ordered = j.submitted <= j.started <= j.finished
     ok = states == ["queued", "started", "completed"] and ordered and j.state == "Completed"
     return dict(settings="FCFS, 1 worker, capacity 20", input="W(250)",

@@ -77,6 +77,7 @@ class Engine:
         self.capacity = 20
         self.policy = "fcfs"
         self.budget = None
+        self._job_seq = itertools.count(1)  # never reset: job IDs stay unique for the process lifetime
         self._reset_run_state()
         self.configure(workers=1, capacity=20, policy="fcfs", budget=None)
 
@@ -94,7 +95,6 @@ class Engine:
         self.dispatch_release_t = None
         self.stopping = False
         self.exiting = False
-        self._job_seq = itertools.count(1)
 
     def now_ms(self):
         return round((time.monotonic() - self.t0) * 1000, 3)

@@ -113,11 +113,11 @@ curl -X POST http://127.0.0.1:8000/api/jobs -H 'content-type: application/json' 
 
 | Workers | Elapsed (s) | Throughput (jobs/s) | Mean queue wait (ms) |
 |---|---|---|---|
-| 1 | 3.046 | 3.94 | 1394.2 |
-| 2 | 1.526 | 7.87 | 634.9 |
-| 4 | 0.764 | 15.70 | 255.0 |
+| 1 | 3.048 | 3.94 | 1397.7 |
+| 2 | 1.528 | 7.86 | 636.3 |
+| 4 | 0.762 | 15.76 | 253.8 |
 
-Two workers take 1.526 s, against the 1.5 s ideal (six waves of 250 ms). Doubling the workers halves the elapsed time because the waits overlap. This workload measures overlapping waits, not CPU speedup.
+Two workers take 1.528 s, against the 1.5 s ideal (six waves of 250 ms). Doubling the workers halves the elapsed time because the waits overlap. This workload measures overlapping waits, not CPU speedup.
 
 ## Known limitations
 
