@@ -10,8 +10,8 @@
   "events": [
     {
       "seq": 1,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 0.55,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 0.89,
       "event": "pool_started",
       "job_id": null,
       "worker_id": null,
@@ -25,8 +25,8 @@
     },
     {
       "seq": 2,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 0.625,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 0.972,
       "event": "job_queued",
       "job_id": "J0001",
       "worker_id": null,
@@ -44,8 +44,8 @@
     },
     {
       "seq": 3,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 0.68,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.05,
       "event": "job_dispatched",
       "job_id": "J0001",
       "worker_id": "W1",
@@ -54,8 +54,8 @@
         "priority": 3,
         "client_tag": "A",
         "policy": "priority",
-        "worker_tid": 2113558,
-        "queue_wait_ms": 0.069,
+        "worker_tid": 2131704,
+        "queue_wait_ms": 0.091,
         "waiting": 0,
         "running": 1,
         "resource_units": 0,
@@ -64,8 +64,8 @@
     },
     {
       "seq": 4,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 0.699,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.071,
       "event": "job_hold_enter",
       "job_id": "J0001",
       "worker_id": "W1",
@@ -75,8 +75,8 @@
     },
     {
       "seq": 5,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 1.087,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.123,
       "event": "job_queued",
       "job_id": "J0002",
       "worker_id": null,
@@ -93,8 +93,8 @@
     },
     {
       "seq": 6,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 1.131,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.159,
       "event": "job_queued",
       "job_id": "J0003",
       "worker_id": null,
@@ -111,8 +111,8 @@
     },
     {
       "seq": 7,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 1.162,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.203,
       "event": "job_queued",
       "job_id": "J0004",
       "worker_id": null,
@@ -129,8 +129,8 @@
     },
     {
       "seq": 8,
-      "timestamp": "2026-12-25T07:55:25.348Z",
-      "monotonic_ms": 1.196,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.227,
       "event": "gate_released",
       "job_id": null,
       "worker_id": null,
@@ -140,8 +140,8 @@
     },
     {
       "seq": 9,
-      "timestamp": "2026-12-25T07:55:25.349Z",
-      "monotonic_ms": 1.361,
+      "timestamp": "2026-12-25T08:05:55.461Z",
+      "monotonic_ms": 1.254,
       "event": "job_hold_release",
       "job_id": "J0001",
       "worker_id": "W1",
@@ -151,14 +151,14 @@
     },
     {
       "seq": 10,
-      "timestamp": "2026-12-25T07:55:25.391Z",
-      "monotonic_ms": 43.631,
+      "timestamp": "2026-12-25T08:05:55.507Z",
+      "monotonic_ms": 46.29,
       "event": "job_completed",
       "job_id": "J0001",
       "worker_id": "W1",
       "details": {
         "state": "Completed",
-        "exec_ms": 42.824,
+        "exec_ms": 45.038,
         "result": {
           "slept_ms": 40.0
         },
@@ -170,8 +170,8 @@
     },
     {
       "seq": 11,
-      "timestamp": "2026-12-25T07:55:25.391Z",
-      "monotonic_ms": 43.829,
+      "timestamp": "2026-12-25T08:05:55.507Z",
+      "monotonic_ms": 46.473,
       "event": "job_dispatched",
       "job_id": "J0003",
       "worker_id": "W1",
@@ -180,8 +180,8 @@
         "priority": 1,
         "client_tag": "C",
         "policy": "priority",
-        "worker_tid": 2113558,
-        "queue_wait_ms": 42.663,
+        "worker_tid": 2131704,
+        "queue_wait_ms": 45.286,
         "waiting": 2,
         "running": 1,
         "resource_units": 0,
@@ -190,14 +190,14 @@
     },
     {
       "seq": 12,
-      "timestamp": "2026-12-25T07:55:25.435Z",
-      "monotonic_ms": 87.587,
+      "timestamp": "2026-12-25T08:05:55.552Z",
+      "monotonic_ms": 91.682,
       "event": "job_completed",
       "job_id": "J0003",
       "worker_id": "W1",
       "details": {
         "state": "Completed",
-        "exec_ms": 43.702,
+        "exec_ms": 45.145,
         "result": {
           "slept_ms": 40.0
         },
@@ -209,8 +209,8 @@
     },
     {
       "seq": 13,
-      "timestamp": "2026-12-25T07:55:25.435Z",
-      "monotonic_ms": 87.759,
+      "timestamp": "2026-12-25T08:05:55.552Z",
+      "monotonic_ms": 91.799,
       "event": "job_dispatched",
       "job_id": "J0004",
       "worker_id": "W1",
@@ -219,8 +219,8 @@
         "priority": 1,
         "client_tag": "D",
         "policy": "priority",
-        "worker_tid": 2113558,
-        "queue_wait_ms": 86.561,
+        "worker_tid": 2131704,
+        "queue_wait_ms": 90.59,
         "waiting": 1,
         "running": 1,
         "resource_units": 0,
@@ -229,14 +229,14 @@
     },
     {
       "seq": 14,
-      "timestamp": "2026-12-25T07:55:25.477Z",
-      "monotonic_ms": 129.535,
+      "timestamp": "2026-12-25T08:05:55.596Z",
+      "monotonic_ms": 136.0,
       "event": "job_completed",
       "job_id": "J0004",
       "worker_id": "W1",
       "details": {
         "state": "Completed",
-        "exec_ms": 41.709,
+        "exec_ms": 44.134,
         "result": {
           "slept_ms": 40.0
         },
@@ -248,8 +248,8 @@
     },
     {
       "seq": 15,
-      "timestamp": "2026-12-25T07:55:25.477Z",
-      "monotonic_ms": 129.662,
+      "timestamp": "2026-12-25T08:05:55.596Z",
+      "monotonic_ms": 136.095,
       "event": "job_dispatched",
       "job_id": "J0002",
       "worker_id": "W1",
@@ -258,8 +258,8 @@
         "priority": 2,
         "client_tag": "B",
         "policy": "priority",
-        "worker_tid": 2113558,
-        "queue_wait_ms": 128.585,
+        "worker_tid": 2131704,
+        "queue_wait_ms": 134.97,
         "waiting": 0,
         "running": 1,
         "resource_units": 0,
@@ -268,14 +268,14 @@
     },
     {
       "seq": 16,
-      "timestamp": "2026-12-25T07:55:25.520Z",
-      "monotonic_ms": 172.302,
+      "timestamp": "2026-12-25T08:05:55.638Z",
+      "monotonic_ms": 178.07,
       "event": "job_completed",
       "job_id": "J0002",
       "worker_id": "W1",
       "details": {
         "state": "Completed",
-        "exec_ms": 42.517,
+        "exec_ms": 41.83,
         "result": {
           "slept_ms": 40.0
         },
@@ -287,13 +287,13 @@
     },
     {
       "seq": 17,
-      "timestamp": "2026-12-25T07:55:25.520Z",
-      "monotonic_ms": 172.477,
+      "timestamp": "2026-12-25T08:05:55.638Z",
+      "monotonic_ms": 178.205,
       "event": "worker_wait_enter",
       "job_id": null,
       "worker_id": "W1",
       "details": {
-        "tid": 2113558,
+        "tid": 2131704,
         "mechanism": "threading.Condition.wait() (blocking, no timeout)",
         "waiting_jobs": 0,
         "budget_used": 0

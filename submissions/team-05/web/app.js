@@ -667,6 +667,22 @@
         </div>`);
     }
 
+    if (r.test_id === "T08" && td.client_counts) {
+      const c1 = td.client_counts.C1 ?? 0;
+      const c2 = td.client_counts.C2 ?? 0;
+      const missing = (td.missing_tags || []).length;
+      const dupes = (td.duplicate_job_ids || []).length;
+      blocks.push(`
+        <div class="visual-box">
+          <h4>Concurrent 2-Client Submission Into Engine Queue (100 Distinct Tags)</h4>
+          <div class="stepper">
+            <div class="step-node wait"><div class="step-title">Client C1 &amp; C2 Submitters</div><div class="step-detail">C1=${esc(c1)}/50 · C2=${esc(c2)}/50 · interleavings=${esc(td.client_interleavings ?? 0)}</div></div>
+            <div class="step-node run"><div class="step-title">Engine Pool Execution</div><div class="step-detail">${esc(jobs.length)} jobs queued &amp; completed on engine worker(s)</div></div>
+            <div class="step-node ok"><div class="step-title">Tag Integrity Check</div><div class="step-detail">${esc(td.completed_distinct_tags)}/100 matched · missing=${esc(missing)} · duplicates=${esc(dupes)}</div></div>
+          </div>
+        </div>`);
+    }
+
     if (r.test_id === "T19" && td.unlocked_final !== undefined) {
       const exp = (td.iterations_per_thread || 100) * 2;
       const uPct = Math.round((td.unlocked_final / exp) * 100);

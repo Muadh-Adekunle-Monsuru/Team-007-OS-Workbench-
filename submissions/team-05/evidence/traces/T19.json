@@ -6,8 +6,8 @@
   "locked_final": 200,
   "events": [
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.568,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.32,
       "event": "unlocked_read",
       "details": {
         "thread": "T2",
@@ -16,8 +16,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.648,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.353,
       "event": "unlocked_read",
       "details": {
         "thread": "T1",
@@ -26,8 +26,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.673,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.363,
       "event": "unlocked_write",
       "details": {
         "thread": "T1",
@@ -36,8 +36,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.718,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.377,
       "event": "unlocked_write",
       "details": {
         "thread": "T2",
@@ -46,8 +46,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.807,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.4,
       "event": "unlocked_read",
       "details": {
         "thread": "T1",
@@ -56,8 +56,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.868,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.416,
       "event": "unlocked_read",
       "details": {
         "thread": "T2",
@@ -66,8 +66,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.895,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.424,
       "event": "unlocked_write",
       "details": {
         "thread": "T2",
@@ -76,8 +76,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 0.94,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.447,
       "event": "unlocked_write",
       "details": {
         "thread": "T1",
@@ -86,8 +86,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 1.027,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.478,
       "event": "unlocked_read",
       "details": {
         "thread": "T2",
@@ -96,8 +96,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.474Z",
-      "monotonic_ms": 1.09,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.555,
       "event": "unlocked_read",
       "details": {
         "thread": "T1",
@@ -106,8 +106,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.475Z",
-      "monotonic_ms": 1.115,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.583,
       "event": "unlocked_write",
       "details": {
         "thread": "T1",
@@ -116,8 +116,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.475Z",
-      "monotonic_ms": 1.16,
+      "timestamp": "2026-12-25T08:06:13.526Z",
+      "monotonic_ms": 0.65,
       "event": "unlocked_write",
       "details": {
         "thread": "T2",
@@ -126,8 +126,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.483Z",
-      "monotonic_ms": 9.445,
+      "timestamp": "2026-12-25T08:06:13.531Z",
+      "monotonic_ms": 5.247,
       "event": "unlocked_complete",
       "details": {
         "final": 100,
@@ -136,8 +136,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.483Z",
-      "monotonic_ms": 9.596,
+      "timestamp": "2026-12-25T08:06:13.531Z",
+      "monotonic_ms": 5.4,
       "event": "locked_increment",
       "details": {
         "thread": "T1",
@@ -147,8 +147,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.483Z",
-      "monotonic_ms": 9.603,
+      "timestamp": "2026-12-25T08:06:13.531Z",
+      "monotonic_ms": 5.408,
       "event": "locked_increment",
       "details": {
         "thread": "T1",
@@ -158,8 +158,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.483Z",
-      "monotonic_ms": 9.696,
+      "timestamp": "2026-12-25T08:06:13.531Z",
+      "monotonic_ms": 5.489,
       "event": "locked_increment",
       "details": {
         "thread": "T2",
@@ -169,8 +169,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.483Z",
-      "monotonic_ms": 9.703,
+      "timestamp": "2026-12-25T08:06:13.531Z",
+      "monotonic_ms": 5.495,
       "event": "locked_increment",
       "details": {
         "thread": "T2",
@@ -180,8 +180,8 @@
       }
     },
     {
-      "timestamp": "2026-12-25T07:55:43.483Z",
-      "monotonic_ms": 9.753,
+      "timestamp": "2026-12-25T08:06:13.531Z",
+      "monotonic_ms": 5.544,
       "event": "locked_complete",
       "details": {
         "final": 200,

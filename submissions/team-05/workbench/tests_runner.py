@@ -720,7 +720,9 @@ class TestCenter:
         tags_lock = threading.Lock()
         errors: List[str] = []
 
-        def client_worker(prefix: str) -> None:
+        # Two concurrent client producer threads submitting into self.engine's bounded queue.
+        # All 100 jobs are queued and executed by self.engine's worker pool (not by these client threads).
+        def client_submitter(prefix: str) -> None:
             start_barrier.wait()
             for idx in range(1, 51):
                 tag = f"{prefix}-{idx:03d}"
@@ -730,9 +732,11 @@ class TestCenter:
                         expected_tags.append(tag)
                     else:
                         errors.append(f"{tag}:{payload.get('reason')}")
+                # Brief yield so C1 and C2 genuinely interleave concurrent submissions on macOS/Linux.
+                time.sleep(0.0005)
 
-        t1 = threading.Thread(target=client_worker, args=("C1",))
-        t2 = threading.Thread(target=client_worker, args=("C2",))
+        t1 = threading.Thread(target=client_submitter, args=("C1",), name="t08-client-C1")
+        t2 = threading.Thread(target=client_submitter, args=("C2",), name="t08-client-C2")
         t1.start()
         t2.start()
         t1.join(timeout=10.0)
@@ -747,23 +751,45 @@ class TestCenter:
             if e["event"] == "job_completed" and e["job_id"]:
                 exec_counts[e["job_id"]] = exec_counts.get(e["job_id"], 0) + 1
 
+        c1_completed = sum(1 for t in completed_tags if t.startswith("C1-"))
+        c2_completed = sum(1 for t in completed_tags if t.startswith("C2-"))
+        missing_tags = sorted(set(expected_tags) - set(completed_tags))
+        duplicate_job_ids = sorted(jid for jid, cnt in exec_counts.items() if cnt != 1)
+        arrival_prefixes = [j.client_tag.split("-")[0] for j in jobs if j.client_tag]
+        interleavings = sum(
+            1 for prev, curr in zip(arrival_prefixes, arrival_prefixes[1:]) if prev != curr
+        )
+
         passed = (
             not errors
+            and len(jobs) == 100
             and len(expected_tags) == 100
             and len(completed_tags) == 100
             and len(set(completed_tags)) == 100
             and set(completed_tags) == set(expected_tags)
+            and not missing_tags
+            and not duplicate_job_ids
             and all(c == 1 for c in exec_counts.values())
         )
         trace_ref = self._save_trace(
             "T08",
             {
                 "test_id": "T08",
+                "settings": cfg.to_dict(),
                 "submitted_tags": len(expected_tags),
                 "completed_distinct_tags": len(set(completed_tags)),
-                "sample_jobs": [j.to_dict() for j in jobs[:10]],
+                "client_counts": {"C1": c1_completed, "C2": c2_completed},
+                "client_interleavings": interleavings,
+                "missing_tags": missing_tags,
+                "duplicate_job_ids": duplicate_job_ids,
+                "execution_counts_summary": {
+                    "total_jobs_completed": len(exec_counts),
+                    "min_executions_per_job": min(exec_counts.values(), default=0),
+                    "max_executions_per_job": max(exec_counts.values(), default=0),
+                },
+                "jobs": [j.to_dict() for j in jobs],
                 "events_count": len(events),
-                "events_tail": events[-20:],
+                "events": events,
             },
         )
         return TestCaseResult(
@@ -773,12 +799,22 @@ class TestCenter:
             settings=cfg.to_dict(),
             input_summary="2 concurrent clients x 50 tagged W(10) jobs (100 slots)",
             expected="100 distinct client tags match 100 completions; 0 lost, 0 executed twice.",
-            observed=f"Matched {len(set(completed_tags))}/100 distinct tags; errors={len(errors)}; max_executions_per_job={max(exec_counts.values(), default=0)}",
+            observed=(
+                f"Matched {len(set(completed_tags))}/100 distinct tags "
+                f"(C1={c1_completed}, C2={c2_completed}, interleavings={interleavings}); "
+                f"errors={len(errors)}; max_executions_per_job={max(exec_counts.values(), default=0)}"
+            ),
             passed=passed,
             duration_ms=0.0,
             trace_ref=trace_ref,
             timestamp=utc_now_iso(),
-            metrics={"matched_tags": len(set(completed_tags)), "errors": len(errors)},
+            metrics={
+                "matched_tags": len(set(completed_tags)),
+                "c1_completed": c1_completed,
+                "c2_completed": c2_completed,
+                "client_interleavings": interleavings,
+                "errors": len(errors),
+            },
             trace_excerpt=events[-10:],
         )
 
