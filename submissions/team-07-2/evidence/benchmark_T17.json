@@ -1,0 +1,88 @@
+{
+  "raw_runs": [
+    {
+      "workers": 1,
+      "run": 1,
+      "elapsed_s": 3.0283516999334097,
+      "throughput": 3.962551641628635,
+      "mean_wait_ms": 1383.5993499378674
+    },
+    {
+      "workers": 1,
+      "run": 2,
+      "elapsed_s": 3.034911200054921,
+      "throughput": 3.9539871874283645,
+      "mean_wait_ms": 1384.271250067589
+    },
+    {
+      "workers": 1,
+      "run": 3,
+      "elapsed_s": 3.0288236000342295,
+      "throughput": 3.9619342638060484,
+      "mean_wait_ms": 1384.3041250074748
+    },
+    {
+      "workers": 2,
+      "run": 1,
+      "elapsed_s": 1.5160951999714598,
+      "throughput": 7.915070241120675,
+      "mean_wait_ms": 631.1755499918945
+    },
+    {
+      "workers": 2,
+      "run": 2,
+      "elapsed_s": 1.516008000005968,
+      "throughput": 7.915525511707564,
+      "mean_wait_ms": 630.83380003809
+    },
+    {
+      "workers": 2,
+      "run": 3,
+      "elapsed_s": 1.5158935999497771,
+      "throughput": 7.91612287326602,
+      "mean_wait_ms": 630.6324083028206
+    },
+    {
+      "workers": 4,
+      "run": 1,
+      "elapsed_s": 0.7796640999149531,
+      "throughput": 15.39124348717477,
+      "mean_wait_ms": 253.75519163208082
+    },
+    {
+      "workers": 4,
+      "run": 2,
+      "elapsed_s": 0.7783368999371305,
+      "throughput": 15.417488238023008,
+      "mean_wait_ms": 253.33877495722845
+    },
+    {
+      "workers": 4,
+      "run": 3,
+      "elapsed_s": 0.7579673000145704,
+      "throughput": 15.831817546442077,
+      "mean_wait_ms": 252.72443336628686
+    }
+  ],
+  "summary": [
+    {
+      "workers": 1,
+      "median_elapsed_s": 3.0288236000342295,
+      "median_throughput": 3.9619342638060484,
+      "median_wait_ms": 1384.271250067589
+    },
+    {
+      "workers": 2,
+      "median_elapsed_s": 1.516008000005968,
+      "median_throughput": 7.915525511707564,
+      "median_wait_ms": 630.83380003809
+    },
+    {
+      "workers": 4,
+      "median_elapsed_s": 0.7783368999371305,
+      "median_throughput": 15.417488238023008,
+      "median_wait_ms": 253.33877495722845
+    }
+  ],
+  "note": "waits overlap; cannot establish CPU speedup"
+}
