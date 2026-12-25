@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS Workbench</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="container bar">
+  <h1><i class="logo" aria-hidden="true"></i>OS Workbench</h1>
+  <nav><button class="selected" id="liveTab">Live dashboard</button><button id="testsTab">Test Center</button></nav>
+  <span id="status" role="status">Connecting</span>
+  <span id="legacy" hidden>Older server · Restart to enable Stop &amp; reset</span>
+  <button id="cancelRun" hidden title="Cancel unfinished jobs and tests, then start a clean pool">Stop &amp; reset</button>
+</div></header>
+<main class="container">
+<section id="live">
+  <div class="heading">
+    <div><h2>Worker pool</h2></div>
+    <div class="buttons"><button id="manual" class="primary" hidden>Step mode</button><button id="pause">Pause dispatch</button><button id="stop" class="danger">Graceful stop</button></div>
+  </div>
+  <form id="reset" class="panel controls">
+    <fieldset id="options">
+      <div class="choice">
+        <h4>Scheduling policy</h4>
+        <div class="policies">
+          <label><input name="policy" type="radio" value="FCFS" checked><span>FCFS</span></label>
+          <label><input name="policy" type="radio" value="Priority"><span>Priority</span></label>
+        </div>
+      </div>
+      <label>Workers<input name="workers" type="number" min="1" max="32" value="3" required></label>
+      <label>Waiting slots<input name="capacity" type="number" min="1" max="1000" value="20" required></label>
+      <label>Budget<input name="budget" type="number" min="1" max="1024" value="8" required></label>
+      <button id="configure">Start fresh run</button>
+    </fieldset>
+    <div class="line"><span id="rule"></span><a id="previous" hidden download="previous-run.json">Export previous run ↓</a></div>
+  </form>
+  <div class="layout">
+    <div class="panel" id="submission">
+      <form id="demoForm">
+        <div class="line"><h3>Demo priorities</h3><button type="reset">Defaults</button></div>
+        <div id="demoGrid" class="priorities"></div>
+        <button id="demo">Run 6 requests together</button>
+        <div class="hint" id="demoHint"></div>
+      </form>
+      <form id="submitJob">
+      <h3>Submit jobs</h3>
+      <div class="jobType"><label>Job type<select name="kind" id="kind"><option value="wait">Timed wait</option><option value="cpu">CPU counter</option><option value="file">File append</option><option value="child">Child process</option></select></label>
+      <label>Jobs<input name="count" id="count" type="number" value="1" min="1" max="1000" required></label></div>
+      <div id="wait"><label>Duration (ms)<input id="duration" name="ms" type="number" value="5000" required></label>
+      <div class="hint" id="durationHint"></div></div>
+      <label id="cpu" hidden>Increments<input name="steps" type="number" value="10000" required></label>
+      <div id="child" hidden><div class="pair"><label>Operand A<input name="a" type="number" value="7" required></label><label>Operand B<input name="b" type="number" value="5" required></label></div>
+      <label class="check"><input name="fail" type="checkbox"> Force exit code 2</label></div>
+      <div class="pair"><label><span id="priorityLabel">Priority</span><input name="priority" id="priority" value="1" required></label><label>Budget units<input name="units" type="number" value="0" required></label></div>
+      <div id="priorityGrid" class="priorities" hidden></div>
+      <div class="hint" id="priorityHint"></div>
+      <label>Job tag<input name="tag" maxlength="58" placeholder="Optional"></label>
+      <button class="primary" id="submit">Submit job</button>
+      </form>
+    </div>
+    <div class="panel" id="monitor">
+      <div class="line"><h3>Live activity</h3><span class="meta" id="settings"></span></div>
+      <div id="metrics"></div>
+      <div id="counterProof" hidden></div>
+      <div id="steps" hidden>
+        <div class="buttons">
+          <button id="next">Start one</button>
+          <button id="fill" class="primary">Fill workers</button>
+          <button id="free">Run freely</button>
+        </div>
+        <div class="hint" id="stepHelp"></div>
+      </div>
+      <div class="line"><h4>Waiting queue</h4><span id="capacity" class="meta"></span></div>
+      <div id="slots"></div><div id="queued"></div>
+      <div class="line"><h4>Worker threads</h4><span id="budget" class="meta"></span></div>
+      <div id="workers"></div>
+      <div id="dispatchPanel">
+        <div class="line"><h4>Dispatch order</h4><span class="meta" id="orderInfo"></span></div>
+        <div id="order"></div>
+      </div>
+      <div id="timing" class="meta"></div>
+    </div>
+  </div>
+  <div id="timeline" class="panel below" hidden>
+    <div class="line"><h3>Worker timeline</h3><span id="window" class="meta"></span></div>
+    <div id="lanes"></div>
+    <div id="scale" class="meta"></div>
+  </div>
+  <div class="panel below">
+    <div class="line"><div class="switch"><button class="selected" data-view="jobs">Job history</button><button data-view="dispatch">Dispatch trace</button><button data-view="events">Event log</button><button data-view="rejections">Rejections</button></div><a href="/trace" download>Export run ↓</a></div>
+    <div id="historyCounter" hidden></div>
+    <div id="records" class="scroll"></div>
+  </div>
+</section>
+<section id="tests" hidden>
+  <div class="heading"><div><small>VERIFICATION</small><h2>Test Center</h2></div><div class="buttons"><a href="/export" download>Export all JSON ↓</a><button id="all" class="primary">Run all 25</button></div></div>
+  <div class="line panel progress"><strong id="summary"></strong><span id="running"></span><button id="watch">View live dashboard</button></div>
+  <p>Each test starts a fresh pool. Export manual runs before testing. Results stay available for this server session.</p>
+  <div class="testLayout">
+    <aside class="panel" id="cases"></aside>
+    <div class="panel" id="detail">
+      <div class="line"><h3 id="title"></h3><button class="primary" id="single">Run case</button></div>
+      <h4>Input</h4><p id="input"></p><h4>Expected</h4><p id="expected"></p>
+      <div class="line"><h4>Observed</h4><select aria-label="Attempt" id="attempt"></select></div>
+      <div id="observed"></div>
+    </div>
+  </div>
+</section>
+<div id="notice" role="alert" hidden></div>
+</main>
+</body></html>
