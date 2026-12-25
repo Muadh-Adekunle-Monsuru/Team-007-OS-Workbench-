@@ -93,6 +93,7 @@ curl -X POST http://127.0.0.1:8000/api/jobs -H 'content-type: application/json' 
 - **Queue capacity** counts waiting jobs only. A full queue rejects the job with a `queue full` reason. Rejections are recorded separately from jobs.
 - **Shared counter:** `RES.counter_lock` makes each `counter += 1` atomic (T11).
 - **Shared file:** `RES.file_lock` gives each append exclusive access, and the whole line is written and flushed together (T12).
+- **Race experiment (T19):** two jobs run on two different workers, and a barrier forces them through each of the 100 rounds together. Unlocked, both read the same old value, so one update is lost per round (final 100). Locked, the same barrier schedule is used and only the lock is added (final 200). The test also checks that two distinct, overlapping workers ran in both versions.
 - **Deadlock avoidance:** named locks are always acquired in `GLOBAL_ORDER = ["A", "B"]` (T13). T20 shows the opposite order deadlocking, being broken by a 200 ms timeout, and both jobs then finishing in the global order.
 - **IPC:** each child job uses anonymous pipes (`subprocess.Popen` with stdin/stdout). `communicate()` writes the request, reads the reply and reaps the child, so the exit status is always collected (T14, T15, T24).
 - **Budget:** a job takes its `units` when dispatched and returns them when it finishes. A job bigger than the whole budget is rejected as impossible. A job that doesn't fit yet waits at the head of the queue (T16, T23).
@@ -113,11 +114,11 @@ curl -X POST http://127.0.0.1:8000/api/jobs -H 'content-type: application/json' 
 
 | Workers | Elapsed (s) | Throughput (jobs/s) | Mean queue wait (ms) |
 |---|---|---|---|
-| 1 | 3.048 | 3.94 | 1397.7 |
-| 2 | 1.528 | 7.86 | 636.3 |
-| 4 | 0.762 | 15.76 | 253.8 |
+| 1 | 3.044 | 3.94 | 1396.2 |
+| 2 | 1.525 | 7.87 | 635.3 |
+| 4 | 0.763 | 15.73 | 253.8 |
 
-Two workers take 1.528 s, against the 1.5 s ideal (six waves of 250 ms). Doubling the workers halves the elapsed time because the waits overlap. This workload measures overlapping waits, not CPU speedup.
+Two workers take 1.525 s, against the 1.5 s ideal (six waves of 250 ms). Doubling the workers halves the elapsed time because the waits overlap. This workload measures overlapping waits, not CPU speedup.
 
 ## Known limitations
 

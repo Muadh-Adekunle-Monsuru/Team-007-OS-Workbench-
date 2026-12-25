@@ -213,18 +213,26 @@ def h_child(job, eng):
 
 # ---------------------------------------------------------------- experiment jobs
 def h_race(job, eng):
-    """T19: increment a context counter; unlocked mode forces lost updates with a barrier."""
+    """T19: two jobs on two workers increment one counter in lock-step rounds.
+
+    Both modes use the same barrier schedule, so the lock is the only difference:
+    unlocked, both threads read the same old value and one update is lost each round;
+    locked, the read-modify-write is atomic and both updates survive.
+    """
     ctx = RES.contexts[job.params["ctx"]]
+    eng.log("race_thread", job_id=job.id, worker=job.worker, locked=ctx["locked"])
     for _ in range(job.params.get("n", 100)):
+        ctx["barrier"].wait()           # both threads start the round together
         if ctx["locked"]:
             with ctx["lock"]:
-                ctx["value"] += 1
+                old = ctx["value"]
+                ctx["value"] = old + 1
         else:
             old = ctx["value"]          # read
             ctx["barrier"].wait()       # both threads have now read the same old value
             ctx["value"] = old + 1      # write: one update is lost
-            ctx["barrier"].wait()
-    return {"done": job.params.get("n", 100)}
+        ctx["barrier"].wait()           # round complete
+    return {"done": job.params.get("n", 100), "worker": job.worker}
 
 
 def h_deadlock(job, eng):

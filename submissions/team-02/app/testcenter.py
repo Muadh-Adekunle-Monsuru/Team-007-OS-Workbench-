@@ -309,7 +309,7 @@ def t12(eng, **o):
 def t13(eng, rounds=10, **o):
     fresh(eng, workers=3, capacity=100)
     start = eng.last_event()
-    times, all_ok = [], True
+    times, all_ok, concurrent = [], True, 0
     for _ in range(int(rounds)):
         eng.hold_dispatch()
         a = eng.submit("locks", {"order": ["A", "B"], "hold_ms": 50})["id"]
@@ -318,14 +318,17 @@ def t13(eng, rounds=10, **o):
         finished = eng.wait_idle(5)
         dt = time.monotonic() - t
         times.append(round(dt, 3))
-        all_ok &= finished and dt < 5 and eng.jobs[a].state == eng.jobs[b].state == "Completed"
+        ja, jb = eng.jobs[a], eng.jobs[b]
+        all_ok &= finished and dt < 5 and ja.state == jb.state == "Completed"
+        concurrent += ja.worker != jb.worker and overlaps([(ja.started, ja.finished), (jb.started, jb.finished)])
     reqs = ev(eng, start, "lock_request")
     orders = {tuple(e["acquire_order"]) for e in reqs}
-    ok = all_ok and orders == {("A", "B")}
+    ok = all_ok and orders == {("A", "B")} and concurrent == int(rounds)
     return dict(settings="FCFS, 3 workers, capacity 100",
                 input=f"{rounds} rounds: job1 requests A->B, job2 requests B->A, hold 50 ms",
                 expected="Both finish every round within 5 s; locks always taken in global order A->B",
-                observed=f"round times (s) {times}; actual acquire orders {sorted(orders)}; "
+                observed=f"round times (s) {times}; rounds with both jobs on different, overlapping "
+                         f"workers {concurrent}/{rounds}; actual acquire orders {sorted(orders)}; "
                          f"acquire/release events {len(ev(eng, start, 'lock_acquire'))}/"
                          f"{len(ev(eng, start, 'lock_release'))}", passed=ok)
 
@@ -478,23 +481,29 @@ def t18(eng, **o):
 
 # ---------------------------------------------------------------- T19-T25
 def t19(eng, n=100, **o):
-    out = {}
+    out, workers, overlap = {}, {}, {}
     for locked in (False, True):
         fresh(eng, workers=2, capacity=20)
         ctx = f"race-{'locked' if locked else 'unlocked'}"
         RES.contexts[ctx] = {"value": 0, "locked": locked, "lock": threading.Lock(),
                              "barrier": threading.Barrier(2, timeout=5)}
-        for _ in range(2):
-            eng.submit("race", {"ctx": ctx, "n": int(n)})
+        ids = [eng.submit("race", {"ctx": ctx, "n": int(n)})["id"] for _ in range(2)]
         eng.wait_idle()
+        js = [eng.jobs[i] for i in ids]
         out[locked] = RES.contexts[ctx]["value"]
+        workers[locked] = sorted({j.worker for j in js})
+        overlap[locked] = overlaps([(j.started, j.finished) for j in js]) \
+            and all(j.state == "Completed" for j in js)
     target = 2 * int(n)
-    ok = out[False] < target and out[True] == target
-    return dict(settings="2 workers; barrier forces both threads to read the same old value",
-                input=f"2 jobs x {n} increments, unlocked then locked",
-                expected=f"Unlocked run loses updates (< {target}); locked run reaches {target}",
-                observed=f"unlocked final {out[False]} (lost {target - out[False]}); locked final {out[True]}",
-                passed=ok)
+    ok = out[False] < target and out[True] == target \
+        and all(len(w) == 2 for w in workers.values()) and all(overlap.values())
+    return dict(settings="2 workers; same barrier schedule in both runs, only the lock differs",
+                input=f"2 jobs x {n} increments on 2 workers, unlocked then locked",
+                expected=f"Both runs use 2 distinct overlapping worker threads; unlocked loses "
+                         f"updates (< {target}); locked reaches {target}",
+                observed=f"unlocked final {out[False]} (lost {target - out[False]}), workers "
+                         f"{workers[False]}, overlapped {overlap[False]}; locked final {out[True]}, "
+                         f"workers {workers[True]}, overlapped {overlap[True]}", passed=ok)
 
 
 def t20(eng, timeout_ms=200, **o):
