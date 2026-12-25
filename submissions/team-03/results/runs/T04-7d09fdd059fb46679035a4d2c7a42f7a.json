@@ -1,0 +1,53 @@
+{
+ "test_id": "T04",
+ "execution_id": "T04-7d09fdd059fb46679035a4d2c7a42f7a",
+ "title": "Six jobs on one worker",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "count": 6,
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 300
+   }
+  }
+ },
+ "expected": "All finish. Peak running is 1 and no intervals overlap.",
+ "observed": {
+  "completed": 6,
+  "peak_running": 1,
+  "peak_overlap_from_timestamps": 1,
+  "elapsed_ms": 1802,
+  "worker_of_each_job": {
+   "T04-J1": "W1",
+   "T04-J2": "W1",
+   "T04-J3": "W1",
+   "T04-J4": "W1",
+   "T04-J5": "W1",
+   "T04-J6": "W1"
+  }
+ },
+ "checks": [
+  {
+   "check": "all six completed",
+   "ok": true
+  },
+  {
+   "check": "peak running count is 1",
+   "ok": true
+  },
+  {
+   "check": "timestamps agree: at most 1 at once",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T04-7d09fdd059fb46679035a4d2c7a42f7a.jsonl#L1-L31",
+ "started": "2026-12-25T09:17:07.133+00:00",
+ "duration_s": 1.8,
+ "tables": {}
+}

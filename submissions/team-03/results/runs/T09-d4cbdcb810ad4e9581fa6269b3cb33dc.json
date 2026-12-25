@@ -1,0 +1,57 @@
+{
+ "test_id": "T09",
+ "execution_id": "T09-d4cbdcb810ad4e9581fa6269b3cb33dc",
+ "title": "FCFS order",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "dispatch_held": true,
+  "jobs": [
+   [
+    "A",
+    3
+   ],
+   [
+    "B",
+    1
+   ],
+   [
+    "C",
+    2
+   ]
+  ],
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  }
+ },
+ "expected": "Start order is A, B, C although priorities are 3, 1, 2.",
+ "observed": {
+  "start_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "priorities": {
+   "A": 3,
+   "B": 1,
+   "C": 2
+  }
+ },
+ "checks": [
+  {
+   "check": "started A, B, C",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T09-d4cbdcb810ad4e9581fa6269b3cb33dc.jsonl#L1-L21",
+ "started": "2026-12-25T09:17:13.991+00:00",
+ "duration_s": 0.3,
+ "tables": {}
+}

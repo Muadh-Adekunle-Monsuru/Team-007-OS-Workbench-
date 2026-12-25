@@ -1,0 +1,40 @@
+{
+ "test_id": "T14",
+ "execution_id": "T14-218b6c7af67b4663a42175e0fce25f31",
+ "title": "Child process over a pipe",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "a": 7,
+  "b": 5
+ },
+ "expected": "Parent and child PIDs differ, reply is 12, exit code is 0.",
+ "observed": {
+  "parent_pid": 68626,
+  "child_pid": 68674,
+  "exit_code": 0,
+  "reply": 12
+ },
+ "checks": [
+  {
+   "check": "parent and child PIDs differ",
+   "ok": true
+  },
+  {
+   "check": "reply is 12",
+   "ok": true
+  },
+  {
+   "check": "exit code 0 was collected",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T14-218b6c7af67b4663a42175e0fce25f31.jsonl#L1-L24",
+ "started": "2026-12-25T09:17:15.780+00:00",
+ "duration_s": 0.02,
+ "tables": {}
+}

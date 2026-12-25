@@ -1,0 +1,74 @@
+{
+ "test_id": "T18",
+ "execution_id": "T18-8619d247e6ea493098c4f091ff5c5cd6",
+ "title": "Graceful shutdown",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "hold": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  },
+  "queue": [
+   {
+    "type": "wait",
+    "params": {
+     "ms": 100
+    }
+   },
+   {
+    "type": "wait",
+    "params": {
+     "ms": 100
+    }
+   }
+  ],
+  "after_stop": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  }
+ },
+ "expected": "The late job is rejected, three accepted jobs drain, workers join, files close, final waiting and running are 0.",
+ "observed": {
+  "rejection": "service is shutting down",
+  "completed": [
+   "T18-J1",
+   "T18-J2",
+   "T18-J3"
+  ],
+  "waiting": 0,
+  "running": 0,
+  "workers_alive": 0,
+  "files_closed": true
+ },
+ "checks": [
+  {
+   "check": "the late job was rejected",
+   "ok": true
+  },
+  {
+   "check": "all three accepted jobs completed",
+   "ok": true
+  },
+  {
+   "check": "workers joined and files closed",
+   "ok": true
+  },
+  {
+   "check": "final log shows 0 waiting, 0 running",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T18-8619d247e6ea493098c4f091ff5c5cd6.jsonl#L1-L24",
+ "started": "2026-12-25T09:17:31.849+00:00",
+ "duration_s": 0.3,
+ "tables": {}
+}

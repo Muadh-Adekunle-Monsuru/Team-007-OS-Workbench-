@@ -1,0 +1,24 @@
+{"n": 1, "t_ms": 26082.262, "wall": "2026-12-25T09:17:31.849+00:00", "run": "T18", "event": "TEST_START", "job": null, "worker": null, "detail": {"title": "Graceful shutdown", "execution_id": "T18-8619d247e6ea493098c4f091ff5c5cd6"}}
+{"n": 2, "t_ms": 26082.534, "wall": "2026-12-25T09:17:31.849+00:00", "run": "T18", "event": "ENGINE_START", "job": null, "worker": null, "detail": {"workers": 1, "capacity": 100, "policy": "FCFS", "budget": null, "dispatch_held": false}}
+{"n": 3, "t_ms": 26082.737, "wall": "2026-12-25T09:17:31.849+00:00", "run": "T18", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68738, "reason": "queue empty"}}
+{"n": 4, "t_ms": 26082.829, "wall": "2026-12-25T09:17:31.849+00:00", "run": "T18", "event": "JOB_QUEUED", "job": "T18-J1", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": null, "waiting": 1}}
+{"n": 5, "t_ms": 26082.885, "wall": "2026-12-25T09:17:31.849+00:00", "run": "T18", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 1, "slept_ms": 0.1, "cpu_ms": 0.015}}
+{"n": 6, "t_ms": 26083.01, "wall": "2026-12-25T09:17:31.849+00:00", "run": "T18", "event": "JOB_RUNNING", "job": "T18-J1", "worker": "W1", "detail": {"priority": 5, "waited_ms": 0.2, "running": 1, "waiting": [], "used": 0}}
+{"n": 7, "t_ms": 26083.096, "wall": "2026-12-25T09:17:31.850+00:00", "run": "T18", "event": "JOB_HELD", "job": "T18-J1", "worker": "W1", "detail": {}}
+{"n": 8, "t_ms": 26083.196, "wall": "2026-12-25T09:17:31.850+00:00", "run": "T18", "event": "JOB_QUEUED", "job": "T18-J2", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": null, "waiting": 1}}
+{"n": 9, "t_ms": 26083.312, "wall": "2026-12-25T09:17:31.850+00:00", "run": "T18", "event": "JOB_QUEUED", "job": "T18-J3", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": null, "waiting": 2}}
+{"n": 10, "t_ms": 26083.416, "wall": "2026-12-25T09:17:31.850+00:00", "run": "T18", "event": "STOP_REQUESTED", "job": null, "worker": null, "detail": {"waiting": 2, "running": 1}}
+{"n": 11, "t_ms": 26083.446, "wall": "2026-12-25T09:17:31.850+00:00", "run": "T18", "event": "JOB_REJECTED", "job": null, "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "tag": null, "reason": "service is shutting down"}}
+{"n": 12, "t_ms": 26083.558, "wall": "2026-12-25T09:17:31.850+00:00", "run": "T18", "event": "JOB_RELEASED", "job": "T18-J1", "worker": "W1", "detail": {}}
+{"n": 13, "t_ms": 26183.748, "wall": "2026-12-25T09:17:31.950+00:00", "run": "T18", "event": "JOB_COMPLETED", "job": "T18-J1", "worker": "W1", "detail": {"ran_ms": 100.7, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 14, "t_ms": 26183.851, "wall": "2026-12-25T09:17:31.950+00:00", "run": "T18", "event": "JOB_RUNNING", "job": "T18-J2", "worker": "W1", "detail": {"priority": 5, "waited_ms": 100.7, "running": 1, "waiting": ["T18-J3"], "used": 0}}
+{"n": 15, "t_ms": 26284.123, "wall": "2026-12-25T09:17:32.051+00:00", "run": "T18", "event": "JOB_COMPLETED", "job": "T18-J2", "worker": "W1", "detail": {"ran_ms": 100.2, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 16, "t_ms": 26284.234, "wall": "2026-12-25T09:17:32.051+00:00", "run": "T18", "event": "JOB_RUNNING", "job": "T18-J3", "worker": "W1", "detail": {"priority": 5, "waited_ms": 200.9, "running": 1, "waiting": [], "used": 0}}
+{"n": 17, "t_ms": 26384.34, "wall": "2026-12-25T09:17:32.151+00:00", "run": "T18", "event": "JOB_COMPLETED", "job": "T18-J3", "worker": "W1", "detail": {"ran_ms": 100.1, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 18, "t_ms": 26384.447, "wall": "2026-12-25T09:17:32.151+00:00", "run": "T18", "event": "WORKER_EXIT", "job": null, "worker": "W1", "detail": {}}
+{"n": 19, "t_ms": 26384.678, "wall": "2026-12-25T09:17:32.151+00:00", "run": "T18", "event": "ENGINE_STOPPED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}}
+{"n": 20, "t_ms": 26384.862, "wall": "2026-12-25T09:17:32.151+00:00", "run": "T18", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the late job was rejected"}}
+{"n": 21, "t_ms": 26385.173, "wall": "2026-12-25T09:17:32.152+00:00", "run": "T18", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "all three accepted jobs completed"}}
+{"n": 22, "t_ms": 26385.232, "wall": "2026-12-25T09:17:32.152+00:00", "run": "T18", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "workers joined and files closed"}}
+{"n": 23, "t_ms": 26385.248, "wall": "2026-12-25T09:17:32.152+00:00", "run": "T18", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "final log shows 0 waiting, 0 running"}}
+{"n": 24, "t_ms": 26385.262, "wall": "2026-12-25T09:17:32.152+00:00", "run": "T18", "event": "TEST_PASS", "job": null, "worker": null, "detail": {}}

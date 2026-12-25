@@ -1,0 +1,50 @@
+{
+ "test_id": "T01",
+ "execution_id": "T01-d1031771a273401bb08feaca53038de6",
+ "title": "One job, full life cycle",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "submit": [
+   {
+    "type": "wait",
+    "params": {
+     "ms": 250
+    }
+   }
+  ]
+ },
+ "expected": "One ID goes Queued, Running, Completed with ordered timestamps.",
+ "observed": {
+  "job": "T01-J1",
+  "states": [
+   "JOB_QUEUED",
+   "JOB_RUNNING",
+   "JOB_COMPLETED"
+  ],
+  "waited_ms": 0.1,
+  "ran_ms": 250.2
+ },
+ "checks": [
+  {
+   "check": "states are Queued, Running, Completed",
+   "ok": true
+  },
+  {
+   "check": "timestamps are ordered",
+   "ok": true
+  },
+  {
+   "check": "it ran for at least the requested wait",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T01-d1031771a273401bb08feaca53038de6.jsonl#L1-L16",
+ "started": "2026-12-25T09:17:05.770+00:00",
+ "duration_s": 0.25,
+ "tables": {}
+}

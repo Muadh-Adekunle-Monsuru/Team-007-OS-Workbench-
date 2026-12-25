@@ -1,0 +1,66 @@
+{
+ "test_id": "T10",
+ "execution_id": "T10-5850d8f5f76d4df1bbf0b474a1e24160",
+ "title": "Priority order",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "PRIORITY"
+ },
+ "input": {
+  "held_job": [
+   "A",
+   3
+  ],
+  "jobs": [
+   [
+    "B",
+    2
+   ],
+   [
+    "C",
+    1
+   ],
+   [
+    "D",
+    1
+   ]
+  ],
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  }
+ },
+ "expected": "A finishes first, then C, D, B start. C precedes D because it arrived earlier.",
+ "observed": {
+  "start_order": [
+   "A",
+   "C",
+   "D",
+   "B"
+  ],
+  "priorities": {
+   "A": 3,
+   "B": 2,
+   "C": 1,
+   "D": 1
+  }
+ },
+ "checks": [
+  {
+   "check": "A finished before any other job started",
+   "ok": true
+  },
+  {
+   "check": "then C, D, B",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T10-5850d8f5f76d4df1bbf0b474a1e24160.jsonl#L1-L26",
+ "started": "2026-12-25T09:17:14.295+00:00",
+ "duration_s": 0.4,
+ "tables": {}
+}

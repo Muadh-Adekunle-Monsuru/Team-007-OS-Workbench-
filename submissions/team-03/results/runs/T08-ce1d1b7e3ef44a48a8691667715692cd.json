@@ -1,0 +1,47 @@
+{
+ "test_id": "T08",
+ "execution_id": "T08-ce1d1b7e3ef44a48a8691667715692cd",
+ "title": "Two concurrent clients",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "clients": 2,
+  "jobs_per_client": 50,
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 10
+   }
+  }
+ },
+ "expected": "100 distinct tags match 100 completions. Nothing lost or run twice.",
+ "observed": {
+  "completions": 100,
+  "distinct_tags": 100,
+  "rejected": 0,
+  "executions": 100,
+  "client_switches_in_arrival_order": 3
+ },
+ "checks": [
+  {
+   "check": "no submissions were rejected",
+   "ok": true
+  },
+  {
+   "check": "every tag has exactly one completion",
+   "ok": true
+  },
+  {
+   "check": "no job ran twice",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T08-ce1d1b7e3ef44a48a8691667715692cd.jsonl#L1-L313",
+ "started": "2026-12-25T09:17:12.951+00:00",
+ "duration_s": 1.04,
+ "tables": {}
+}
