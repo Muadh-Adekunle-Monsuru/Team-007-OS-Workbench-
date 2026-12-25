@@ -78,3 +78,22 @@ canvas { background: var(--bg); border: 1px solid var(--border); border-radius: 
 .narration { background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
   padding: 10px 12px; font-size: 13px; color: var(--text); min-height: 20px; }
 input[type=range] { width: 120px; }
+
+/* ---------------------------------------------------------------- theme toggle */
+.theme-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+html { transition: background-color .2s ease, color .2s ease; }
+body, .panel, header, .chip, input, select, button, .test-card, .worker-card,
+.event-log, .narration, canvas, .queue-slot { transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+
+/* ---------------------------------------------------------------- light theme */
+:root[data-theme="light"] {
+  --bg: #f6f8fa; --panel: #ffffff; --border: #d0d7de; --text: #1f2328;
+  --muted: #57606a; --accent: #0969da; --green: #1a7f37; --red: #cf222e;
+  --amber: #9a6700; --chip: #eaeef2;
+}
+:root[data-theme="light"] .tab.active { color: #fff; }
+:root[data-theme="light"] button.primary { color: #fff; }
+:root[data-theme="light"] .badge.pass { background: rgba(26,127,55,.14); color: var(--green); }
+:root[data-theme="light"] .badge.fail { background: rgba(207,34,46,.14); color: var(--red); }
+:root[data-theme="light"] .worker-card.busy { border-color: var(--green); }
+:root[data-theme="light"] .logo { color: var(--accent); }

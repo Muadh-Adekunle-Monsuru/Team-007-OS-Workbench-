@@ -21,6 +21,14 @@ const TYPE_BLURB = {
 };
 
 function lerp(a, b, t) { return a + (b - a) * t; }
+
+// Theme-aware canvas colours. Read live so the canvases follow the theme toggle.
+function canvasTheme() {
+  const light = document.documentElement.dataset.theme === "light";
+  return light
+    ? { bg: "#f6f8fa", text: "#1f2328", sub: "#57606a", stage: "rgba(9,105,218,0.07)" }
+    : { bg: "#0d1117", text: "#e6edf3", sub: "#8b949e", stage: "rgba(22,27,34,0.6)" };
+}
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -161,7 +169,7 @@ function pipelineStep(dt) {
 function pipelineRender() {
   const ctx = pipeline.ctx;
   ctx.clearRect(0, 0, pipeline.canvas.width, pipeline.canvas.height);
-  ctx.fillStyle = "#0d1117";
+  ctx.fillStyle = canvasTheme().bg;
   ctx.fillRect(0, 0, pipeline.canvas.width, pipeline.canvas.height);
 
   // stage boxes
@@ -229,7 +237,7 @@ function pipelineRender() {
 }
 
 function drawStageBox(ctx, x, y, w, h, label, color) {
-  ctx.strokeStyle = color; ctx.fillStyle = "rgba(22,27,34,0.6)";
+  ctx.strokeStyle = color; ctx.fillStyle = canvasTheme().stage;
   roundRect(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
   ctx.fillStyle = color; ctx.font = "bold 13px Segoe UI";
   ctx.fillText(label, x + 10, y + 20);
@@ -256,11 +264,11 @@ function typeRender() {
   const ctx = canvas.getContext("2d");
   const type = document.getElementById("flowType").value;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#0d1117"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = canvasTheme().bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
   typePhase += 0.02;
   const cx = canvas.width / 2;
 
-  ctx.font = "13px Segoe UI"; ctx.fillStyle = "#e6edf3";
+  ctx.font = "13px Segoe UI"; ctx.fillStyle = canvasTheme().text;
   ctx.textAlign = "center";
   ctx.fillText(type + " job — what happens inside the worker", cx, 22);
   ctx.textAlign = "left";
@@ -314,7 +322,7 @@ function typeRender() {
 function drawBar(ctx, x, y, w, h, frac, color, label) {
   ctx.fillStyle = "#21262d"; roundRect(ctx, x, y, w, h, 6); ctx.fill();
   ctx.fillStyle = color; roundRect(ctx, x, y, w * Math.max(0, Math.min(1, frac)), h, 6); ctx.fill();
-  ctx.fillStyle = "#e6edf3"; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
   ctx.fillText(label, x + w / 2, y + h / 2 + 4); ctx.textAlign = "left";
 }
 
@@ -346,7 +354,7 @@ function schedRender() {
   const canvas = document.getElementById("schedCanvas");
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#0d1117"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = canvasTheme().bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
   schedPhase += 0.01;
   const showCount = Math.floor((schedPhase % 4)) + 1; // reveal dispatch order progressively
 
@@ -393,7 +401,7 @@ function expRender() {
   const ctx = canvas.getContext("2d");
   const w = canvas.width, h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#0d1117"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = canvasTheme().bg; ctx.fillRect(0, 0, w, h);
   experiment.phase += 1;
   if (!experiment.selected) {
     ctx.fillStyle = "#8b949e"; ctx.font = "13px Segoe UI"; ctx.textAlign = "center";
@@ -417,7 +425,7 @@ function setExperiment(tid) {
 function expT21(ctx, w, h) {
   const grow = Math.min(1, experiment.phase / 60);
   const maxT = 18, barW = 90, gap = 70, x0 = 130, baseY = h - 55;
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 13px Segoe UI";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 13px Segoe UI";
   ctx.fillText("T21 Scaling — median throughput (jobs/s) vs worker count", 20, 24);
   ctx.strokeStyle = "#30363d"; ctx.beginPath(); ctx.moveTo(x0 - 20, baseY); ctx.lineTo(w - 30, baseY); ctx.stroke();
   T21_DATA.forEach((d, i) => {
@@ -425,7 +433,7 @@ function expT21(ctx, w, h) {
     const bh = (d.throughput / maxT) * (baseY - 55) * grow;
     ctx.fillStyle = i === 3 ? "#f85149" : "#58a6ff";
     roundRect(ctx, x, baseY - bh, barW, bh, 4); ctx.fill();
-    ctx.fillStyle = "#e6edf3"; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
+    ctx.fillStyle = canvasTheme().text; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
     ctx.fillText(d.workers + " workers", x + barW / 2, baseY + 18);
     ctx.fillText(d.throughput.toFixed(1) + " j/s", x + barW / 2, baseY - bh - 6);
     ctx.textAlign = "left";
@@ -442,7 +450,7 @@ function expT22(ctx, w, h) {
     { label: "CPU-bound (10k locked increments)", w1: 0.14, w4: 0.14, color: "#58a6ff" },
     { label: "I/O-bound (file write/sync/read)", w1: 0.50, w4: 0.15, color: "#3fb950" },
   ];
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 13px Segoe UI";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 13px Segoe UI";
   ctx.fillText("T22 CPU vs File I/O — elapsed time (s), 1 vs 4 workers", 20, 24);
   const maxE = 0.6, barH = 22, x0 = 320;
   rows.forEach((r, ri) => {
@@ -454,7 +462,7 @@ function expT22(ctx, w, h) {
       const bw = (val / maxE) * (w - x0 - 60) * grow;
       ctx.fillStyle = "#21262d"; roundRect(ctx, x0, y, w - x0 - 60, barH, 4); ctx.fill();
       ctx.fillStyle = r.color; roundRect(ctx, x0, y, bw, barH, 4); ctx.fill();
-      ctx.fillStyle = "#e6edf3"; ctx.font = "11px Segoe UI";
+      ctx.fillStyle = canvasTheme().text; ctx.font = "11px Segoe UI";
       ctx.fillText(lab + ": " + val.toFixed(2) + "s", x0 + 8, y + 15);
     });
   });
@@ -479,13 +487,13 @@ function expT23(ctx, w, h) {
   for (let i = 0; i < keys.length; i++) {
     if (p >= keys[i][0]) { used = keys[i][1]; note = keys[i][2]; }
   }
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 13px Segoe UI";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 13px Segoe UI";
   ctx.fillText("T23 Memory Budget — 8 MiB simulated budget", 20, 24);
   const barX = 60, barY = 90, barW = w - 120, barH = 40;
   ctx.fillStyle = "#21262d"; roundRect(ctx, barX, barY, barW, barH, 8); ctx.fill();
   ctx.fillStyle = used > total ? "#f85149" : "#79c0ff";
   roundRect(ctx, barX, barY, barW * (used / total), barH, 8); ctx.fill();
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 14px Segoe UI"; ctx.textAlign = "center";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 14px Segoe UI"; ctx.textAlign = "center";
   ctx.fillText(used + " / " + total + " MiB used", barX + barW / 2, barY + 26);
   ctx.textAlign = "left";
   ctx.fillStyle = "#d29922"; ctx.font = "13px Segoe UI";
@@ -504,7 +512,7 @@ function expT24(ctx, w, h) {
   const p = experiment.phase % (pattern.length * perJob + 40);
   const idx = Math.min(pattern.length - 1, Math.floor(p / perJob));
   const sub = (p % perJob) / perJob;
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 13px Segoe UI";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 13px Segoe UI";
   ctx.fillText("T24 Fault Injection — children: success / error / success x2 (4x sum 12, 2x exit 2)", 20, 24);
   let sums = 0, fails = 0;
   for (let i = 0; i <= idx; i++) {
@@ -515,7 +523,7 @@ function expT24(ctx, w, h) {
     ctx.fillStyle = done ? (forceFail ? "#f85149" : "#3fb950") : "#21262d";
     roundRect(ctx, x, y, 120, 70, 8); ctx.fill();
     ctx.strokeStyle = forceFail ? "#f85149" : "#3fb950"; ctx.stroke();
-    ctx.fillStyle = "#e6edf3"; ctx.font = "12px Segoe UI";
+    ctx.fillStyle = canvasTheme().text; ctx.font = "12px Segoe UI";
     ctx.fillText(forceFail ? "FAIL" : "ADD 7 5", x + 12, y + 24);
     if (done) {
       ctx.fillText(forceFail ? "exit 2" : "reply 12, exit 0", x + 12, y + 48);
@@ -549,7 +557,7 @@ const TF_LABELS = {
 };
 
 function tfHeader(ctx, w, title, sub) {
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 14px Segoe UI";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 14px Segoe UI";
   ctx.fillText(title, 20, 24);
   if (sub) { ctx.fillStyle = "#8b949e"; ctx.font = "12px Segoe UI"; ctx.fillText(sub, 20, 42); }
 }
@@ -789,12 +797,12 @@ function sceneT11(ctx, w, h, t) {
   const prog = Math.min(1, (p % 3) / 2.4);
   for (let r = 0; r < 3; r++) {
     const y = 66 + r * 62;
-    ctx.fillStyle = "#e6edf3"; ctx.font = "12px Segoe UI";
+    ctx.fillStyle = canvasTheme().text; ctx.font = "12px Segoe UI";
     ctx.fillText("Run " + (r + 1), 30, y + 18);
     ctx.fillStyle = "#21262d"; roundRect(ctx, 90, y, 540, 26, 6); ctx.fill();
     const frac = r < runIdx ? 1 : (r === runIdx ? prog : 0);
     ctx.fillStyle = "#3fb950"; roundRect(ctx, 90, y, 540 * frac, 26, 6); ctx.fill();
-    ctx.fillStyle = "#e6edf3"; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
+    ctx.fillStyle = canvasTheme().text; ctx.font = "bold 12px monospace"; ctx.textAlign = "center";
     ctx.fillText(r <= runIdx ? String(Math.floor(frac * 100000)) : "waiting…", 360, y + 18);
     ctx.textAlign = "left";
     if (r < runIdx || (r === runIdx && prog >= 1)) {
@@ -929,7 +937,7 @@ function sceneBudget(ctx, w, h, t, opts) {
   ctx.fillStyle = "#21262d"; roundRect(ctx, barX, barY, barW, barH, 8); ctx.fill();
   ctx.fillStyle = used > opts.total ? "#f85149" : (opts.color || "#79c0ff");
   roundRect(ctx, barX, barY, barW * (used / opts.total), barH, 8); ctx.fill();
-  ctx.fillStyle = "#e6edf3"; ctx.font = "bold 14px Segoe UI"; ctx.textAlign = "center";
+  ctx.fillStyle = canvasTheme().text; ctx.font = "bold 14px Segoe UI"; ctx.textAlign = "center";
   ctx.fillText(used + " / " + opts.total + " " + opts.unitLabel + " used", barX + barW / 2, barY + 26);
   ctx.textAlign = "left";
   ctx.fillStyle = "#d29922"; ctx.font = "13px Segoe UI";
@@ -954,7 +962,7 @@ function sceneT17(ctx, w, h, t) {
     const x = x0 + i * (barW + gap);
     const bh = (d.elapsed / maxE) * (baseY - 60) * grow;
     ctx.fillStyle = "#58a6ff"; roundRect(ctx, x, baseY - bh, barW, bh, 4); ctx.fill();
-    ctx.fillStyle = "#e6edf3"; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
+    ctx.fillStyle = canvasTheme().text; ctx.font = "12px Segoe UI"; ctx.textAlign = "center";
     ctx.fillText(d.workers + " workers", x + barW / 2, baseY + 18);
     ctx.fillText(d.elapsed.toFixed(2) + " s", x + barW / 2, baseY - bh - 8);
     ctx.fillStyle = "#8b949e"; ctx.font = "10px Segoe UI";
@@ -1120,7 +1128,7 @@ function sceneT19(ctx, w, h, t) {
     ctx.fillText(r.label, 40, y + 18);
     ctx.fillStyle = "#21262d"; roundRect(ctx, 140, y, 520, 28, 6); ctx.fill();
     ctx.fillStyle = r.color; roundRect(ctx, 140, y, 520 * (r.val / r.target), 28, 6); ctx.fill();
-    ctx.fillStyle = "#e6edf3"; ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
+    ctx.fillStyle = canvasTheme().text; ctx.font = "bold 13px monospace"; ctx.textAlign = "center";
     ctx.fillText(String(r.val), 400, y + 19); ctx.textAlign = "left";
     ctx.fillStyle = "#8b949e"; ctx.font = "12px Segoe UI";
     ctx.fillText("target 200", 680, y + 18);
@@ -1197,7 +1205,7 @@ function testFlowRender() {
   const ctx = canvas.getContext("2d");
   const w = canvas.width, h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#0d1117"; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = canvasTheme().bg; ctx.fillRect(0, 0, w, h);
   if (!testFlow.current || !TEST_FLOW_DEFS[testFlow.current]) {
     ctx.fillStyle = "#8b949e"; ctx.font = "13px Segoe UI"; ctx.textAlign = "center";
     ctx.fillText("Pick a test (T01–T25) below to watch exactly how it works.", w / 2, h / 2);

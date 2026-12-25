@@ -341,3 +341,24 @@ loadTests();
 connectSSE();
 setInterval(refreshStateGuarded, 2000); // fallback poll (SSE is primary)
 refreshState();
+
+// ---------------------------------------------------------------- theme
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("osw-theme", theme); } catch (e) { /* ignore */ }
+  const btn = $("themeToggle");
+  if (btn) {
+    // Label shows the mode you will switch TO.
+    btn.textContent = theme === "light" ? "🌙 Dark" : "☀️ Light";
+    btn.title = theme === "light" ? "Switch to dark theme" : "Switch to light theme";
+  }
+}
+(function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem("osw-theme"); } catch (e) { /* ignore */ }
+  const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  applyTheme(saved || (prefersLight ? "light" : "dark"));
+})();
+$("themeToggle").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+});
