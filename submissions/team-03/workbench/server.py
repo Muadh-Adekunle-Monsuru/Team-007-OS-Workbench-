@@ -86,7 +86,8 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/tests":
             self._json({"cases": self.app.cases, "results": self.app.results})
         elif path == "/api/e26":
-            self._json({"cases": e26.describe(), "saved": e26.saved(PRIVATE / "e26")})
+            self._json({"cases": e26.describe(), "saved": e26.saved(PRIVATE / "e26"),
+                        "error": self.app.e26_error})
         elif path == "/api/export.json":
             self._send(self.app.export_json(), download="test_results.json")
         elif path == "/api/export.csv":

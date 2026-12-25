@@ -219,13 +219,14 @@ async function drawE26(root){
   const d=await api("/api/e26");if(tab!=="E26")return;
   const spec=d.cases.find(c=>c.key===mine.key);mine.values??=[...spec.values];
   const pick=h("select",{onchange:e=>{mine.key=e.target.value;mine.values=null;drawE26(root);}},d.cases.map(c=>h("option",{value:c.key},`${c.key}  ${c.question}`)));pick.value=mine.key;
-  root.replaceChildren(h("h2",{},"E26: change one factor, measure twice"),h("div",{className:"row"},field("case (one per student)",pick)),
+  root.replaceChildren(h("h2",{},"E26: change one factor, measure twice"),h("div",{className:"row"},field("Choose a different T19–T25 case for each student",pick)),
    h("p",{},`Factor: ${spec.factor}. Measured: ${spec.measures}.`),
    h("div",{className:"row"},field("first value",num(mine.values,0)),field("second value",num(mine.values,1))),
    field("prediction (saved before the first run)",h("textarea",{rows:3,value:mine.prediction,oninput:e=>mine.prediction=e.target.value})),h("br"),
    h("button",{className:"main",onclick:()=>act("/api/e26/run",mine)},"Run both measurements"),h("div",{id:"msg",role:"status"}),
-   h("p",{className:"dim"},"Notes are written to private/e26/ and stay out of git."),
-   ...d.saved.map(s=>h("div",{},h("h2",{},s.name),h("p",{},"Prediction: "+s.prediction),table([s.factor,"value","trace"],s.rows.map(r=>[r.setting,`${r.value} ${r.unit}`,r.trace])))));}
+   h("p",{className:"dim"},"Complete your name, interpretation and limitation in the Markdown note under private/e26/."),
+   ...(d.error?[h("p",{className:"bad",role:"alert"},d.error)]:[]),
+   ...d.saved.map(s=>h("div",{},h("h2",{},s.name),h("p",{},"Prediction: "+s.prediction),table([s.factor,"value","trace"],s.rows.map(r=>[r.setting,`${r.value.toFixed(2)} ${r.unit}`,r.trace])))));}
 
 // ---- Demo script
 const STEPS=[["0-2 min","Follow one job",[["Submit a held child job",()=>act("/api/submit",{type:"child",params:{a:7,b:5},hold:true})],["Release it",()=>act("/api/release",{})]],"The form creates the job, it waits in the bounded queue, a worker thread takes it, and a child process returns 12 over a pipe. One lock protects the queue."],

@@ -38,6 +38,7 @@ class App:
         self.results = self._load_results()
         self.revision = 0           # grows when results change, so the browser refetches
         self.current = None         # id of the test that is running now
+        self.e26_error = None
         self.pending = []
         self.runner = None
         self.view = self.live = None
@@ -164,13 +165,16 @@ class App:
 
     def _run_e26(self, key, spec, values, prediction):
         self.current = f"E26 {key}"
+        self.e26_error = None
         try:
             e26.run(self, key, spec, values, prediction, PRIVATE / "e26")
         except Exception:
+            self.e26_error = f"{key} failed: no completed experiment was saved."
             traceback.print_exc()
-        self.current = None
-        self.revision += 1
-        self.hub.poke()
+        finally:
+            self.current = None
+            self.revision += 1
+            self.hub.poke()
 
     # ---- export -------------------------------------------------------------
 

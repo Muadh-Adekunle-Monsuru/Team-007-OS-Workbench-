@@ -522,7 +522,8 @@ def t18(c):
 def race_run(c, label, rounds, locked):
     with c.engine(label, experimental=True) as e:
         jobs = [e.submit("race", {"rounds": rounds, "locked": locked}) for _ in range(2)]
-        e.wait_done()
+        if not e.wait_done():
+            raise TimeoutError("race workload did not finish")
     return e.counter, all_completed(jobs)
 
 
@@ -542,7 +543,8 @@ def deadlock_run(c, label, timeout_ms):
     with c.engine(label, experimental=True) as e:
         jobs = [e.submit("deadlock", {"request": r, "timeout_ms": timeout_ms})
                 for r in c.input["requests"]]
-        e.wait_done()
+        if not e.wait_done():
+            raise TimeoutError("deadlock workload did not finish")
     return jobs
 
 

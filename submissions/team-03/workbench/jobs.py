@@ -134,7 +134,7 @@ def run_deadlock(engine, job):
         engine._emit("LOCK_WAIT", job.id, job.worker, lock=second, timeout_ms=timeout)
         t = time.perf_counter()
         got = engine.resources[second].acquire(timeout=timeout / 1000)
-        waited = round((time.perf_counter() - t) * 1000, 1)
+        waited = (time.perf_counter() - t) * 1000
         if got:
             engine.resources[second].release()
         else:

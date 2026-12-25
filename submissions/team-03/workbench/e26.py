@@ -4,26 +4,38 @@ The prediction is stored with a timestamp before the first measurement starts.
 Notes are personal, so they go to private/ and never into the public repository.
 """
 import json
+import math
 import statistics
-from datetime import datetime
+from uuid import uuid4
 
 from . import cases
-from .trace import Trace, now_ms, wall
+from .trace import Hub, Trace, now_ms
 
 
 def timed(ctx, label, value, jobs):
     """Median of three runs, because a single short run is noisy."""
     raw = [cases.timed_run(ctx, f"{label}r{i}", value, jobs)["elapsed_s"] * 1000 for i in (1, 2, 3)]
-    return statistics.median(raw), {"raw_ms": [round(r, 2) for r in raw]}
+    return statistics.median(raw), {"raw_ms": raw}
 
 
 def m_race(ctx, label, value):
-    total, _ = cases.race_run(ctx, label, value, False)
+    total, completed = cases.race_run(ctx, label, value, False)
+    if not completed or not 0 <= total <= 2 * value:
+        raise ValueError("incomplete race or invalid counter")
     return 2 * value - total, {"expected": 2 * value, "counter": total}
 
 
 def m_deadlock(ctx, label, value):
-    waits = [j.result["waited_ms"] for j in cases.deadlock_run(ctx, label, value)]
+    jobs = cases.deadlock_run(ctx, label, value)
+    timeouts = ctx.trace.select("LOCK_TIMEOUT", run=f"E26/{label}")
+    if len(timeouts) != 2 or {ev["job"] for ev in timeouts} != {j.id for j in jobs}:
+        raise ValueError("missing lock timeout evidence")
+    if len(jobs) != 2 or not all(j.state == cases.FAILED and "circular wait" in j.error
+                                 for j in jobs):
+        raise ValueError("both jobs must reach the expected lock timeout")
+    waits = [j.result["waited_ms"] for j in jobs]
+    if not all(math.isfinite(w) and w >= value - 5 for w in waits):
+        raise ValueError("invalid lock timeout measurement")
     return statistics.mean(waits), {"waited_ms": waits}
 
 
@@ -45,21 +57,31 @@ def m_memory(ctx, label, value):
         first = e.submit("wait", {"ms": 500}, units=6)
         second = e.submit("wait", {"ms": 100}, units=4)
         start = e.release_dispatch()
-        e.wait_done()
-    return second.started - start, {"first_job_ran_ms": round(first.finished - first.started, 1)}
+        if not e.wait_done() or not cases.all_completed([first, second]) or e.used:
+            raise ValueError("memory workload did not complete and release its budget")
+    return second.started - start, {"first_job_ran_ms": first.finished - first.started}
 
 
 def m_faults(ctx, label, value):
     with ctx.engine(label, workers=value, hold_dispatch=True) as e:
-        jobs = [e.submit("child", {"a": 7, "b": 5, "exit_code": code}, units=1)
-                for code in ctx.input["pattern"] * ctx.input["repeat"]]
+        codes = ctx.input["pattern"] * ctx.input["repeat"]
+        jobs = [e.submit("child", {"a": 7, "b": 5, "exit_code": code}, units=1) for code in codes]
         start = e.release_dispatch()
-        e.wait_done()
+        if not e.wait_done() or e.used or len(jobs) != 6:
+            raise ValueError("child batch did not finish and release its resources")
+        for job, code in zip(jobs, codes):
+            result = job.result or {}
+            expected = cases.COMPLETED if code == 0 else cases.FAILED
+            if (job.state != expected or result.get("exit_code") != code
+                    or (code == 0 and result.get("reply") != 12)):
+                raise ValueError("unexpected child outcome")
     return max(j.finished for j in jobs) - start, {"states": [j.state for j in jobs]}
 
 
 def m_monitor(ctx, label, value):
-    rows, _, _ = cases.monitored_run(ctx, label, ctx.input["jobs"], ctx.input["increments"], value)
+    rows, jobs, engine = cases.monitored_run(ctx, label, ctx.input["jobs"], ctx.input["increments"], value)
+    if len(jobs) != 90 or not cases.all_completed(jobs) or engine.counter != 900000:
+        raise ValueError("incomplete monitoring workload")
     during = cases.phase_summary(rows)[1]
     return during["mean_cpu_percent"], during
 
@@ -91,7 +113,7 @@ def describe():
 
 
 def check(key, values, prediction):
-    if key not in SPECS:
+    if not isinstance(key, str) or key not in SPECS:
         raise ValueError("unknown E26 case")
     spec = SPECS[key]
     if (not isinstance(values, list) or len(values) != 2 or values[0] == values[1]
@@ -102,28 +124,60 @@ def check(key, values, prediction):
     return spec
 
 
+def controls(key, case):
+    """Record the effective workload, excluding only the experimental factor."""
+    fixed = {"budget": None, "unit": "units", **case["settings"]}
+    fixed["experimental"] = key in ("T19", "T20")
+    fixed["hold_dispatch"] = key in ("T21", "T22-cpu", "T22-fileio", "T23", "T24")
+    inputs = dict(case["input"])
+    if key == "T19":
+        inputs.pop("rounds")
+        inputs["locked"] = False
+    elif key == "T20":
+        inputs.pop("timeout_ms")
+    elif key == "T23":
+        fixed.pop("budget")
+        inputs = {"jobs": [{"units": 6, "ms": 500}, {"units": 4, "ms": 100}]}
+    else:
+        fixed.pop("workers")
+    if key.startswith("T22-"):
+        kind = key.split("-")[1]
+        inputs = {"jobs": inputs["jobs"], "trials": inputs["trials"], "type": kind,
+                  "params": inputs[kind]}
+    return fixed, inputs
+
+
 def run(app, key, spec, values, prediction, folder):
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    name = f"E26-{key}-{stamp}"
-    trace = Trace(app.hub, folder / f"{name}.jsonl", name)
+    if check(key, values, prediction) != spec:
+        raise ValueError("experiment specification does not match the case")
+    name = f"E26-{key}-{uuid4().hex}"
     case = {**app.by_id[key.split("-")[0]], "id": "E26"}
-    ctx = cases.Context(app._new_engine, case, trace)
-    trace.emit("E26_PREDICTION", "E26", case=key, prediction=prediction.strip())
-    predicted, rows = wall(), []
-    for value in values:
-        first = len(trace.events) + 1
-        number, extra = spec[7](ctx, f"{value}", value)
-        last = trace.emit("E26_MEASUREMENT", "E26", factor=spec[1], setting=value,
-                          value=round(number, 2), unit=spec[5])
-        rows.append({"setting": value, "value": round(number, 2), "unit": spec[5],
-                     "trace": f"{name}.jsonl#L{first}-L{last['n']}", "detail": extra})
-    trace.close()
-    fixed = {k: v for k, v in case["settings"].items() if k not in ("workers", "budget")}
+    fixed, inputs = controls(key, case)
+    # Keep personal predictions and measurements out of the shared live event stream.
+    trace = Trace(Hub(), folder / f"{name}.jsonl", name)
+    rows = []
+    try:
+        ctx = cases.Context(app._new_engine, case, trace)
+        predicted = trace.emit("E26_PREDICTION", "E26", case=key, prediction=prediction.strip(),
+                               fixed_settings=fixed, input=inputs)["wall"]
+        for value in values:
+            first = len(trace.events) + 1
+            number, extra = spec[7](ctx, str(value), value)
+            if type(number) not in (float, int) or not math.isfinite(number) or number < 0:
+                raise ValueError("invalid experiment measurement")
+            events = trace.events[first - 1:]
+            if not events or events[0]["event"] != "ENGINE_START" or events[-1]["event"] != "ENGINE_STOPPED":
+                raise ValueError("incomplete measurement trace")
+            last = trace.emit("E26_MEASUREMENT", "E26", factor=spec[1], setting=value,
+                              value=number, unit=spec[5])
+            rows.append({"setting": value, "value": number, "unit": spec[5],
+                         "trace": f"{name}.jsonl#L{first}-L{last['n']}", "detail": extra})
+    finally:
+        trace.close()
     record = {"key": key, "name": name, "question": spec[0], "factor": spec[1], "measures": spec[6],
               "prediction": prediction.strip(), "predicted_at": predicted, "rows": rows,
-              "fixed_settings": fixed, "input": case["input"], "finished_ms": now_ms()}
-    (folder / f"{name}.json").write_text(json.dumps(record, indent=1), encoding="utf-8")
-    lines = "\n".join(f"| {r['setting']} | {r['value']} {r['unit']} | {r['trace']} |" for r in rows)
+              "fixed_settings": fixed, "input": inputs, "finished_ms": now_ms()}
+    lines = "\n".join(f"| {r['setting']} | {r['value']:.2f} {r['unit']} | {r['trace']} |" for r in rows)
     (folder / f"{name}.md").write_text(f"""# E26 note, case {key}
 
 Name: (fill in)
@@ -134,7 +188,7 @@ Prediction (written {predicted}, before the runs): {prediction.strip()}
 
 Factor changed: {spec[1]}. Measured: {spec[6]}.
 
-Controlled conditions: same machine, same build, {json.dumps(fixed)}, input {json.dumps(case['input'])}
+Controlled conditions: same machine, same build, {json.dumps(fixed)}, input {json.dumps(inputs)}
 
 | {spec[1]} | value | trace |
 |---|---|---|
@@ -144,11 +198,19 @@ Interpretation: (fill in: was the prediction right, and why did this happen?)
 
 One limitation: (fill in)
 """, encoding="utf-8")
+    # Publish a completed experiment only after the trace and note are safely closed.
+    pending = folder / f"{name}.tmp"
+    try:
+        pending.write_text(json.dumps(record, indent=1, allow_nan=False), encoding="utf-8")
+        pending.replace(folder / f"{name}.json")
+    finally:
+        pending.unlink(missing_ok=True)
 
 
 def saved(folder):
     out = []
-    for path in sorted(folder.glob("E26-*.json"), reverse=True)[:20]:
+    paths = sorted(folder.glob("E26-*.json"), key=lambda p: p.stat().st_mtime_ns, reverse=True)
+    for path in paths[:20]:
         try:
             out.append(json.loads(path.read_text(encoding="utf-8")))
         except (OSError, ValueError):
