@@ -17,7 +17,17 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-On Windows, use `.venv\Scripts\pip` and `.venv\Scripts\python`.
+### Windows (PowerShell or Command Prompt)
+
+```bat
+cd submissions\team-02
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m app.run_tests
+.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+On Windows, replace `.venv/bin/` with `.venv\Scripts\` in every command below. Timings use `time.perf_counter()`, and concurrency checks use event order, so the tests don't depend on Windows' coarser `time.monotonic()` clock (about 15.6 ms before Python 3.13).
 
 ## Start
 
@@ -114,11 +124,11 @@ curl -X POST http://127.0.0.1:8000/api/jobs -H 'content-type: application/json' 
 
 | Workers | Elapsed (s) | Throughput (jobs/s) | Mean queue wait (ms) |
 |---|---|---|---|
-| 1 | 3.044 | 3.94 | 1396.2 |
-| 2 | 1.525 | 7.87 | 635.3 |
-| 4 | 0.763 | 15.73 | 253.8 |
+| 1 | 3.047 | 3.94 | 1395.6 |
+| 2 | 1.524 | 7.88 | 633.2 |
+| 4 | 0.761 | 15.78 | 252.4 |
 
-Two workers take 1.525 s, against the 1.5 s ideal (six waves of 250 ms). Doubling the workers halves the elapsed time because the waits overlap. This workload measures overlapping waits, not CPU speedup.
+Two workers take 1.524 s, against the 1.5 s ideal (six waves of 250 ms). Doubling the workers halves the elapsed time because the waits overlap. This workload measures overlapping waits, not CPU speedup.
 
 ## Known limitations
 

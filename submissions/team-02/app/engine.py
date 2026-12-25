@@ -38,7 +38,7 @@ class Job:
         self.tag = tag
         self.state = "Queued"
         self.worker = None
-        self.submitted = time.monotonic()
+        self.submitted = time.perf_counter()
         self.started = None
         self.finished = None
         self.result = None
@@ -68,7 +68,7 @@ class Engine:
         self.validators = validators or {}
         self.lock = threading.Lock()
         self.cond = threading.Condition(self.lock)
-        self.t0 = time.monotonic()
+        self.t0 = time.perf_counter()
         self.events = []
         self._event_seq = itertools.count(1)
         self.on_stop = []  # callbacks run after workers are joined (close files etc.)
@@ -97,7 +97,7 @@ class Engine:
         self.exiting = False
 
     def now_ms(self):
-        return round((time.monotonic() - self.t0) * 1000, 3)
+        return round((time.perf_counter() - self.t0) * 1000, 3)
 
     def log(self, event, **data):
         """Append a trace event. Safe to call with or without the engine lock held."""
@@ -232,7 +232,7 @@ class Engine:
     def release_dispatch(self):
         with self.cond:
             self.dispatch_held = False
-            self.dispatch_release_t = time.monotonic()
+            self.dispatch_release_t = time.perf_counter()
             self.log("dispatch_release", waiting=len(self.waiting))
             self.cond.notify_all()
         return self.dispatch_release_t
@@ -268,8 +268,8 @@ class Engine:
                  workers_joined=joined, workers_alive=0)
 
     def wait_stopped(self, timeout=10):
-        deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
+        deadline = time.perf_counter() + timeout
+        while time.perf_counter() < deadline:
             if any(e["event"] == "stopped" for e in self.events[-20:]):
                 return True
             time.sleep(0.01)
@@ -320,7 +320,7 @@ class Engine:
                 self.waiting.remove(job)
                 job.state = "Running"
                 job.worker = name
-                job.started = time.monotonic()
+                job.started = time.perf_counter()
                 self.running += 1
                 self.peak_running = max(self.peak_running, self.running)
                 if job.units:
@@ -344,7 +344,7 @@ class Engine:
         except Exception as e:  # any handler crash fails only this job
             ok, job.error = False, f"{type(e).__name__}: {e}"
         with self.cond:
-            job.finished = time.monotonic()
+            job.finished = time.perf_counter()
             job.state = "Completed" if ok else "Failed"
             self.running -= 1
             if job.units:
@@ -359,20 +359,20 @@ class Engine:
     # ------------------------------------------------------------ waiting helpers
     def wait_idle(self, timeout=30):
         """Block until no job is waiting or running. Returns True on success."""
-        deadline = time.monotonic() + timeout
+        deadline = time.perf_counter() + timeout
         with self.cond:
             while self.unfinished():
-                left = deadline - time.monotonic()
+                left = deadline - time.perf_counter()
                 if left <= 0:
                     return False
                 self.cond.wait(left)
         return True
 
     def wait_for(self, predicate, timeout=5):
-        deadline = time.monotonic() + timeout
+        deadline = time.perf_counter() + timeout
         with self.cond:
             while not predicate():
-                left = deadline - time.monotonic()
+                left = deadline - time.perf_counter()
                 if left <= 0:
                     return False
                 self.cond.wait(left)

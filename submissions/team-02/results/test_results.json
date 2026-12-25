@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T07:28:44+00:00",
+  "generated_at": "2026-12-25T07:39:06+00:00",
   "summary": {
     "passed": 25,
     "failed": 0,
@@ -17,7 +17,7 @@
       "opts": null,
       "trace_ref": "results/trace.jsonl#events-4-20",
       "duration_s": 0.26,
-      "run_at": "2026-12-25T07:27:57+00:00"
+      "run_at": "2026-12-25T07:38:19+00:00"
     },
     {
       "test_id": "T02",
@@ -29,8 +29,8 @@
       "passed": true,
       "opts": null,
       "trace_ref": "results/trace.jsonl#events-21-38",
-      "duration_s": 0.1,
-      "run_at": "2026-12-25T07:27:57+00:00"
+      "duration_s": 0.11,
+      "run_at": "2026-12-25T07:38:19+00:00"
     },
     {
       "test_id": "T03",
@@ -42,8 +42,8 @@
       "passed": true,
       "opts": null,
       "trace_ref": "results/trace.jsonl#events-39-112",
-      "duration_s": 1.07,
-      "run_at": "2026-12-25T07:27:58+00:00"
+      "duration_s": 1.08,
+      "run_at": "2026-12-25T07:38:20+00:00"
     },
     {
       "test_id": "T04",
@@ -55,8 +55,8 @@
       "passed": true,
       "opts": null,
       "trace_ref": "results/trace.jsonl#events-113-144",
-      "duration_s": 1.82,
-      "run_at": "2026-12-25T07:28:00+00:00"
+      "duration_s": 1.83,
+      "run_at": "2026-12-25T07:38:22+00:00"
     },
     {
       "test_id": "T05",
@@ -67,9 +67,9 @@
       "observed": "completed 6, peak running 3, peak interval overlap 3, workers used ['W1', 'W2', 'W3']",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-145-184",
+      "trace_ref": "results/trace.jsonl#events-145-188",
       "duration_s": 0.61,
-      "run_at": "2026-12-25T07:28:01+00:00"
+      "run_at": "2026-12-25T07:38:23+00:00"
     },
     {
       "test_id": "T06",
@@ -80,9 +80,9 @@
       "observed": "waiting before release 2; rejected: ['queue full: 2/2 waiting']; accepted completed 3/3",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-185-222",
+      "trace_ref": "results/trace.jsonl#events-189-226",
       "duration_s": 0.31,
-      "run_at": "2026-12-25T07:28:01+00:00"
+      "run_at": "2026-12-25T07:38:23+00:00"
     },
     {
       "test_id": "T07",
@@ -90,12 +90,12 @@
       "settings": "FCFS, 1 worker, capacity 20",
       "input": "idle 3s, then W(100)",
       "expected": "Worker blocks in a condition wait while idle, wakes on arrival, no polling",
-      "observed": "W1 entered cond.wait() at event #233; wake-ups during 3s idle: 0; queued at #234, woke at #235 (+0.06 ms)",
+      "observed": "W1 entered cond.wait() at event #237; wake-ups during 3s idle: 0; queued at #238, woke at #239 (+0.09 ms)",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-223-239",
+      "trace_ref": "results/trace.jsonl#events-227-243",
       "duration_s": 3.11,
-      "run_at": "2026-12-25T07:28:04+00:00"
+      "run_at": "2026-12-25T07:38:26+00:00"
     },
     {
       "test_id": "T08",
@@ -106,9 +106,9 @@
       "observed": "accepted 100, distinct IDs 100, completed tags 100, max starts per job 1",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-240-553",
+      "trace_ref": "results/trace.jsonl#events-244-557",
       "duration_s": 1.23,
-      "run_at": "2026-12-25T07:28:05+00:00"
+      "run_at": "2026-12-25T07:38:27+00:00"
     },
     {
       "test_id": "T09",
@@ -119,9 +119,9 @@
       "observed": "dispatch log: A(p3), B(p1), C(p2)",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-554-578",
+      "trace_ref": "results/trace.jsonl#events-558-582",
       "duration_s": 0.31,
-      "run_at": "2026-12-25T07:28:06+00:00"
+      "run_at": "2026-12-25T07:38:28+00:00"
     },
     {
       "test_id": "T10",
@@ -132,9 +132,9 @@
       "observed": "dispatch log: A(p3), C(p1), D(p1), B(p2); first completion A: True",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-579-606",
+      "trace_ref": "results/trace.jsonl#events-583-610",
       "duration_s": 0.42,
-      "run_at": "2026-12-25T07:28:06+00:00"
+      "run_at": "2026-12-25T07:38:28+00:00"
     },
     {
       "test_id": "T11",
@@ -142,12 +142,12 @@
       "settings": "FCFS, 3 workers, capacity 100",
       "input": "10 CPU jobs x 10000 increments, 3 runs from zero",
       "expected": "Final counter 100000 in every run; >= 2 workers participate",
-      "observed": "finals [100000, 100000, 100000]; workers per run [3, 2, 2]; protection: threading.Lock (RES.counter_lock) around counter += 1",
+      "observed": "finals [100000, 100000, 100000]; workers per run [3, 3, 2]; protection: threading.Lock (RES.counter_lock) around counter += 1",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-607-800",
-      "duration_s": 0.05,
-      "run_at": "2026-12-25T07:28:06+00:00"
+      "trace_ref": "results/trace.jsonl#events-611-806",
+      "duration_s": 0.08,
+      "run_at": "2026-12-25T07:38:28+00:00"
     },
     {
       "test_id": "T12",
@@ -158,9 +158,9 @@
       "observed": "valid lines 30, invalid 0, IDs match: True, duplicates 0, workers used 3; protection: RES.file_lock",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-801-928",
+      "trace_ref": "results/trace.jsonl#events-807-936",
       "duration_s": 0.0,
-      "run_at": "2026-12-25T07:28:06+00:00"
+      "run_at": "2026-12-25T07:38:28+00:00"
     },
     {
       "test_id": "T13",
@@ -168,12 +168,12 @@
       "settings": "FCFS, 3 workers, capacity 100",
       "input": "10 rounds: job1 requests A->B, job2 requests B->A, hold 50 ms",
       "expected": "Both finish every round within 5 s; locks always taken in global order A->B",
-      "observed": "round times (s) [0.11, 0.11, 0.107, 0.111, 0.108, 0.104, 0.105, 0.111, 0.106, 0.109]; rounds with both jobs on different, overlapping workers 10/10; actual acquire orders [('A', 'B')]; acquire/release events 40/40",
+      "observed": "round times (s) [0.108, 0.11, 0.11, 0.111, 0.11, 0.105, 0.111, 0.106, 0.111, 0.105]; rounds with both jobs on different, concurrent workers 10/10; actual acquire orders [('A', 'B')]; acquire/release events 40/40",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-929-1250",
-      "duration_s": 1.08,
-      "run_at": "2026-12-25T07:28:07+00:00"
+      "trace_ref": "results/trace.jsonl#events-937-1254",
+      "duration_s": 1.09,
+      "run_at": "2026-12-25T07:38:29+00:00"
     },
     {
       "test_id": "T14",
@@ -181,12 +181,12 @@
       "settings": "FCFS, 3 workers, capacity 100",
       "input": "child job: send 7 and 5 over a pipe",
       "expected": "Distinct parent/child PIDs, reply 12, exit code 0, status collected",
-      "observed": "parent PID 32840, child PID 33012, reply 12, exit 0; IPC: stdin/stdout pipes; reaped via communicate()",
+      "observed": "parent PID 43822, child PID 44036, reply 12, exit 0; IPC: stdin/stdout pipes; reaped via communicate()",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-1251-1291",
-      "duration_s": 0.04,
-      "run_at": "2026-12-25T07:28:07+00:00"
+      "trace_ref": "results/trace.jsonl#events-1255-1297",
+      "duration_s": 0.06,
+      "run_at": "2026-12-25T07:38:29+00:00"
     },
     {
       "test_id": "T15",
@@ -197,9 +197,9 @@
       "observed": "J0227: Failed, exit 2; J0228: Completed, sum 12; live children 0; same worker threads: True",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-1292-1345",
+      "trace_ref": "results/trace.jsonl#events-1298-1355",
       "duration_s": 0.05,
-      "run_at": "2026-12-25T07:28:07+00:00"
+      "run_at": "2026-12-25T07:38:29+00:00"
     },
     {
       "test_id": "T16",
@@ -210,17 +210,17 @@
       "observed": "2 units job waited while 3 units held: True; ran after release: True; 5 units: impossible: needs 5 units, budget is 4; usage range [0, 3] of 4 units, final 0",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-1346-1398",
+      "trace_ref": "results/trace.jsonl#events-1356-1412",
       "duration_s": 0.42,
-      "run_at": "2026-12-25T07:28:08+00:00"
+      "run_at": "2026-12-25T07:38:30+00:00"
     },
     {
       "test_id": "T17",
       "title": "Benchmark 1/2/4 workers",
       "settings": "FCFS, capacity 20, 1/2/4 workers x 3 runs",
-      "input": "12 x W(250) preloaded, timed from dispatch release (monotonic clock)",
+      "input": "12 x W(250) preloaded, timed from dispatch release (time.perf_counter, a monotonic clock)",
       "expected": "9 raw runs + 3 median rows, every run completes 12 jobs",
-      "observed": "medians 1w: 3.0437s, 3.943 jobs/s, wait 1396.22 ms; 2w: 1.5247s, 7.871 jobs/s, wait 635.31 ms; 4w: 0.7631s, 15.726 jobs/s, wait 253.79 ms. 2 workers: median 1.5247s vs 1 worker 3.0437s (2.00x) because two W(250) waits overlap per wave (6 waves of 250 ms = 1.5 s ideal); mean queue wait drops from 1396.22 to 635.31 ms. File: results/benchmark_t17.csv",
+      "observed": "medians 1w: 3.0468s, 3.939 jobs/s, wait 1395.59 ms; 2w: 1.5239s, 7.875 jobs/s, wait 633.15 ms; 4w: 0.7606s, 15.776 jobs/s, wait 252.38 ms. 2 workers: median 1.5239s vs 1 worker 3.0468s (2.00x) because two W(250) waits overlap per wave (6 waves of 250 ms = 1.5 s ideal); mean queue wait drops from 1395.59 to 633.15 ms. File: results/benchmark_t17.csv",
       "passed": true,
       "data": {
         "raw": [
@@ -228,112 +228,112 @@
             "workers": 1,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 3.0373,
-            "throughput_jobs_s": 3.951,
-            "mean_queue_wait_ms": 1392.91,
-            "trace_from_event": 1423
+            "elapsed_s": 3.0468,
+            "throughput_jobs_s": 3.939,
+            "mean_queue_wait_ms": 1395.59,
+            "trace_from_event": 1437
           },
           {
             "workers": 1,
             "run": 2,
             "jobs_completed": 12,
-            "elapsed_s": 3.0437,
-            "throughput_jobs_s": 3.943,
-            "mean_queue_wait_ms": 1396.31,
-            "trace_from_event": 1473
+            "elapsed_s": 3.047,
+            "throughput_jobs_s": 3.938,
+            "mean_queue_wait_ms": 1397.32,
+            "trace_from_event": 1487
           },
           {
             "workers": 1,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 3.0506,
-            "throughput_jobs_s": 3.934,
-            "mean_queue_wait_ms": 1396.22,
-            "trace_from_event": 1523
+            "elapsed_s": 3.0389,
+            "throughput_jobs_s": 3.949,
+            "mean_queue_wait_ms": 1392.07,
+            "trace_from_event": 1537
           },
           {
             "workers": 2,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 1.5154,
-            "throughput_jobs_s": 7.919,
-            "mean_queue_wait_ms": 631.82,
-            "trace_from_event": 1575
+            "elapsed_s": 1.5185,
+            "throughput_jobs_s": 7.902,
+            "mean_queue_wait_ms": 633.15,
+            "trace_from_event": 1589
           },
           {
             "workers": 2,
             "run": 2,
             "jobs_completed": 12,
-            "elapsed_s": 1.5281,
-            "throughput_jobs_s": 7.853,
-            "mean_queue_wait_ms": 636.88,
-            "trace_from_event": 1635
+            "elapsed_s": 1.5239,
+            "throughput_jobs_s": 7.875,
+            "mean_queue_wait_ms": 635.1,
+            "trace_from_event": 1649
           },
           {
             "workers": 2,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 1.5247,
-            "throughput_jobs_s": 7.871,
-            "mean_queue_wait_ms": 635.31,
-            "trace_from_event": 1697
+            "elapsed_s": 1.5271,
+            "throughput_jobs_s": 7.858,
+            "mean_queue_wait_ms": 632.23,
+            "trace_from_event": 1709
           },
           {
             "workers": 4,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 0.7614,
-            "throughput_jobs_s": 15.761,
-            "mean_queue_wait_ms": 252.61,
-            "trace_from_event": 1763
+            "elapsed_s": 0.7569,
+            "throughput_jobs_s": 15.854,
+            "mean_queue_wait_ms": 251.65,
+            "trace_from_event": 1775
           },
           {
             "workers": 4,
             "run": 2,
             "jobs_completed": 12,
-            "elapsed_s": 0.7631,
-            "throughput_jobs_s": 15.726,
-            "mean_queue_wait_ms": 253.79,
-            "trace_from_event": 1849
+            "elapsed_s": 0.7645,
+            "throughput_jobs_s": 15.697,
+            "mean_queue_wait_ms": 253.67,
+            "trace_from_event": 1863
           },
           {
             "workers": 4,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 0.7642,
-            "throughput_jobs_s": 15.704,
-            "mean_queue_wait_ms": 254.34,
-            "trace_from_event": 1929
+            "elapsed_s": 0.7606,
+            "throughput_jobs_s": 15.776,
+            "mean_queue_wait_ms": 252.38,
+            "trace_from_event": 1949
           }
         ],
         "summary": [
           {
             "workers": 1,
             "runs": 3,
-            "median_elapsed_s": 3.0437,
-            "median_throughput_jobs_s": 3.943,
-            "median_mean_queue_wait_ms": 1396.22
+            "median_elapsed_s": 3.0468,
+            "median_throughput_jobs_s": 3.939,
+            "median_mean_queue_wait_ms": 1395.59
           },
           {
             "workers": 2,
             "runs": 3,
-            "median_elapsed_s": 1.5247,
-            "median_throughput_jobs_s": 7.871,
-            "median_mean_queue_wait_ms": 635.31
+            "median_elapsed_s": 1.5239,
+            "median_throughput_jobs_s": 7.875,
+            "median_mean_queue_wait_ms": 633.15
           },
           {
             "workers": 4,
             "runs": 3,
-            "median_elapsed_s": 0.7631,
-            "median_throughput_jobs_s": 15.726,
-            "median_mean_queue_wait_ms": 253.79
+            "median_elapsed_s": 0.7606,
+            "median_throughput_jobs_s": 15.776,
+            "median_mean_queue_wait_ms": 252.38
           }
         ]
       },
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-1399-1986",
+      "trace_ref": "results/trace.jsonl#events-1413-2002",
       "duration_s": 16.01,
-      "run_at": "2026-12-25T07:28:24+00:00"
+      "run_at": "2026-12-25T07:38:46+00:00"
     },
     {
       "test_id": "T18",
@@ -344,22 +344,22 @@
       "observed": "late job: service is stopping; not accepting new jobs; drained 3/3; final log: waiting 0, running 0, workers joined 1; files closed True",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-1987-2040",
+      "trace_ref": "results/trace.jsonl#events-2003-2056",
       "duration_s": 0.32,
-      "run_at": "2026-12-25T07:28:24+00:00"
+      "run_at": "2026-12-25T07:38:46+00:00"
     },
     {
       "test_id": "T19",
       "title": "Race condition",
       "settings": "2 workers; same barrier schedule in both runs, only the lock differs",
       "input": "2 jobs x 100 increments on 2 workers, unlocked then locked",
-      "expected": "Both runs use 2 distinct overlapping worker threads; unlocked loses updates (< 200); locked reaches 200",
-      "observed": "unlocked final 100 (lost 100), workers ['W1', 'W2'], overlapped True; locked final 200, workers ['W1', 'W2'], overlapped True",
+      "expected": "Both runs use 2 distinct worker threads running concurrently; unlocked loses updates (< 200); locked reaches 200",
+      "observed": "unlocked final 100 (lost 100), workers ['W1', 'W2'], concurrent True; locked final 200, workers ['W1', 'W2'], concurrent True",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-2041-2100",
+      "trace_ref": "results/trace.jsonl#events-2057-2112",
       "duration_s": 0.01,
-      "run_at": "2026-12-25T07:28:24+00:00"
+      "run_at": "2026-12-25T07:38:46+00:00"
     },
     {
       "test_id": "T20",
@@ -370,9 +370,9 @@
       "observed": "timeouts on second lock: 2; global-order acquisitions 4; states Completed/Completed",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-2101-2146",
-      "duration_s": 0.25,
-      "run_at": "2026-12-25T07:28:24+00:00"
+      "trace_ref": "results/trace.jsonl#events-2113-2158",
+      "duration_s": 0.26,
+      "run_at": "2026-12-25T07:38:46+00:00"
     },
     {
       "test_id": "T21",
@@ -380,7 +380,7 @@
       "settings": "FCFS, capacity 20, workers [1, 2, 4, 8] x 3 runs",
       "input": "12 x W(250) preloaded (T17 protocol)",
       "expected": "12 raw runs and 4 median rows; explain sub-linear speedup",
-      "observed": "medians: 1w 3.0499s; 2w 1.5309s; 4w 0.7649s; 8w 0.5059s. 8 workers give 6.03x, not 8x: 12 jobs need ceil(12/8)=2 waves of 250 ms, so 4 workers idle in the last wave, plus dispatch/thread wake-up overhead. File: results/benchmark_t21.csv",
+      "observed": "medians: 1w 3.0373s; 2w 1.5213s; 4w 0.7629s; 8w 0.5067s. 8 workers give 5.99x, not 8x: 12 jobs need ceil(12/8)=2 waves of 250 ms, so 4 workers idle in the last wave, plus dispatch/thread wake-up overhead. File: results/benchmark_t21.csv",
       "passed": true,
       "data": {
         "raw": [
@@ -388,146 +388,146 @@
             "workers": 1,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 3.0546,
-            "throughput_jobs_s": 3.929,
-            "mean_queue_wait_ms": 1400.88,
-            "trace_from_event": 2165
+            "elapsed_s": 3.0462,
+            "throughput_jobs_s": 3.939,
+            "mean_queue_wait_ms": 1396.29,
+            "trace_from_event": 2177
           },
           {
             "workers": 1,
             "run": 2,
             "jobs_completed": 12,
-            "elapsed_s": 3.0479,
-            "throughput_jobs_s": 3.937,
-            "mean_queue_wait_ms": 1396.18,
-            "trace_from_event": 2215
+            "elapsed_s": 3.0373,
+            "throughput_jobs_s": 3.951,
+            "mean_queue_wait_ms": 1393.74,
+            "trace_from_event": 2227
           },
           {
             "workers": 1,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 3.0499,
-            "throughput_jobs_s": 3.935,
-            "mean_queue_wait_ms": 1397.28,
-            "trace_from_event": 2265
+            "elapsed_s": 3.0282,
+            "throughput_jobs_s": 3.963,
+            "mean_queue_wait_ms": 1387.82,
+            "trace_from_event": 2277
           },
           {
             "workers": 2,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 1.5303,
-            "throughput_jobs_s": 7.842,
-            "mean_queue_wait_ms": 637.6,
-            "trace_from_event": 2317
+            "elapsed_s": 1.5205,
+            "throughput_jobs_s": 7.892,
+            "mean_queue_wait_ms": 633.35,
+            "trace_from_event": 2329
           },
           {
             "workers": 2,
             "run": 2,
             "jobs_completed": 12,
-            "elapsed_s": 1.5309,
-            "throughput_jobs_s": 7.839,
-            "mean_queue_wait_ms": 636.19,
-            "trace_from_event": 2377
+            "elapsed_s": 1.5213,
+            "throughput_jobs_s": 7.888,
+            "mean_queue_wait_ms": 632.71,
+            "trace_from_event": 2391
           },
           {
             "workers": 2,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 1.5316,
-            "throughput_jobs_s": 7.835,
-            "mean_queue_wait_ms": 634.68,
-            "trace_from_event": 2439
+            "elapsed_s": 1.5289,
+            "throughput_jobs_s": 7.849,
+            "mean_queue_wait_ms": 633.29,
+            "trace_from_event": 2453
           },
           {
             "workers": 4,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 0.7655,
-            "throughput_jobs_s": 15.675,
-            "mean_queue_wait_ms": 254.29,
-            "trace_from_event": 2503
+            "elapsed_s": 0.7629,
+            "throughput_jobs_s": 15.729,
+            "mean_queue_wait_ms": 255.31,
+            "trace_from_event": 2519
           },
           {
             "workers": 4,
             "run": 2,
             "jobs_completed": 12,
             "elapsed_s": 0.7649,
-            "throughput_jobs_s": 15.688,
-            "mean_queue_wait_ms": 254.89,
-            "trace_from_event": 2589
+            "throughput_jobs_s": 15.689,
+            "mean_queue_wait_ms": 254.26,
+            "trace_from_event": 2599
           },
           {
             "workers": 4,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 0.7612,
-            "throughput_jobs_s": 15.764,
-            "mean_queue_wait_ms": 253.48,
-            "trace_from_event": 2671
+            "elapsed_s": 0.7628,
+            "throughput_jobs_s": 15.732,
+            "mean_queue_wait_ms": 252.16,
+            "trace_from_event": 2689
           },
           {
             "workers": 8,
             "run": 1,
             "jobs_completed": 12,
-            "elapsed_s": 0.5029,
-            "throughput_jobs_s": 23.863,
-            "mean_queue_wait_ms": 84.11,
-            "trace_from_event": 2759
+            "elapsed_s": 0.5067,
+            "throughput_jobs_s": 23.683,
+            "mean_queue_wait_ms": 84.07,
+            "trace_from_event": 2783
           },
           {
             "workers": 8,
             "run": 2,
             "jobs_completed": 12,
-            "elapsed_s": 0.5059,
-            "throughput_jobs_s": 23.719,
-            "mean_queue_wait_ms": 84.15,
-            "trace_from_event": 2907
+            "elapsed_s": 0.5082,
+            "throughput_jobs_s": 23.612,
+            "mean_queue_wait_ms": 84.42,
+            "trace_from_event": 2925
           },
           {
             "workers": 8,
             "run": 3,
             "jobs_completed": 12,
-            "elapsed_s": 0.5102,
-            "throughput_jobs_s": 23.521,
-            "mean_queue_wait_ms": 84.41,
-            "trace_from_event": 3073
+            "elapsed_s": 0.5055,
+            "throughput_jobs_s": 23.738,
+            "mean_queue_wait_ms": 84.49,
+            "trace_from_event": 3067
           }
         ],
         "summary": [
           {
             "workers": 1,
             "runs": 3,
-            "median_elapsed_s": 3.0499,
-            "median_throughput_jobs_s": 3.935,
-            "median_mean_queue_wait_ms": 1397.28
+            "median_elapsed_s": 3.0373,
+            "median_throughput_jobs_s": 3.951,
+            "median_mean_queue_wait_ms": 1393.74
           },
           {
             "workers": 2,
             "runs": 3,
-            "median_elapsed_s": 1.5309,
-            "median_throughput_jobs_s": 7.839,
-            "median_mean_queue_wait_ms": 636.19
+            "median_elapsed_s": 1.5213,
+            "median_throughput_jobs_s": 7.888,
+            "median_mean_queue_wait_ms": 633.29
           },
           {
             "workers": 4,
             "runs": 3,
-            "median_elapsed_s": 0.7649,
-            "median_throughput_jobs_s": 15.688,
-            "median_mean_queue_wait_ms": 254.29
+            "median_elapsed_s": 0.7629,
+            "median_throughput_jobs_s": 15.729,
+            "median_mean_queue_wait_ms": 254.26
           },
           {
             "workers": 8,
             "runs": 3,
-            "median_elapsed_s": 0.5059,
-            "median_throughput_jobs_s": 23.719,
-            "median_mean_queue_wait_ms": 84.15
+            "median_elapsed_s": 0.5067,
+            "median_throughput_jobs_s": 23.683,
+            "median_mean_queue_wait_ms": 84.42
           }
         ]
       },
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-2147-3180",
-      "duration_s": 17.59,
-      "run_at": "2026-12-25T07:28:42+00:00"
+      "trace_ref": "results/trace.jsonl#events-2159-3156",
+      "duration_s": 17.55,
+      "run_at": "2026-12-25T07:39:04+00:00"
     },
     {
       "test_id": "T22",
@@ -535,38 +535,38 @@
       "settings": "FCFS, capacity 20, 1 and 4 workers, 3 trials",
       "input": "12 jobs: 10,000 locked increments  vs  12 x (write+fsync+read 4 KiB)",
       "expected": "Elapsed and process CPU time reported for both kinds",
-      "observed": "cpu 1w: elapsed 0.0242s, CPU 0.0242s; cpu 4w: elapsed 0.0165s, CPU 0.0165s; file_io 1w: elapsed 0.0072s, CPU 0.0042s; file_io 4w: elapsed 0.0031s, CPU 0.0071s. Speedup 1->4 workers: CPU 1.47x, file I/O 2.32x. CPU jobs share one lock and the GIL, so threads add little; fsync waits release the GIL and can overlap. File: results/t22_cpu_vs_io.csv",
+      "observed": "cpu 1w: elapsed 0.0249s, CPU 0.0249s; cpu 4w: elapsed 0.0163s, CPU 0.0164s; file_io 1w: elapsed 0.0068s, CPU 0.0042s; file_io 4w: elapsed 0.0032s, CPU 0.0075s. Speedup 1->4 workers: CPU 1.53x, file I/O 2.12x. CPU jobs share one lock and the GIL, so threads add little; fsync waits release the GIL and can overlap. File: results/t22_cpu_vs_io.csv",
       "passed": true,
       "data": [
         {
           "kind": "cpu",
           "workers": 1,
           "trial": 1,
-          "elapsed_s": 0.0365,
-          "process_cpu_s": 0.0367,
+          "elapsed_s": 0.0395,
+          "process_cpu_s": 0.0396,
           "completed": 12
         },
         {
           "kind": "cpu",
           "workers": 1,
           "trial": 2,
-          "elapsed_s": 0.0242,
-          "process_cpu_s": 0.0242,
+          "elapsed_s": 0.0249,
+          "process_cpu_s": 0.0249,
           "completed": 12
         },
         {
           "kind": "cpu",
           "workers": 1,
           "trial": 3,
-          "elapsed_s": 0.0191,
-          "process_cpu_s": 0.0191,
+          "elapsed_s": 0.0195,
+          "process_cpu_s": 0.0195,
           "completed": 12
         },
         {
           "kind": "cpu",
           "workers": 4,
           "trial": 1,
-          "elapsed_s": 0.0172,
+          "elapsed_s": 0.0171,
           "process_cpu_s": 0.0172,
           "completed": 12
         },
@@ -574,8 +574,8 @@
           "kind": "cpu",
           "workers": 4,
           "trial": 2,
-          "elapsed_s": 0.0165,
-          "process_cpu_s": 0.0165,
+          "elapsed_s": 0.0163,
+          "process_cpu_s": 0.0164,
           "completed": 12
         },
         {
@@ -590,15 +590,15 @@
           "kind": "file_io",
           "workers": 1,
           "trial": 1,
-          "elapsed_s": 0.008,
-          "process_cpu_s": 0.0051,
+          "elapsed_s": 0.0083,
+          "process_cpu_s": 0.0043,
           "completed": 12
         },
         {
           "kind": "file_io",
           "workers": 1,
           "trial": 2,
-          "elapsed_s": 0.0072,
+          "elapsed_s": 0.0068,
           "process_cpu_s": 0.0042,
           "completed": 12
         },
@@ -606,16 +606,16 @@
           "kind": "file_io",
           "workers": 1,
           "trial": 3,
-          "elapsed_s": 0.0051,
-          "process_cpu_s": 0.0032,
+          "elapsed_s": 0.0057,
+          "process_cpu_s": 0.0036,
           "completed": 12
         },
         {
           "kind": "file_io",
           "workers": 4,
           "trial": 1,
-          "elapsed_s": 0.003,
-          "process_cpu_s": 0.0071,
+          "elapsed_s": 0.0032,
+          "process_cpu_s": 0.0077,
           "completed": 12
         },
         {
@@ -623,22 +623,22 @@
           "workers": 4,
           "trial": 2,
           "elapsed_s": 0.0031,
-          "process_cpu_s": 0.007,
+          "process_cpu_s": 0.0075,
           "completed": 12
         },
         {
           "kind": "file_io",
           "workers": 4,
           "trial": 3,
-          "elapsed_s": 0.0033,
-          "process_cpu_s": 0.0073,
+          "elapsed_s": 0.0032,
+          "process_cpu_s": 0.0074,
           "completed": 12
         }
       ],
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-3181-4034",
+      "trace_ref": "results/trace.jsonl#events-3157-4022",
       "duration_s": 0.17,
-      "run_at": "2026-12-25T07:28:42+00:00"
+      "run_at": "2026-12-25T07:39:04+00:00"
     },
     {
       "test_id": "T23",
@@ -649,9 +649,9 @@
       "observed": "4 MiB job waited while 6 MiB held: True; ran after release: True; 9 MiB: impossible: needs 9 units, budget is 8; usage range [0, 6] of 8 MiB, final 0",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-4035-4097",
+      "trace_ref": "results/trace.jsonl#events-4023-4087",
       "duration_s": 0.41,
-      "run_at": "2026-12-25T07:28:43+00:00"
+      "run_at": "2026-12-25T07:39:04+00:00"
     },
     {
       "test_id": "T24",
@@ -662,9 +662,9 @@
       "observed": "sums [12, 12, 12, 12]; failure exit codes [2, 2]; live children 0 (peak 1)",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-4098-4207",
-      "duration_s": 0.18,
-      "run_at": "2026-12-25T07:28:43+00:00"
+      "trace_ref": "results/trace.jsonl#events-4088-4189",
+      "duration_s": 0.17,
+      "run_at": "2026-12-25T07:39:05+00:00"
     },
     {
       "test_id": "T25",
@@ -672,12 +672,12 @@
       "settings": "FCFS, 3 workers, capacity 100, sample every 50 ms",
       "input": "90 CPU jobs x 10000 increments",
       "expected": "Timestamped CPU % and RSS (MiB) before, during and after",
-      "observed": "before: mean CPU 11.1%, max RSS 19.34 MiB; during: mean CPU 87.8%, max RSS 19.56 MiB; after: mean CPU 9.3%, max RSS 19.59 MiB; 22 samples; counter 900000. File: results/t25_monitor.csv",
+      "observed": "before: mean CPU 11.2%, max RSS 19.67 MiB; during: mean CPU 89.8%, max RSS 20.0 MiB; after: mean CPU 0.6%, max RSS 20.0 MiB; 22 samples; counter 900000. File: results/t25_monitor.csv",
       "passed": true,
       "opts": null,
-      "trace_ref": "results/trace.jsonl#events-4208-4519",
-      "duration_s": 1.17,
-      "run_at": "2026-12-25T07:28:44+00:00"
+      "trace_ref": "results/trace.jsonl#events-4190-4503",
+      "duration_s": 1.2,
+      "run_at": "2026-12-25T07:39:06+00:00"
     }
   ]
 }

@@ -58,6 +58,15 @@ def overlaps(intervals):
     return any(s[i + 1][0] < s[i][1] for i in range(len(s) - 1))
 
 
+def ran_concurrently(eng, start, job_ids):
+    """True if every job started before any of them finished, judged by event order
+    (event numbers), so the check does not depend on clock resolution."""
+    starts = {e["job_id"]: e["n"] for e in ev(eng, start, "started") if e["job_id"] in job_ids}
+    ends = [e["n"] for e in ev(eng, start) if e["event"] in ("completed", "failed")
+            and e.get("job_id") in job_ids]
+    return len(starts) == len(job_ids) and bool(ends) and max(starts.values()) < min(ends)
+
+
 def peak_overlap(intervals):
     points = sorted([(a, 1) for a, _ in intervals] + [(b, -1) for _, b in intervals],
                     key=lambda p: (p[0], p[1]))
@@ -311,23 +320,24 @@ def t13(eng, rounds=10, **o):
     start = eng.last_event()
     times, all_ok, concurrent = [], True, 0
     for _ in range(int(rounds)):
+        rs = eng.last_event()
         eng.hold_dispatch()
         a = eng.submit("locks", {"order": ["A", "B"], "hold_ms": 50})["id"]
         b = eng.submit("locks", {"order": ["B", "A"], "hold_ms": 50})["id"]
         t = eng.release_dispatch()
         finished = eng.wait_idle(5)
-        dt = time.monotonic() - t
+        dt = time.perf_counter() - t
         times.append(round(dt, 3))
         ja, jb = eng.jobs[a], eng.jobs[b]
         all_ok &= finished and dt < 5 and ja.state == jb.state == "Completed"
-        concurrent += ja.worker != jb.worker and overlaps([(ja.started, ja.finished), (jb.started, jb.finished)])
+        concurrent += ja.worker != jb.worker and ran_concurrently(eng, rs, [a, b])
     reqs = ev(eng, start, "lock_request")
     orders = {tuple(e["acquire_order"]) for e in reqs}
     ok = all_ok and orders == {("A", "B")} and concurrent == int(rounds)
     return dict(settings="FCFS, 3 workers, capacity 100",
                 input=f"{rounds} rounds: job1 requests A->B, job2 requests B->A, hold 50 ms",
                 expected="Both finish every round within 5 s; locks always taken in global order A->B",
-                observed=f"round times (s) {times}; rounds with both jobs on different, overlapping "
+                observed=f"round times (s) {times}; rounds with both jobs on different, concurrent "
                          f"workers {concurrent}/{rounds}; actual acquire orders {sorted(orders)}; "
                          f"acquire/release events {len(ev(eng, start, 'lock_acquire'))}/"
                          f"{len(ev(eng, start, 'lock_release'))}", passed=ok)
@@ -444,7 +454,7 @@ def t17(eng, **o):
             f"per wave (6 waves of 250 ms = 1.5 s ideal); mean queue wait drops from "
             f"{m[1]['median_mean_queue_wait_ms']} to {m[2]['median_mean_queue_wait_ms']} ms")
     return dict(settings="FCFS, capacity 20, 1/2/4 workers x 3 runs",
-                input="12 x W(250) preloaded, timed from dispatch release (monotonic clock)",
+                input="12 x W(250) preloaded, timed from dispatch release (time.perf_counter, a monotonic clock)",
                 expected="9 raw runs + 3 median rows, every run completes 12 jobs",
                 observed="medians " + "; ".join(
                     f"{s['workers']}w: {s['median_elapsed_s']}s, {s['median_throughput_jobs_s']} jobs/s, "
@@ -484,6 +494,7 @@ def t19(eng, n=100, **o):
     out, workers, overlap = {}, {}, {}
     for locked in (False, True):
         fresh(eng, workers=2, capacity=20)
+        start = eng.last_event()
         ctx = f"race-{'locked' if locked else 'unlocked'}"
         RES.contexts[ctx] = {"value": 0, "locked": locked, "lock": threading.Lock(),
                              "barrier": threading.Barrier(2, timeout=5)}
@@ -492,18 +503,17 @@ def t19(eng, n=100, **o):
         js = [eng.jobs[i] for i in ids]
         out[locked] = RES.contexts[ctx]["value"]
         workers[locked] = sorted({j.worker for j in js})
-        overlap[locked] = overlaps([(j.started, j.finished) for j in js]) \
-            and all(j.state == "Completed" for j in js)
+        overlap[locked] = ran_concurrently(eng, start, ids) and all(j.state == "Completed" for j in js)
     target = 2 * int(n)
     ok = out[False] < target and out[True] == target \
         and all(len(w) == 2 for w in workers.values()) and all(overlap.values())
     return dict(settings="2 workers; same barrier schedule in both runs, only the lock differs",
                 input=f"2 jobs x {n} increments on 2 workers, unlocked then locked",
-                expected=f"Both runs use 2 distinct overlapping worker threads; unlocked loses "
+                expected=f"Both runs use 2 distinct worker threads running concurrently; unlocked loses "
                          f"updates (< {target}); locked reaches {target}",
                 observed=f"unlocked final {out[False]} (lost {target - out[False]}), workers "
-                         f"{workers[False]}, overlapped {overlap[False]}; locked final {out[True]}, "
-                         f"workers {workers[True]}, overlapped {overlap[True]}", passed=ok)
+                         f"{workers[False]}, concurrent {overlap[False]}; locked final {out[True]}, "
+                         f"workers {workers[True]}, concurrent {overlap[True]}", passed=ok)
 
 
 def t20(eng, timeout_ms=200, **o):
@@ -557,7 +567,7 @@ def t22(eng, trials=3, **o):
                 t0 = eng.release_dispatch()
                 eng.wait_idle(60)
                 rows.append({"kind": kind, "workers": w, "trial": trial,
-                             "elapsed_s": round(time.monotonic() - t0, 4),
+                             "elapsed_s": round(time.perf_counter() - t0, 4),
                              "process_cpu_s": round(time.process_time() - c0, 4),
                              "completed": eng.snapshot()["counts"]["Completed"]})
     os.makedirs(RESULTS_DIR, exist_ok=True)
@@ -566,14 +576,17 @@ def t22(eng, trials=3, **o):
         w.writeheader()
         w.writerows(rows)
     med = lambda k, wk, key: statistics.median(r[key] for r in rows if r["kind"] == k and r["workers"] == wk)
+    def ratio(k):
+        slow, fast = med(k, 1, "elapsed_s"), med(k, 4, "elapsed_s")
+        return f"{slow / fast:.2f}x" if fast > 0 else "n/a (below clock resolution)"
+
     ok = all(r["completed"] == 12 for r in rows)
     return dict(settings=f"FCFS, capacity 20, 1 and 4 workers, {trials} trials",
                 input="12 jobs: 10,000 locked increments  vs  12 x (write+fsync+read 4 KiB)",
                 expected="Elapsed and process CPU time reported for both kinds",
                 observed="; ".join(f"{k} {wk}w: elapsed {med(k, wk, 'elapsed_s')}s, CPU {med(k, wk, 'process_cpu_s')}s"
                                    for k in ("cpu", "file_io") for wk in (1, 4))
-                         + f". Speedup 1->4 workers: CPU {med('cpu', 1, 'elapsed_s') / med('cpu', 4, 'elapsed_s'):.2f}x, "
-                           f"file I/O {med('file_io', 1, 'elapsed_s') / med('file_io', 4, 'elapsed_s'):.2f}x. CPU jobs "
+                         + f". Speedup 1->4 workers: CPU {ratio('cpu')}, file I/O {ratio('file_io')}. CPU jobs "
                            "share one lock and the GIL, so threads add little; fsync waits release the GIL and "
                            "can overlap. File: results/t22_cpu_vs_io.csv",
                 passed=ok, data=rows)
@@ -682,7 +695,7 @@ class TestCenter:
         with RUN_LOCK:
             self.status["running"] = tid
             first = self.eng.log("test_start", test_id=tid, opts=opts or None)
-            t0 = time.monotonic()
+            t0 = time.perf_counter()
             try:
                 row = fn(self.eng, **opts)
             except Exception as e:
@@ -700,7 +713,7 @@ class TestCenter:
             last = self.eng.log("test_end", test_id=tid, passed=row["passed"])
             row = {"test_id": tid, "title": title, **row, "passed": bool(row["passed"]),
                    "opts": opts or None, "trace_ref": f"results/trace.jsonl#events-{first}-{last}",
-                   "duration_s": round(time.monotonic() - t0, 2),
+                   "duration_s": round(time.perf_counter() - t0, 2),
                    "run_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             self.results[tid] = row
             self.status["running"] = None
