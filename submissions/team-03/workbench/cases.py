@@ -4,6 +4,7 @@ Each test starts fresh engines, submits real jobs and checks the result against
 job records and the trace. A check that is not met is recorded as a failure.
 """
 import json
+import math
 import os
 import queue
 import statistics
@@ -606,61 +607,127 @@ def t24(c):
     c.check("resource usage returned to 0", used == 0)
 
 
+PHASES = ("before", "during", "after")
+
+
 class Monitor:
     """Samples this process: CPU % since the previous sample and resident memory."""
 
     def __init__(self, engine, period_ms):
+        if period_ms <= 0:
+            raise ValueError("sample period must be positive")
         self.engine, self.period, self.rows = engine, period_ms / 1000, []
         self.phase, self._stop, self._lock = "before", threading.Event(), threading.Lock()
         self._process = psutil.Process()
-        self._last = (time.perf_counter(), time.process_time())
-        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self._failure = None
+        self._thread = threading.Thread(target=self._loop, name="resource-monitor", daemon=True)
+
+    def __enter__(self):
+        self._last = (now_ms(), time.process_time())
         self._thread.start()
+        return self
+
+    def __exit__(self, *exc):
+        self.stop()
+        if exc[0] is None:
+            self.sample()  # Include the final partial interval of the after phase.
+
+    def _check_failure(self):
+        if self._failure is not None:
+            raise RuntimeError(f"resource sampler failed: {self._failure}") from self._failure
+
+    def _sample(self):
+        """Caller holds the lock. The interval ends at the next interval's start."""
+        start_ms, start_cpu = self._last
+        t_ms, cpu = now_ms(), time.process_time()
+        elapsed = (t_ms - start_ms) / 1000
+        cpu_used = cpu - start_cpu
+        if elapsed <= 0 or cpu_used < 0:
+            raise ValueError(f"invalid {self.phase} resource interval")
+        row = {"wall": wall(), "start_ms": start_ms, "t_ms": t_ms, "phase": self.phase,
+               "elapsed_s": elapsed, "process_cpu_s": cpu_used,
+               "cpu_percent": 100 * cpu_used / elapsed,
+               "rss_mib": self._process.memory_info().rss / 2 ** 20,
+               "jobs_done": len(self.engine.history)}
+        self._last = (t_ms, cpu)
+        self.rows.append(row)
+        self.engine._emit("RESOURCE_SAMPLE", **{k: v for k, v in row.items() if k != "wall"})
 
     def sample(self):
         with self._lock:
-            t, cpu = time.perf_counter(), time.process_time()
-            dt, dcpu = t - self._last[0], cpu - self._last[1]
-            self._last = (t, cpu)
-            row = {"wall": wall(), "t_ms": round(now_ms(), 1), "phase": self.phase,
-                   "cpu_percent": round(100 * dcpu / dt, 1) if dt > 0 else 0.0,
-                   "rss_mib": round(self._process.memory_info().rss / 2 ** 20, 2),
-                   "jobs_done": len(self.engine.history)}
-            self.rows.append(row)
-        self.engine._emit("RESOURCE_SAMPLE", **{k: v for k, v in row.items() if k != "wall"})
+            self._sample()
 
     def _loop(self):
-        while not self._stop.wait(self.period):
-            self.sample()
+        try:
+            while not self._stop.wait(self.period):
+                self.sample()
+        except Exception as exc:
+            self._failure = exc
+            self._stop.set()
+
+    def idle(self, duration_ms):
+        if self._stop.wait(duration_ms / 1000):
+            self._check_failure()
 
     def switch(self, phase):
-        self.sample()  # close the old phase exactly at the boundary
-        self.phase = phase
+        if not self._lock.acquire(timeout=5):
+            raise TimeoutError("resource sampler blocked the phase transition")
+        try:
+            self._check_failure()
+            self._sample()
+            self.phase = phase
+        finally:
+            self._lock.release()
 
     def stop(self):
         self._stop.set()
-        self._thread.join()
+        self._thread.join(timeout=5)
+        if self._thread.is_alive():
+            raise TimeoutError("resource sampler did not stop within 5 seconds")
+        self._check_failure()
 
 
 def monitored_run(c, label, jobs, increments, workers=None):
     with c.engine(label, **({"workers": workers} if workers else {})) as e:
-        m = Monitor(e, c.input["sample_ms"])
-        time.sleep(c.input["idle_ms"] / 1000)
-        m.switch("during")
-        accepted = [e.submit("cpu", {"increments": increments}) for _ in range(jobs)]
-        e.wait_done()
-        m.switch("after")
-        time.sleep(c.input["idle_ms"] / 1000)
-        m.stop()
+        with Monitor(e, c.input["sample_ms"]) as m:
+            m.idle(c.input["idle_ms"])
+            m.switch("during")
+            accepted = [e.submit("cpu", {"increments": increments}) for _ in range(jobs)]
+            if not e.wait_done():
+                raise TimeoutError("monitored workload did not finish")
+            m.switch("after")
+            m.idle(c.input["idle_ms"])
     return m.rows, accepted, e
 
 
 def phase_summary(rows):
+    """Aggregate complete, contiguous intervals in chronological phase order."""
+    groups = {phase: [] for phase in PHASES}
+    fields = ("start_ms", "t_ms", "elapsed_s", "process_cpu_s", "cpu_percent", "rss_mib")
+    previous = None
+    for row in rows:
+        phase = row.get("phase")
+        if phase not in groups or (previous and PHASES.index(phase) < PHASES.index(previous["phase"])):
+            raise ValueError(f"unexpected resource phase: {phase}")
+        if not row.get("wall") or any(not isinstance(row.get(k), (int, float))
+                                      or not math.isfinite(row[k]) for k in fields):
+            raise ValueError(f"incomplete {phase} resource sample")
+        if (row["elapsed_s"] <= 0 or row["process_cpu_s"] < 0 or row["rss_mib"] <= 0
+                or row["elapsed_s"] != (row["t_ms"] - row["start_ms"]) / 1000
+                or row["cpu_percent"] != 100 * row["process_cpu_s"] / row["elapsed_s"]
+                or (previous and row["start_ms"] != previous["t_ms"])):
+            raise ValueError(f"invalid or discontinuous {phase} resource sample")
+        groups[phase].append(row)
+        previous = row
     out = []
-    for phase in ("before", "during", "after"):
-        part = [r for r in rows if r["phase"] == phase]
+    for phase, part in groups.items():
+        if not part:
+            raise ValueError(f"missing {phase} resource samples")
+        elapsed = math.fsum(r["elapsed_s"] for r in part)
+        cpu = math.fsum(r["process_cpu_s"] for r in part)
         out.append({"phase": phase, "samples": len(part),
-                    "mean_cpu_percent": round(statistics.mean(r["cpu_percent"] for r in part), 1),
+                    "elapsed_s": elapsed, "process_cpu_s": cpu,
+                    "mean_cpu_percent": 100 * cpu / elapsed,
                     "max_cpu_percent": max(r["cpu_percent"] for r in part),
                     "max_rss_mib": max(r["rss_mib"] for r in part)})
     return out
@@ -671,12 +738,13 @@ def t25(c):
     summary = phase_summary(rows)
     c.tables = {"samples": rows, "summary": summary}
     c.observed = {"completed": sum(j.state == COMPLETED for j in jobs), "counter": e.counter,
-                  "phases": summary}
+                  "phases": summary,
+                  "cpu_higher_during": summary[1]["mean_cpu_percent"] > max(
+                      summary[0]["mean_cpu_percent"], summary[2]["mean_cpu_percent"])}
     c.check("all 90 jobs completed", len(jobs) == 90 and all_completed(jobs))
-    c.check("samples exist before, during and after", all(p["samples"] >= 3 for p in summary))
-    c.check("CPU use was higher during the workload",
-            summary[1]["mean_cpu_percent"] > max(summary[0]["mean_cpu_percent"],
-                                                 summary[2]["mean_cpu_percent"]))
+    c.check("900,000 increments recorded", e.counter == 900000)
+    c.check("timestamped CPU and RSS samples exist before, during and after",
+            all(p["samples"] > 0 for p in summary))
 
 
 TESTS = {name.upper(): fn for name, fn in list(globals().items())

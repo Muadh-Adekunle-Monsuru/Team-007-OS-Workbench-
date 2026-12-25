@@ -190,12 +190,13 @@ function drawBench(root){
     h("p",{},`Speedup from 1 to 4 workers: CPU ${io.observed.speedup_1_to_4_workers.cpu.toFixed(2)}x, file I/O ${io.observed.speedup_1_to_4_workers.fileio.toFixed(2)}x.`),
     h("details",{},h("summary",{},"12 raw runs"),table(["workload","workers","trial","elapsed ms","CPU ms"],io.tables.runs.map(x=>[x.workload,x.workers,x.trial,(x.elapsed_s*1000).toFixed(1),(x.process_cpu_s*1000).toFixed(1)]))));
   const mon=res.T25;parts.push(h("h2",{},"T25 Resource monitor ",h("button",{onclick:()=>runTests(["T25"])},"Run")));
-  if(mon){const rows=mon.tables.samples;
+  if(mon&&!mon.tables.samples)parts.push(h("p",{className:"bad"},mon.checks.filter(k=>!k.ok).map(k=>k.check).join(", ")));
+  else if(mon){const rows=mon.tables.samples;
     parts.push(line(rows,"cpu_percent","Process CPU, % of one core"),line(rows,"rss_mib","Resident memory, MiB"),
-     table(["phase","samples","mean CPU %","max CPU %","max RSS MiB"],mon.tables.summary.map(x=>[x.phase,x.samples,x.mean_cpu_percent,x.max_cpu_percent,x.max_rss_mib])));}
+     table(["phase","samples","mean CPU %","max CPU %","max RSS MiB"],mon.tables.summary.map(x=>[x.phase,x.samples,x.mean_cpu_percent.toFixed(1),x.max_cpu_percent.toFixed(1),x.max_rss_mib.toFixed(2)])));}
   root.replaceChildren(...parts);}
 function line(rows,key,title){
-  const W=560,H=120,L=36,B=18,t0=rows[0].t_ms,t1=rows.at(-1).t_ms,top=Math.max(...rows.map(r=>r[key]))*1.1||1;
+  const W=560,H=120,L=36,B=18,t0=rows[0].start_ms??rows[0].t_ms,t1=rows.at(-1).t_ms,top=Math.max(...rows.map(r=>r[key]))*1.1||1;
   const x=t=>L+(W-L-6)*(t-t0)/(t1-t0),y=v=>H-B-(H-B-6)*v/top,during=rows.filter(r=>r.phase==="during");
   const g=svg("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":title,style:"width:100%;display:block;margin-bottom:10px"});
   const before=rows.filter(r=>r.phase==="before").at(-1);
@@ -208,7 +209,7 @@ function line(rows,key,title){
   g.onmousemove=e=>{const b=g.getBoundingClientRect(),px=(e.clientX-b.left)*W/b.width;
     const r=rows.reduce((a,c)=>Math.abs(x(c.t_ms)-px)<Math.abs(x(a.t_ms)-px)?c:a);
     cross.setAttribute("x1",x(r.t_ms));cross.setAttribute("x2",x(r.t_ms));cross.setAttribute("visibility","visible");
-    tip(e,`${r.phase}  ${(r.t_ms-t0).toFixed(0)} ms\nCPU ${r.cpu_percent} %\nRSS ${r.rss_mib} MiB`);};
+    tip(e,`${r.phase}  ${(r.t_ms-t0).toFixed(0)} ms\nCPU ${r.cpu_percent.toFixed(1)} %\nRSS ${r.rss_mib.toFixed(2)} MiB`);};
   g.onmouseleave=()=>{cross.setAttribute("visibility","hidden");$("tip").hidden=true;};
   return h("div",{},h("div",{className:"dim"},title),g);}
 
