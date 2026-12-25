@@ -5,6 +5,7 @@ job records and the trace. A check that is not met is recorded as a failure.
 """
 import json
 import os
+import queue
 import statistics
 import threading
 import time
@@ -44,7 +45,8 @@ class Running:
     def __exit__(self, *exc):
         self.engine.release()
         self.engine.request_stop()
-        self.engine.join()
+        if not self.engine.join():
+            raise TimeoutError(f"{self.engine.run}: workers did not stop before the join deadline")
 
 
 def reject_reason(engine, *args, **kwargs):
@@ -162,45 +164,89 @@ def t06(c):
 
 def t07(c):
     with c.engine() as e:
-        e.wait_until(lambda: e.worker_state["W1"]["state"] == "idle")
+        if not e.wait_until(lambda: e.worker_state["W1"]["state"] == "idle"):
+            raise TimeoutError("worker did not become idle")
         time.sleep(c.input["idle_ms"] / 1000)
         job = submit(e, c.input["then"])
         e.wait_done()
-    wake = c.trace.select("WORKER_WAKE")[0]["detail"]
-    c.observed = {**wake, "arrival_to_start_ms": round(job.started - job.submitted, 3),
-                  "mechanism": "threading.Condition.wait() without timeout"}
+    events = c.trace.select("WORKER_BLOCK", "JOB_QUEUED", "WORKER_WAKE", "JOB_RUNNING", run=e.run)
+    # Only the first idle interval can explain this arrival. Shutdown wakes the worker again.
+    interval = events[:4]
+    c.observed = {"events": [ev["event"] for ev in interval],
+                  "trace_lines": [ev["n"] for ev in interval]}
+    blocked = c.observed["events"] == ["WORKER_BLOCK", "JOB_QUEUED", "WORKER_WAKE", "JOB_RUNNING"]
+    if blocked:
+        block, arrival, wake_event, running = interval
+        blocked = (block["detail"]["reason"] == "queue empty"
+                   and block["worker"] == wake_event["worker"] == running["worker"] == job.worker
+                   and arrival["job"] == running["job"] == job.id)
+    c.check("the idle worker blocked, then woke on this job's arrival", blocked)
+    c.check("the job completed", job.state == COMPLETED)
+    if not blocked:
+        return
+    wake = wake_event["detail"]
+    c.observed.update(wake, worker=job.worker, reason=block["detail"]["reason"],
+                      arrival_to_start_ms=round(job.started - job.submitted, 3))
     c.check("the worker slept through the idle period", wake["slept_ms"] >= c.input["idle_ms"] - 5)
     c.check("it woke once, on arrival (no polling)", wake["wakeups"] == 1)
     c.check("it used under 5 ms of CPU while waiting", wake["cpu_ms"] < 5)
-    c.check("the job completed", job.state == COMPLETED)
 
 
 def t08(c):
     clients, each = c.input["clients"], c.input["jobs_per_client"]
-    start, errors = threading.Barrier(clients), []
+    start = threading.Barrier(clients, timeout=5)
+    cancelled = threading.Event()
+    rejections = queue.SimpleQueue()
+    failures = queue.SimpleQueue()
 
     def client(name):
-        start.wait()
-        for i in range(each):
-            try:
-                submit(e, c.input["job"], tag=f"{name}-{i:02}")
-            except Rejected as r:
-                errors.append(str(r))
+        try:
+            start.wait()
+            for i in range(each):
+                if cancelled.is_set():
+                    return
+                try:
+                    submit(e, c.input["job"], tag=f"{name}-{i:02}")
+                except Rejected as r:
+                    rejections.put(str(r))
+        except Exception as exc:
+            failures.put((name, exc))
+            cancelled.set()
+            start.abort()
 
     with c.engine() as e:
-        threads = [threading.Thread(target=client, args=(f"client{k + 1}",)) for k in range(clients)]
-        for t in threads:
-            t.start()
-        for t in threads:
-            t.join()
-        e.wait_done()
+        threads = []
+        deadline = time.monotonic() + 10
+        try:
+            for k in range(clients):
+                name = f"client{k + 1}"
+                thread = threading.Thread(target=client, args=(name,), name=name, daemon=True)
+                thread.start()
+                threads.append(thread)
+            for thread in threads:
+                thread.join(max(0, deadline - time.monotonic()))
+            pending = [thread.name for thread in threads if thread.is_alive()]
+            if pending:
+                raise TimeoutError(f"clients did not finish: {pending}")
+        finally:
+            cancelled.set()
+            start.abort()
+            for thread in threads:
+                if thread.is_alive():
+                    thread.join(1)
+        if not failures.empty():
+            name, exc = failures.get_nowait()
+            raise RuntimeError(f"{name} failed: {type(exc).__name__}: {exc}") from exc
+        if not e.wait_done():
+            raise TimeoutError("client jobs did not finish")
     arrivals = [ev["detail"]["tag"].split("-")[0] for ev in c.trace.select("JOB_QUEUED")]
     done = [j.tag for j in e.history if j.state == COMPLETED]
     runs = [ev["job"] for ev in c.trace.select("JOB_RUNNING")]
     want = {f"client{k + 1}-{i:02}" for k in range(clients) for i in range(each)}
-    c.observed = {"completions": len(done), "distinct_tags": len(set(done)), "rejected": len(errors),
+    c.observed = {"completions": len(done), "distinct_tags": len(set(done)), "rejected": rejections.qsize(),
                   "executions": len(runs),
                   "client_switches_in_arrival_order": sum(a != b for a, b in zip(arrivals, arrivals[1:]))}
+    c.check("no submissions were rejected", rejections.empty())
     c.check("every tag has exactly one completion", len(done) == len(want) and set(done) == want)
     c.check("no job ran twice", len(runs) == len(set(runs)) == len(want))
 
@@ -279,33 +325,48 @@ def t12(c):
     c.check("at least two workers took part", workers >= 2)
 
 
-def lock_orders(c, run):
-    orders = {}
-    for ev in c.trace.select("LOCK_ACQUIRED", run=run):
-        orders.setdefault(ev["job"], []).append(ev["detail"]["lock"])
-    return orders
+def lock_events(c, run, jobs):
+    """Require a complete, ordered lock lifecycle for each expected job."""
+    events = {job.id: [] for job in jobs}
+    for ev in c.trace.select("LOCK_ACQUIRED", "LOCK_RELEASED", run=run):
+        if ev["job"] in events:
+            events[ev["job"]].append((ev["event"], ev["detail"]["lock"]))
+    return events
+
+
+def ordered_locks(events):
+    expected = [("LOCK_ACQUIRED", "A"), ("LOCK_ACQUIRED", "B"),
+                ("LOCK_RELEASED", "B"), ("LOCK_RELEASED", "A")]
+    return len(events) == 2 and all(sequence == expected for sequence in events.values())
 
 
 def t13(c):
-    times, workers, ordered, finished = [], set(), True, True
+    times, workers, rounds = [], set(), []
+    releases = 0
     with c.engine() as e:
-        for _ in range(c.input["rounds"]):
+        for number in range(1, c.input["rounds"] + 1):
             e.hold_dispatch()
             jobs = [e.submit("locks", {"request": r, "hold_ms": c.input["hold_ms"]})
                     for r in c.input["requests"]]
             start = e.release_dispatch()
-            finished &= e.wait_done(c.input["limit_ms"] / 1000) and all_completed(jobs)
-            times.append(round(now_ms() - start, 1))
-            workers |= {j.worker for j in jobs}
-        orders = lock_orders(c, e.run)
-        ordered = all(o == ["A", "B"] for o in orders.values())
-        releases = len(c.trace.select("LOCK_RELEASED"))
-    c.observed = {"round_ms": times, "jobs": len(orders), "all_took_A_before_B": ordered,
+            drained = e.wait_done(c.input["limit_ms"] / 1000)
+            elapsed = now_ms() - start
+            times.append(round(elapsed, 1))
+            workers.update(j.worker for j in jobs if j.worker is not None)
+            events = lock_events(c, e.run, jobs)
+            releases += sum(kind == "LOCK_RELEASED" for seq in events.values() for kind, _ in seq)
+            rounds.append({"round": number, "jobs": events, "finished": drained and all_completed(jobs),
+                           "within_limit": elapsed < c.input["limit_ms"], "ordered": ordered_locks(events)})
+            if not drained:
+                break
+    complete = len(rounds) == c.input["rounds"]
+    ordered = complete and all(r["ordered"] for r in rounds)
+    c.observed = {"round_ms": times, "jobs": sum(len(r["jobs"]) for r in rounds),
+                  "all_took_A_before_B": ordered, "rounds": rounds,
                   "releases": releases, "workers_used": len(workers)}
-    c.check("both jobs finished in every round", finished)
-    c.check("every job locked A before B", ordered and len(orders) == 2 * c.input["rounds"])
-    c.check("every lock was released", releases == 2 * len(orders))
-    c.check("each round took under 5 s", max(times) < c.input["limit_ms"])
+    c.check("both jobs finished in every round", complete and all(r["finished"] for r in rounds))
+    c.check("each job acquired A then B and released B then A in every round", ordered)
+    c.check("each round took under 5 s", complete and all(r["within_limit"] for r in rounds))
     c.check("at least two workers took part", len(workers) >= 2)
 
 
@@ -481,15 +542,15 @@ def t20(c):
         good = [e.submit("locks", {"request": r, "hold_ms": 50}) for r in c.input["requests"]]
         e.wait_done()
     waits = [(j.result or {}).get("waited_ms") for j in bad]
+    events = lock_events(c, e.run, good)
     c.observed = {"opposite_order": [j.error for j in bad], "waited_ms": waits,
-                  "common_order": [j.state for j in good]}
+                  "common_order": [j.state for j in good], "ordered_locks": events}
     c.check("opposite order: both jobs hit the timeout",
             all(j.state == FAILED and "circular wait" in j.error for j in bad))
     c.check("both waited about the configured timeout",
             all(w is not None and w >= timeout - 5 for w in waits))
     c.check("common order: both jobs finished", all_completed(good))
-    c.check("common order: A before B in both",
-            all(o == ["A", "B"] for o in lock_orders(c, e.run).values()))
+    c.check("common order: both jobs acquired A then B and released B then A", ordered_locks(events))
 
 
 def t22(c):
