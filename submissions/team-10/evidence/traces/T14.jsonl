@@ -1,0 +1,15 @@
+{"seq": 1, "t": 1823.699969, "event": "run_started", "run": "T14", "workers": 3, "capacity": 100, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 1823.702121, "event": "queued", "job": "J0001", "type": "child", "params": {"a": 7, "b": 5}, "priority": 0, "client_tag": null, "queued": 1, "running": 0}
+{"seq": 3, "t": 1823.702435, "event": "dispatched", "job": "J0001", "worker": 2, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 4, "t": 1823.703146, "event": "worker_blocked", "worker": 1}
+{"seq": 5, "t": 1823.703368, "event": "worker_blocked", "worker": 3}
+{"seq": 6, "t": 1823.722676, "event": "child_started", "job": "J0001", "parent_pid": 15924, "child_pid": 13788, "ipc": "stdin/stdout pipes", "sent": [7, 5]}
+{"seq": 7, "t": 1823.770111, "event": "child_exited", "job": "J0001", "child_pid": 13788, "exit_code": 0, "timed_out": false, "stderr": null}
+{"seq": 8, "t": 1823.770209, "event": "child_reply", "job": "J0001", "child_pid": 13788, "reply": 12}
+{"seq": 9, "t": 1823.770428, "event": "completed", "job": "J0001", "worker": 2, "result": 12, "error": null, "queued": 0, "running": 0}
+{"seq": 10, "t": 1823.770496, "event": "worker_blocked", "worker": 2}
+{"seq": 11, "t": 1823.770595, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 12, "t": 1823.77074, "event": "worker_woke", "worker": 2}
+{"seq": 13, "t": 1823.770837, "event": "worker_woke", "worker": 1}
+{"seq": 14, "t": 1823.770931, "event": "worker_woke", "worker": 3}
+{"seq": 15, "t": 1823.771196, "event": "stopped", "workers_joined": 3, "queued": 0, "running": 0}

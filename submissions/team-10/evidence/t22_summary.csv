@@ -1,0 +1,5 @@
+workload,workers,trials,median_elapsed_s,median_process_cpu_s
+cpu,1,3,0.0395,0.0469
+cpu,4,3,0.0283,0.0312
+file_io,1,3,0.6313,0.2656
+file_io,4,3,0.1463,0.1562

@@ -1,0 +1,26 @@
+{"seq": 1, "t": 1823.775929, "event": "run_started", "run": "T15", "workers": 3, "capacity": 100, "policy": "fcfs", "budget": 4}
+{"seq": 2, "t": 1823.777098, "event": "queued", "job": "J0001", "type": "fail", "params": {"units": 1}, "priority": 0, "client_tag": null, "queued": 1, "running": 0}
+{"seq": 3, "t": 1823.777212, "event": "dispatched", "job": "J0001", "worker": 3, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 4, "t": 1823.777271, "event": "budget_acquired", "job": "J0001", "units": 1, "usage": 1, "total": 4}
+{"seq": 5, "t": 1823.777554, "event": "worker_blocked", "worker": 1}
+{"seq": 6, "t": 1823.777895, "event": "worker_blocked", "worker": 2}
+{"seq": 7, "t": 1823.780382, "event": "child_started", "job": "J0001", "parent_pid": 15924, "child_pid": 5672, "ipc": "stdin/stdout pipes", "sent": [7, 5]}
+{"seq": 8, "t": 1823.830135, "event": "child_exited", "job": "J0001", "child_pid": 5672, "exit_code": 2, "timed_out": false, "stderr": "intentional failure requested by FAIL_MODE"}
+{"seq": 9, "t": 1823.830237, "event": "budget_released", "job": "J0001", "units": 1, "usage": 0, "total": 4}
+{"seq": 10, "t": 1823.83038, "event": "failed", "job": "J0001", "worker": 3, "result": null, "error": "ChildProcessError: helper exited with code 2: intentional failure requested by FAIL_MODE", "queued": 0, "running": 0}
+{"seq": 11, "t": 1823.830408, "event": "worker_blocked", "worker": 3}
+{"seq": 12, "t": 1823.830481, "event": "queued", "job": "J0002", "type": "child", "params": {"a": 7, "b": 5, "units": 1}, "priority": 0, "client_tag": null, "queued": 1, "running": 0}
+{"seq": 13, "t": 1823.830522, "event": "worker_woke", "worker": 1}
+{"seq": 14, "t": 1823.830545, "event": "dispatched", "job": "J0002", "worker": 1, "priority": 0, "client_tag": null, "policy": "fcfs", "queued": 0, "running": 1}
+{"seq": 15, "t": 1823.830559, "event": "budget_acquired", "job": "J0002", "units": 1, "usage": 1, "total": 4}
+{"seq": 16, "t": 1823.83357, "event": "child_started", "job": "J0002", "parent_pid": 15924, "child_pid": 1756, "ipc": "stdin/stdout pipes", "sent": [7, 5]}
+{"seq": 17, "t": 1823.880668, "event": "child_exited", "job": "J0002", "child_pid": 1756, "exit_code": 0, "timed_out": false, "stderr": null}
+{"seq": 18, "t": 1823.880751, "event": "child_reply", "job": "J0002", "child_pid": 1756, "reply": 12}
+{"seq": 19, "t": 1823.880898, "event": "budget_released", "job": "J0002", "units": 1, "usage": 0, "total": 4}
+{"seq": 20, "t": 1823.880925, "event": "completed", "job": "J0002", "worker": 1, "result": 12, "error": null, "queued": 0, "running": 0}
+{"seq": 21, "t": 1823.880948, "event": "worker_blocked", "worker": 1}
+{"seq": 22, "t": 1823.88101, "event": "stop_requested", "queued": 0, "running": 0}
+{"seq": 23, "t": 1823.881048, "event": "worker_woke", "worker": 2}
+{"seq": 24, "t": 1823.881129, "event": "worker_woke", "worker": 3}
+{"seq": 25, "t": 1823.881209, "event": "worker_woke", "worker": 1}
+{"seq": 26, "t": 1823.881435, "event": "stopped", "workers_joined": 3, "queued": 0, "running": 0}

@@ -1,0 +1,13 @@
+workload,workers,trial,completed,elapsed_s,process_cpu_s,trace_ref
+cpu,1,1,12,0.05,0.0625,traces/T22.jsonl
+cpu,1,2,12,0.0395,0.0469,traces/T22-2.jsonl
+cpu,1,3,12,0.032,0.0312,traces/T22-3.jsonl
+cpu,4,1,12,0.0283,0.0312,traces/T22-4.jsonl
+cpu,4,2,12,0.0496,0.0469,traces/T22-5.jsonl
+cpu,4,3,12,0.0272,0.0312,traces/T22-6.jsonl
+file_io,1,1,12,0.6357,0.2656,traces/T22-7.jsonl
+file_io,1,2,12,0.6313,0.2812,traces/T22-8.jsonl
+file_io,1,3,12,0.6145,0.2344,traces/T22-9.jsonl
+file_io,4,1,12,0.173,0.2031,traces/T22-10.jsonl
+file_io,4,2,12,0.1463,0.125,traces/T22-11.jsonl
+file_io,4,3,12,0.1292,0.1562,traces/T22-12.jsonl
