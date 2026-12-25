@@ -41,6 +41,8 @@ class Hub:
     def poke(self):
         """Wake the readers without adding an event (settings changed etc.)."""
         with self.cv:
+            # A reader may be between waits. Keep this update visible to its next wait.
+            self.seq += 1
             self.cv.notify_all()
 
     def wait_after(self, seq, timeout):

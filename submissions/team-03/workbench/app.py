@@ -11,6 +11,7 @@ import threading
 import traceback
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 from . import cases, e26
 from .engine import Engine
@@ -21,8 +22,8 @@ RUNTIME = ROOT / "runtime"    # dedicated temporary folder, safe to delete
 RESULTS = ROOT / "results"    # exported evidence
 PRIVATE = ROOT / "private"    # E26 notes, ignored by git
 DEFAULTS = {"workers": 3, "capacity": 20, "policy": "FCFS", "budget": 4, "unit": "units"}
-FIELDS = ["test_id", "title", "pass", "settings", "input", "expected", "observed", "checks",
-          "trace", "started", "duration_s"]
+FIELDS = ["test_id", "execution_id", "title", "pass", "settings", "input", "expected", "observed", "checks",
+          "trace", "started", "duration_s", "tables"]
 
 
 class Busy(Exception):
@@ -132,22 +133,23 @@ class App:
     def _run_test(self, test_id):
         case = self.by_id[test_id]
         self.current = test_id
-        trace = Trace(self.hub, RESULTS / "traces" / f"{test_id}.jsonl", test_id)
+        execution_id = f"{test_id}-{uuid4().hex}"
+        trace = Trace(self.hub, RESULTS / "traces" / f"{execution_id}.jsonl", execution_id)
         ctx = cases.Context(self._new_engine, case, trace)
         started, t = wall(), now_ms()
-        trace.emit("TEST_START", test_id, title=case["title"])
+        trace.emit("TEST_START", test_id, title=case["title"], execution_id=execution_id)
         try:
             cases.TESTS[test_id](ctx)
         except Exception as e:
             traceback.print_exc()
-            ctx.check(f"no internal error ({type(e).__name__}: {e})", False)
+            ctx.check(f"no internal error ({type(e).__name__})", False)
         passed = bool(ctx.checks) and all(c["ok"] for c in ctx.checks)
         last = trace.emit("TEST_PASS" if passed else "TEST_FAIL", test_id)
         trace.close()
-        result = {"test_id": test_id, "title": case["title"], "pass": passed,
+        result = {"test_id": test_id, "execution_id": execution_id, "title": case["title"], "pass": passed,
                   "settings": case["settings"], "input": case["input"],
                   "expected": case["expected"], "observed": ctx.observed, "checks": ctx.checks,
-                  "trace": f"results/traces/{test_id}.jsonl#L1-L{last['n']}",
+                  "trace": f"results/traces/{execution_id}.jsonl#L1-L{last['n']}",
                   "started": started, "duration_s": round((now_ms() - t) / 1000, 2),
                   "tables": ctx.tables}
         # JSON turns integer keys into strings; do it now so memory and file agree.
@@ -196,22 +198,35 @@ class App:
             "not_run": len(self.cases) - len(rows), "results": rows}, indent=1)
 
     def export_csv(self):
-        rows = [{**{k: r[k] if isinstance(r[k], (str, float)) else json.dumps(r[k]) for k in FIELDS},
+        rows = [{**{k: r.get(k, "") if isinstance(r.get(k, ""), (str, float)) else json.dumps(r[k])
+                    for k in FIELDS},
                  "pass": "PASS" if r["pass"] else "FAIL"}
                 for c in self.cases if (r := self.results.get(c["id"]))]
         return to_csv(rows, FIELDS)
 
     def _save(self, result):
-        RESULTS.mkdir(exist_ok=True)
+        archive = RESULTS / "runs"
+        archive.mkdir(parents=True, exist_ok=True)
+        execution_id = result["execution_id"]
+        record = archive / f"{execution_id}.json"
+        with record.open("x", encoding="utf-8") as f:
+            json.dump(result, f, indent=1)
+        # The latest CSVs are convenience views. Full tables remain in each archived record.
+        for name in ("runs", "summary", "samples"):
+            path = RESULTS / f"{result['test_id']}_{name}.csv"
+            rows = result["tables"].get(name)
+            if rows:
+                path.write_text(to_csv(rows, list(rows[0])), encoding="utf-8")
+            else:
+                path.unlink(missing_ok=True)
         (RESULTS / "test_results.json").write_text(self.export_json(), encoding="utf-8")
         (RESULTS / "test_results.csv").write_text(self.export_csv(), encoding="utf-8")
-        for name, rows in result["tables"].items():
-            (RESULTS / f"{result['test_id']}_{name}.csv").write_text(
-                to_csv(rows, list(rows[0])), encoding="utf-8")
         # Every run is kept here, so an earlier failure stays visible after a rerun.
         with open(RESULTS / "history.jsonl", "a", encoding="utf-8", newline="\n") as f:
             failed = [c["check"] for c in result["checks"] if not c["ok"]]
             f.write(json.dumps({"started": result["started"], "test_id": result["test_id"],
+                                "execution_id": execution_id, "trace": result["trace"],
+                                "record": f"results/runs/{record.name}",
                                 "pass": result["pass"], "failed_checks": failed}) + "\n")
 
 

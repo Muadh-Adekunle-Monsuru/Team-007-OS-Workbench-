@@ -169,7 +169,7 @@ function detail(c,r){
   return h("div",{},part("settings",brief(c.settings)),part("input",JSON.stringify(c.input)),part("expected",c.expected),
     ...(r?[...part("observed",Object.entries(r.observed).map(([k,v])=>`${k}: ${typeof v==="object"?JSON.stringify(v):v}`).join("\n")),
       h("div",{className:"dim"},"checks"),h("pre",{},r.checks.map(k=>h("div",{className:k.ok?"ok":"bad"},(k.ok?"ok    ":"FAIL  ")+k.check))),
-      h("a",{href:`/traces/${c.id}.jsonl`,target:"_blank"},r.trace)]:[]));}
+      h("a",{href:"/"+r.trace.slice("results/".length),target:"_blank"},r.trace)]:[]));}
 
 // ---- Benchmarks
 function drawBench(root){
@@ -303,7 +303,7 @@ source.onerror=()=>{$("conn").textContent="disconnected";};
 source.onmessage=async m=>{
   const d=JSON.parse(m.data),before=state&&state.current+"/"+state.pending.length;state=d.state;offset=state.now_ms-performance.now();
   drawStage();addEvents(d.events);if(tab==="Live")drawHistory();
-  if(state.revision!==revision){revision=state.revision;tests=await api("/api/tests");redraw();if(tab==="E26"&&!$("left").contains(document.activeElement))drawE26($("left"));}
+  if(state.revision!==revision){revision=state.revision;tests=await api("/api/tests");redraw();if(tab==="E26"&&!$("left").contains(document.activeElement.closest("input,textarea,select")))drawE26($("left"));}
   else if(before!==state.current+"/"+state.pending.length)redraw();};
 $("theme").onclick=()=>{const l=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=l?"light":"dark";$("theme").textContent=l?"dark":"light";};
 show("Live");

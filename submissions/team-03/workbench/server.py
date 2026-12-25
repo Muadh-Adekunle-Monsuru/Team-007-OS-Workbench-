@@ -21,6 +21,13 @@ class Handler(BaseHTTPRequestHandler):
     password = None
     protocol_version = "HTTP/1.1"
 
+    def handle(self):
+        try:
+            super().handle()
+        except ConnectionError:
+            # A browser can close a keep-alive connection between requests.
+            pass
+
     def log_message(self, *args):
         pass  # the terminal shows the event trace instead
 
@@ -92,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(self.app.export_json(), download="test_results.json")
         elif path == "/api/export.csv":
             self._send(self.app.export_csv(), "text/csv", download="test_results.csv")
-        elif re.fullmatch(r"/traces/T\d\d\.jsonl", path) and (RESULTS / path[1:]).is_file():
+        elif re.fullmatch(r"/traces/T\d\d(?:-[a-f0-9]{32})?\.jsonl", path) and (RESULTS / path[1:]).is_file():
             self._send((RESULTS / path[1:]).read_bytes(), "text/plain")
         else:
             self._json({"error": "not found"}, 404)
