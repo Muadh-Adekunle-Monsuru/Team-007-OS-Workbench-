@@ -17,14 +17,10 @@ document.querySelectorAll(".tab").forEach((tab) => {
   tab.addEventListener("click", () => switchTab(tab.dataset.tab));
 });
 
-// Visualise a test on the Flow tab (experiments get a dedicated animation).
-const VISUALISABLE = ["T19", "T20", "T21", "T22", "T23", "T24", "T25"];
+// Visualise a test on the Flow tab — every test has its own animation.
 function visualizeTest(tid) {
   switchTab("flow");
-  if (typeof setExperiment === "function") {
-    if (["T21", "T22", "T23", "T24"].includes(tid)) setExperiment(tid);
-    else setExperiment(null); // fall back to the animated pipeline
-  }
+  if (typeof testFlowSelect === "function") testFlowSelect(tid);
 }
 
 // ---------------------------------------------------------------- SSE
@@ -292,7 +288,7 @@ async function loadTests() {
       : t.status === false ? '<span class="badge fail">FAIL</span>'
       : '<span class="badge none">—</span>';
     card.innerHTML = `<div><div class="tid">${t.test_id}</div><div class="tdesc">${t.description}</div></div>
-      <div>${badge} <button data-tid="${t.test_id}">Run</button>${VISUALISABLE.includes(t.test_id) ? ` <button data-vis="${t.test_id}" title="Show animation on the Flow tab">&#9654; Flow</button>` : ""}</div>`;
+      <div>${badge} <button data-tid="${t.test_id}">Run</button> <button data-vis="${t.test_id}" title="Show animation on the Flow tab">&#9654; Flow</button></div>`;
     list.appendChild(card);
   }
   list.querySelectorAll("button[data-tid]").forEach((b) =>
