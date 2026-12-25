@@ -1,0 +1,26 @@
+{"seq": 10668, "run": 131, "t": 2224231.957, "wall": 1798184899.669824, "type": "test_started", "job": null, "worker": null, "data": {"test": "T23", "title": "Memory budget"}}
+{"seq": 10669, "run": 131, "t": 2224232.028, "wall": 1798184899.6698968, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 10670, "run": 131, "t": 2224232.041, "wall": 1798184899.669908, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 10671, "run": 131, "t": 2224232.078, "wall": 1798184899.6699462, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 10672, "run": 131, "t": 2224232.086, "wall": 1798184899.669953, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 10673, "run": 131, "t": 2224232.104, "wall": 1798184899.669972, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 10674, "run": 131, "t": 2224232.11, "wall": 1798184899.6699772, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 10675, "run": 131, "t": 2224232.132, "wall": 1798184899.67, "type": "worker_woken", "job": null, "worker": "W4", "data": {}}
+{"seq": 10676, "run": 131, "t": 2224232.137, "wall": 1798184899.670004, "type": "worker_exited", "job": null, "worker": "W4", "data": {}}
+{"seq": 10677, "run": 132, "t": 2224232.732, "wall": 1798184899.670601, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 3, "capacity": 100, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T23"}}
+{"seq": 10678, "run": 132, "t": 2224233.237, "wall": 1798184899.671105, "type": "job_queued", "job": "J1934", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 10679, "run": 132, "t": 2224233.285, "wall": 1798184899.671152, "type": "job_started", "job": "J1934", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 10680, "run": 132, "t": 2224233.296, "wall": 1798184899.6711628, "type": "job_held", "job": "J1934", "worker": "W1", "data": {}}
+{"seq": 10681, "run": 132, "t": 2224233.38, "wall": 1798184899.671248, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 10682, "run": 132, "t": 2224233.393, "wall": 1798184899.6712608, "type": "worker_waiting", "job": null, "worker": "W3", "data": {"call": "Condition.wait()"}}
+{"seq": 10683, "run": 132, "t": 2224233.462, "wall": 1798184899.671329, "type": "job_queued", "job": "J1935", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 10684, "run": 132, "t": 2224233.505, "wall": 1798184899.671374, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 10685, "run": 132, "t": 2224233.523, "wall": 1798184899.67139, "type": "job_blocked", "job": "J1935", "worker": null, "data": {"reason": "needs 4 MiB, 2 free"}}
+{"seq": 10686, "run": 132, "t": 2224233.532, "wall": 1798184899.671398, "type": "worker_waiting", "job": null, "worker": "W2", "data": {"call": "Condition.wait()"}}
+{"seq": 10687, "run": 132, "t": 2224233.57, "wall": 1798184899.671437, "type": "job_rejected", "job": null, "worker": null, "data": {"id": "R0195", "code": "impossible", "reason": "Needs 9 MiB but the whole budget is 8 MiB", "type": "wait", "tag": "too big"}}
+{"seq": 10688, "run": 132, "t": 2224233.581, "wall": 1798184899.671448, "type": "job_released", "job": "J1934", "worker": "W1", "data": {}}
+{"seq": 10689, "run": 132, "t": 2224339.048, "wall": 1798184899.776916, "type": "job_completed", "job": "J1934", "worker": "W1", "data": {"run_ms": 105.645}}
+{"seq": 10690, "run": 132, "t": 2224339.111, "wall": 1798184899.7769759, "type": "job_started", "job": "J1935", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 10691, "run": 132, "t": 2224441.879, "wall": 1798184899.879742, "type": "job_completed", "job": "J1935", "worker": "W1", "data": {"run_ms": 102.745}}
+{"seq": 10692, "run": 132, "t": 2224441.94, "wall": 1798184899.8798149, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 10693, "run": 132, "t": 2224442.253, "wall": 1798184899.8801138, "type": "test_verdict", "job": null, "worker": null, "data": {"test": "T23", "result": "pass"}}

@@ -1,0 +1,13 @@
+{"seq": 7671, "run": 75, "t": 2176210.834, "wall": 1798184851.650173, "type": "test_started", "job": null, "worker": null, "data": {"test": "T01", "title": "One job, start to finish"}}
+{"seq": 7672, "run": 75, "t": 2176211.714, "wall": 1798184851.651032, "type": "worker_woken", "job": null, "worker": "W1", "data": {}}
+{"seq": 7673, "run": 75, "t": 2176211.733, "wall": 1798184851.651048, "type": "worker_exited", "job": null, "worker": "W1", "data": {}}
+{"seq": 7674, "run": 75, "t": 2176211.788, "wall": 1798184851.651107, "type": "worker_woken", "job": null, "worker": "W2", "data": {}}
+{"seq": 7675, "run": 75, "t": 2176211.808, "wall": 1798184851.6511722, "type": "worker_exited", "job": null, "worker": "W2", "data": {}}
+{"seq": 7676, "run": 75, "t": 2176211.912, "wall": 1798184851.651229, "type": "worker_woken", "job": null, "worker": "W3", "data": {}}
+{"seq": 7677, "run": 75, "t": 2176211.927, "wall": 1798184851.651243, "type": "worker_exited", "job": null, "worker": "W3", "data": {}}
+{"seq": 7678, "run": 76, "t": 2176214.142, "wall": 1798184851.653465, "type": "run_started", "job": null, "worker": null, "data": {"config": {"workers": 1, "capacity": 20, "policy": "fcfs", "units": 4, "memory_mib": 8}, "label": "T01"}}
+{"seq": 7679, "run": 76, "t": 2176214.552, "wall": 1798184851.653868, "type": "job_queued", "job": "J1273", "worker": null, "data": {"priority": 5, "waiting": 1}}
+{"seq": 7680, "run": 76, "t": 2176214.634, "wall": 1798184851.653952, "type": "job_started", "job": "J1273", "worker": "W1", "data": {"priority": 5, "running": 1}}
+{"seq": 7682, "run": 76, "t": 2176466.52, "wall": 1798184851.905833, "type": "job_completed", "job": "J1273", "worker": "W1", "data": {"run_ms": 251.82}}
+{"seq": 7683, "run": 76, "t": 2176466.627, "wall": 1798184851.905937, "type": "worker_waiting", "job": null, "worker": "W1", "data": {"call": "Condition.wait()"}}
+{"seq": 7684, "run": 76, "t": 2176470.453, "wall": 1798184851.9097621, "type": "test_verdict", "job": null, "worker": null, "data": {"test": "T01", "result": "pass"}}
