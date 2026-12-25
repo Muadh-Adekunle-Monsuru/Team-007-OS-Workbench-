@@ -1,0 +1,69 @@
+{
+ "test_id": "T06",
+ "execution_id": "T06-716d15b4d3a34202952da5047e7f9dc8",
+ "title": "Bounded queue",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 2,
+  "policy": "FCFS"
+ },
+ "input": {
+  "hold": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  },
+  "then": [
+   {
+    "type": "wait",
+    "params": {
+     "ms": 100
+    }
+   },
+   {
+    "type": "wait",
+    "params": {
+     "ms": 100
+    }
+   },
+   {
+    "type": "wait",
+    "params": {
+     "ms": 100
+    }
+   }
+  ]
+ },
+ "expected": "Two jobs queue, the third is rejected as queue full. After release all three accepted jobs finish.",
+ "observed": {
+  "waiting_while_held": 2,
+  "rejections": [
+   "queue full: capacity 2"
+  ],
+  "completed": [
+   "T06-J1",
+   "T06-J2",
+   "T06-J3"
+  ]
+ },
+ "checks": [
+  {
+   "check": "two jobs queued behind the held job",
+   "ok": true
+  },
+  {
+   "check": "the third was rejected: queue full",
+   "ok": true
+  },
+  {
+   "check": "all three accepted jobs finished",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T06-716d15b4d3a34202952da5047e7f9dc8.jsonl#L1-L25",
+ "started": "2026-12-25T09:17:09.543+00:00",
+ "duration_s": 0.3,
+ "tables": {}
+}

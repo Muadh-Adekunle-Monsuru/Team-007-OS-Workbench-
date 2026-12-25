@@ -1,0 +1,30 @@
+{"n": 1, "t_ms": 47596.576, "wall": "2026-12-25T09:17:53.363+00:00", "run": "T23", "event": "TEST_START", "job": null, "worker": null, "detail": {"title": "Memory budget (simulated)", "execution_id": "T23-eef563a282044b7c81d309d80dd1e0fe"}}
+{"n": 2, "t_ms": 47596.854, "wall": "2026-12-25T09:17:53.363+00:00", "run": "T23", "event": "ENGINE_START", "job": null, "worker": null, "detail": {"workers": 3, "capacity": 100, "policy": "FCFS", "budget": 8, "dispatch_held": false}}
+{"n": 3, "t_ms": 47597.133, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68859, "reason": "queue empty"}}
+{"n": 4, "t_ms": 47597.322, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "WORKER_BLOCK", "job": null, "worker": "W2", "detail": {"tid": 68860, "reason": "queue empty"}}
+{"n": 5, "t_ms": 47597.545, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "WORKER_BLOCK", "job": null, "worker": "W3", "detail": {"tid": 68861, "reason": "queue empty"}}
+{"n": 6, "t_ms": 47597.647, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "JOB_QUEUED", "job": "T23-J1", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 6, "tag": "first", "waiting": 1}}
+{"n": 7, "t_ms": 47597.813, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "WORKER_WAKE", "job": null, "worker": "W3", "detail": {"wakeups": 1, "slept_ms": 0.2, "cpu_ms": 0.022}}
+{"n": 8, "t_ms": 47597.853, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "JOB_RUNNING", "job": "T23-J1", "worker": "W3", "detail": {"priority": 5, "waited_ms": 0.2, "running": 1, "waiting": [], "used": 6}}
+{"n": 9, "t_ms": 47597.877, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "JOB_HELD", "job": "T23-J1", "worker": "W3", "detail": {}}
+{"n": 10, "t_ms": 47597.965, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "JOB_QUEUED", "job": "T23-J2", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 4, "tag": "second", "waiting": 1}}
+{"n": 11, "t_ms": 47598.008, "wall": "2026-12-25T09:17:53.364+00:00", "run": "T23", "event": "BUDGET_WAIT", "job": "T23-J2", "worker": null, "detail": {"needs": 4, "free": 2, "unit": "MiB"}}
+{"n": 12, "t_ms": 47598.129, "wall": "2026-12-25T09:17:53.365+00:00", "run": "T23", "event": "JOB_REJECTED", "job": null, "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "tag": null, "reason": "impossible request: needs 9 MiB, budget is 8"}}
+{"n": 13, "t_ms": 47598.309, "wall": "2026-12-25T09:17:53.365+00:00", "run": "T23", "event": "JOB_RELEASED", "job": "T23-J1", "worker": "W3", "detail": {}}
+{"n": 14, "t_ms": 47698.472, "wall": "2026-12-25T09:17:53.465+00:00", "run": "T23", "event": "JOB_COMPLETED", "job": "T23-J1", "worker": "W3", "detail": {"ran_ms": 100.6, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 15, "t_ms": 47698.583, "wall": "2026-12-25T09:17:53.465+00:00", "run": "T23", "event": "JOB_RUNNING", "job": "T23-J2", "worker": "W3", "detail": {"priority": 5, "waited_ms": 100.6, "running": 1, "waiting": [], "used": 4}}
+{"n": 16, "t_ms": 47798.806, "wall": "2026-12-25T09:17:53.565+00:00", "run": "T23", "event": "JOB_COMPLETED", "job": "T23-J2", "worker": "W3", "detail": {"ran_ms": 100.2, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 17, "t_ms": 47798.899, "wall": "2026-12-25T09:17:53.565+00:00", "run": "T23", "event": "WORKER_BLOCK", "job": null, "worker": "W3", "detail": {"tid": 68861, "reason": "queue empty"}}
+{"n": 18, "t_ms": 47799.289, "wall": "2026-12-25T09:17:53.566+00:00", "run": "T23", "event": "STOP_REQUESTED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0}}
+{"n": 19, "t_ms": 47799.448, "wall": "2026-12-25T09:17:53.566+00:00", "run": "T23", "event": "WORKER_WAKE", "job": null, "worker": "W2", "detail": {"wakeups": 3, "slept_ms": 202.0, "cpu_ms": 0.164}}
+{"n": 20, "t_ms": 47799.484, "wall": "2026-12-25T09:17:53.566+00:00", "run": "T23", "event": "WORKER_EXIT", "job": null, "worker": "W2", "detail": {}}
+{"n": 21, "t_ms": 47799.621, "wall": "2026-12-25T09:17:53.566+00:00", "run": "T23", "event": "WORKER_WAKE", "job": null, "worker": "W3", "detail": {"wakeups": 1, "slept_ms": 0.7, "cpu_ms": 0.083}}
+{"n": 22, "t_ms": 47799.771, "wall": "2026-12-25T09:17:53.566+00:00", "run": "T23", "event": "WORKER_EXIT", "job": null, "worker": "W3", "detail": {}}
+{"n": 23, "t_ms": 47800.175, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 3, "slept_ms": 202.9, "cpu_ms": 0.233}}
+{"n": 24, "t_ms": 47800.234, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "WORKER_EXIT", "job": null, "worker": "W1", "detail": {}}
+{"n": 25, "t_ms": 47800.471, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "ENGINE_STOPPED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}}
+{"n": 26, "t_ms": 47800.532, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the 4-MiB job waited while 6 were in use"}}
+{"n": 27, "t_ms": 47800.617, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "it ran after the release"}}
+{"n": 28, "t_ms": 47800.695, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the 9-MiB request was rejected as impossible"}}
+{"n": 29, "t_ms": 47800.768, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "usage stayed within the budget and returned to 0"}}
+{"n": 30, "t_ms": 47800.84, "wall": "2026-12-25T09:17:53.567+00:00", "run": "T23", "event": "TEST_PASS", "job": null, "worker": null, "detail": {}}

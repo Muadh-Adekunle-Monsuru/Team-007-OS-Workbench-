@@ -1,0 +1,18 @@
+{"n": 1, "t_ms": 4080.353, "wall": "2026-12-25T09:17:09.847+00:00", "run": "T07", "event": "TEST_START", "job": null, "worker": null, "detail": {"title": "Idle worker sleeps", "execution_id": "T07-595a04417c2a48d0bc30970732332658"}}
+{"n": 2, "t_ms": 4080.593, "wall": "2026-12-25T09:17:09.847+00:00", "run": "T07", "event": "ENGINE_START", "job": null, "worker": null, "detail": {"workers": 1, "capacity": 20, "policy": "FCFS", "budget": null, "dispatch_held": false}}
+{"n": 3, "t_ms": 4080.861, "wall": "2026-12-25T09:17:09.847+00:00", "run": "T07", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68644, "reason": "queue empty"}}
+{"n": 4, "t_ms": 7081.232, "wall": "2026-12-25T09:17:12.848+00:00", "run": "T07", "event": "JOB_QUEUED", "job": "T07-J1", "worker": null, "detail": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": null, "waiting": 1}}
+{"n": 5, "t_ms": 7081.488, "wall": "2026-12-25T09:17:12.848+00:00", "run": "T07", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 1, "slept_ms": 3000.4, "cpu_ms": 0.096}}
+{"n": 6, "t_ms": 7081.644, "wall": "2026-12-25T09:17:12.848+00:00", "run": "T07", "event": "JOB_RUNNING", "job": "T07-J1", "worker": "W1", "detail": {"priority": 5, "waited_ms": 0.4, "running": 1, "waiting": [], "used": 0}}
+{"n": 7, "t_ms": 7181.881, "wall": "2026-12-25T09:17:12.948+00:00", "run": "T07", "event": "JOB_COMPLETED", "job": "T07-J1", "worker": "W1", "detail": {"ran_ms": 100.2, "used": 0, "result": {"slept_ms": 100}}}
+{"n": 8, "t_ms": 7181.997, "wall": "2026-12-25T09:17:12.948+00:00", "run": "T07", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68644, "reason": "queue empty"}}
+{"n": 9, "t_ms": 7182.168, "wall": "2026-12-25T09:17:12.949+00:00", "run": "T07", "event": "STOP_REQUESTED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0}}
+{"n": 10, "t_ms": 7182.437, "wall": "2026-12-25T09:17:12.949+00:00", "run": "T07", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 1, "slept_ms": 0.4, "cpu_ms": 0.046}}
+{"n": 11, "t_ms": 7182.469, "wall": "2026-12-25T09:17:12.949+00:00", "run": "T07", "event": "WORKER_EXIT", "job": null, "worker": "W1", "detail": {}}
+{"n": 12, "t_ms": 7182.823, "wall": "2026-12-25T09:17:12.949+00:00", "run": "T07", "event": "ENGINE_STOPPED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}}
+{"n": 13, "t_ms": 7183.002, "wall": "2026-12-25T09:17:12.949+00:00", "run": "T07", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the idle worker blocked, then woke on this job's arrival"}}
+{"n": 14, "t_ms": 7183.067, "wall": "2026-12-25T09:17:12.949+00:00", "run": "T07", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the job completed"}}
+{"n": 15, "t_ms": 7183.123, "wall": "2026-12-25T09:17:12.950+00:00", "run": "T07", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "the worker slept through the idle period"}}
+{"n": 16, "t_ms": 7183.305, "wall": "2026-12-25T09:17:12.950+00:00", "run": "T07", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "it woke once, on arrival (no polling)"}}
+{"n": 17, "t_ms": 7183.404, "wall": "2026-12-25T09:17:12.950+00:00", "run": "T07", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "it used under 5 ms of CPU while waiting"}}
+{"n": 18, "t_ms": 7183.434, "wall": "2026-12-25T09:17:12.950+00:00", "run": "T07", "event": "TEST_PASS", "job": null, "worker": null, "detail": {}}

@@ -1,0 +1,56 @@
+{
+ "test_id": "T11",
+ "execution_id": "T11-e90538b46b5a4a398e177d1fda9d2ad3",
+ "title": "Shared counter",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "jobs": 10,
+  "increments": 10000,
+  "runs": 3
+ },
+ "expected": "The counter is 100000 in all three runs. A lock protects the update.",
+ "observed": {
+  "final_values": [
+   100000,
+   100000,
+   100000
+  ],
+  "workers_used": [
+   3,
+   3,
+   3
+  ],
+  "protection": "counter_lock (threading.Lock) around read-add-write"
+ },
+ "checks": [
+  {
+   "check": "run 1: started at 0, all jobs completed",
+   "ok": true
+  },
+  {
+   "check": "run 2: started at 0, all jobs completed",
+   "ok": true
+  },
+  {
+   "check": "run 3: started at 0, all jobs completed",
+   "ok": true
+  },
+  {
+   "check": "every run ends at 100000",
+   "ok": true
+  },
+  {
+   "check": "at least two workers took part",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T11-e90538b46b5a4a398e177d1fda9d2ad3.jsonl#L1-L165",
+ "started": "2026-12-25T09:17:14.700+00:00",
+ "duration_s": 0.05,
+ "tables": {}
+}

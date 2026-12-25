@@ -1,0 +1,40 @@
+{
+ "test_id": "T12",
+ "execution_id": "T12-970ad4f694c749db8d33fe06b8e1d264",
+ "title": "Shared file",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "jobs": 30,
+  "text": "OK"
+ },
+ "expected": "Exactly 30 valid JSON lines match the 30 accepted IDs.",
+ "observed": {
+  "lines": 30,
+  "invalid_lines": 0,
+  "distinct_ids": 30,
+  "workers_used": 3
+ },
+ "checks": [
+  {
+   "check": "every line is a valid record",
+   "ok": true
+  },
+  {
+   "check": "records match the accepted IDs exactly",
+   "ok": true
+  },
+  {
+   "check": "at least two workers took part",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T12-970ad4f694c749db8d33fe06b8e1d264.jsonl#L1-L119",
+ "started": "2026-12-25T09:17:14.749+00:00",
+ "duration_s": 0.01,
+ "tables": {}
+}

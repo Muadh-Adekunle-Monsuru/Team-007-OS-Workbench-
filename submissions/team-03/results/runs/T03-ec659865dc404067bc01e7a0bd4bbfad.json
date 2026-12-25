@@ -1,0 +1,40 @@
+{
+ "test_id": "T03",
+ "execution_id": "T03-ec659865dc404067bc01e7a0bd4bbfad",
+ "title": "20 jobs, unique IDs",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "count": 20,
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 50
+   }
+  }
+ },
+ "expected": "20 distinct IDs, one terminal record each.",
+ "observed": {
+  "accepted": 20,
+  "distinct_ids": 20,
+  "terminal_records": 20
+ },
+ "checks": [
+  {
+   "check": "20 distinct IDs",
+   "ok": true
+  },
+  {
+   "check": "one terminal record per ID",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T03-ec659865dc404067bc01e7a0bd4bbfad.jsonl#L1-L72",
+ "started": "2026-12-25T09:17:06.125+00:00",
+ "duration_s": 1.01,
+ "tables": {}
+}

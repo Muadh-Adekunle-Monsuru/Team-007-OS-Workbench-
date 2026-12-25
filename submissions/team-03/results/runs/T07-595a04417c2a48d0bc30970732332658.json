@@ -1,0 +1,67 @@
+{
+ "test_id": "T07",
+ "execution_id": "T07-595a04417c2a48d0bc30970732332658",
+ "title": "Idle worker sleeps",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "idle_ms": 3000,
+  "then": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  }
+ },
+ "expected": "The worker blocks for 3 s, wakes on arrival and uses no polling loop.",
+ "observed": {
+  "events": [
+   "WORKER_BLOCK",
+   "JOB_QUEUED",
+   "WORKER_WAKE",
+   "JOB_RUNNING"
+  ],
+  "trace_lines": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "wakeups": 1,
+  "slept_ms": 3000.4,
+  "cpu_ms": 0.096,
+  "worker": "W1",
+  "reason": "queue empty",
+  "arrival_to_start_ms": 0.396
+ },
+ "checks": [
+  {
+   "check": "the idle worker blocked, then woke on this job's arrival",
+   "ok": true
+  },
+  {
+   "check": "the job completed",
+   "ok": true
+  },
+  {
+   "check": "the worker slept through the idle period",
+   "ok": true
+  },
+  {
+   "check": "it woke once, on arrival (no polling)",
+   "ok": true
+  },
+  {
+   "check": "it used under 5 ms of CPU while waiting",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T07-595a04417c2a48d0bc30970732332658.jsonl#L1-L18",
+ "started": "2026-12-25T09:17:09.847+00:00",
+ "duration_s": 3.1,
+ "tables": {}
+}

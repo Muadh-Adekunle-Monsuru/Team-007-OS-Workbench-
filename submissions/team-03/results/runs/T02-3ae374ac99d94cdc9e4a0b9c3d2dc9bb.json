@@ -1,0 +1,53 @@
+{
+ "test_id": "T02",
+ "execution_id": "T02-3ae374ac99d94cdc9e4a0b9c3d2dc9bb",
+ "title": "Invalid input is rejected",
+ "pass": true,
+ "settings": {
+  "workers": 1,
+  "capacity": 20,
+  "policy": "FCFS"
+ },
+ "input": {
+  "submit": [
+   {
+    "type": "wait",
+    "params": {
+     "ms": -1
+    }
+   },
+   {
+    "type": "wait",
+    "params": {
+     "ms": 100
+    }
+   }
+  ]
+ },
+ "expected": "W(-1) is rejected with a reason. Only W(100) is queued and completes.",
+ "observed": {
+  "rejection": "invalid job: ms must be between 0 and 600000, got -1",
+  "accepted": [
+   "T02-J1"
+  ],
+  "state": "Completed"
+ },
+ "checks": [
+  {
+   "check": "negative wait rejected with a reason",
+   "ok": true
+  },
+  {
+   "check": "only the valid job entered the queue",
+   "ok": true
+  },
+  {
+   "check": "the valid job completed",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T02-3ae374ac99d94cdc9e4a0b9c3d2dc9bb.jsonl#L1-L17",
+ "started": "2026-12-25T09:17:06.022+00:00",
+ "duration_s": 0.1,
+ "tables": {}
+}

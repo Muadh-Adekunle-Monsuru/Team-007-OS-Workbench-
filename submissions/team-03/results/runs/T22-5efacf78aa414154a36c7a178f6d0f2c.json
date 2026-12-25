@@ -1,0 +1,231 @@
+{
+ "test_id": "T22",
+ "execution_id": "T22-5efacf78aa414154a36c7a178f6d0f2c",
+ "title": "CPU against file I/O",
+ "pass": true,
+ "settings": {
+  "workers": [
+   1,
+   4
+  ],
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "jobs": 12,
+  "cpu": {
+   "increments": 10000
+  },
+  "fileio": {
+   "cycles": 12,
+   "bytes": 4096
+  },
+  "trials": 3
+ },
+ "expected": "Elapsed and process CPU time for both workloads, three trials per setting.",
+ "observed": {
+  "median_elapsed_ms": {
+   "cpu w1": 12.955628999407054,
+   "cpu w4": 18.68640100110497,
+   "fileio w1": 798.6357280005905,
+   "fileio w4": 344.57758299868146
+  },
+  "median_cpu_ms": {
+   "cpu w1": 13.210694000000023,
+   "cpu w4": 18.71323199999997,
+   "fileio w1": 21.577230000000004,
+   "fileio w4": 26.36207300000004
+  },
+  "speedup_1_to_4_workers": {
+   "cpu": 0.6933185795724366,
+   "fileio": 2.317723982652831
+  }
+ },
+ "checks": [
+  {
+   "check": "12 runs, all jobs completed",
+   "ok": true
+  },
+  {
+   "check": "elapsed and CPU time recorded for every run",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T22-5efacf78aa414154a36c7a178f6d0f2c.jsonl#L1-L632",
+ "started": "2026-12-25T09:17:49.799+00:00",
+ "duration_s": 3.56,
+ "tables": {
+  "runs": [
+   {
+    "workload": "cpu",
+    "trial": 1,
+    "trace_run": "T22/cpu-w1r1",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 0.012955628999407054,
+    "throughput_jobs_s": 926.2383169932706,
+    "mean_queue_wait_ms": 6.123024166906059,
+    "process_cpu_s": 0.013210694000000023
+   },
+   {
+    "workload": "cpu",
+    "trial": 2,
+    "trace_run": "T22/cpu-w1r2",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 0.012345223000011174,
+    "throughput_jobs_s": 972.0359040893096,
+    "mean_queue_wait_ms": 5.763681749916334,
+    "process_cpu_s": 0.012593025000000035
+   },
+   {
+    "workload": "cpu",
+    "trial": 3,
+    "trace_run": "T22/cpu-w1r3",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 0.013512663999790675,
+    "throughput_jobs_s": 888.0558267552492,
+    "mean_queue_wait_ms": 6.2039353327539475,
+    "process_cpu_s": 0.013786208999999994
+   },
+   {
+    "workload": "cpu",
+    "trial": 1,
+    "trace_run": "T22/cpu-w4r1",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.01868640100110497,
+    "throughput_jobs_s": 642.1782342833386,
+    "mean_queue_wait_ms": 8.500837000913938,
+    "process_cpu_s": 0.01871323199999997
+   },
+   {
+    "workload": "cpu",
+    "trial": 2,
+    "trace_run": "T22/cpu-w4r2",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.018137316999855102,
+    "throughput_jobs_s": 661.6193563852838,
+    "mean_queue_wait_ms": 8.461952917211116,
+    "process_cpu_s": 0.01816501599999998
+   },
+   {
+    "workload": "cpu",
+    "trial": 3,
+    "trace_run": "T22/cpu-w4r3",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.01898423100101354,
+    "throughput_jobs_s": 632.1035600209109,
+    "mean_queue_wait_ms": 8.573521917393615,
+    "process_cpu_s": 0.019017406999999986
+   },
+   {
+    "workload": "fileio",
+    "trial": 1,
+    "trace_run": "T22/fileio-w1r1",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7986357280005905,
+    "throughput_jobs_s": 15.025623797275356,
+    "mean_queue_wait_ms": 366.57445600061084,
+    "process_cpu_s": 0.02222645099999998
+   },
+   {
+    "workload": "fileio",
+    "trial": 2,
+    "trace_run": "T22/fileio-w1r2",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7930323519995,
+    "throughput_jobs_s": 15.131791243754412,
+    "mean_queue_wait_ms": 362.20660774991603,
+    "process_cpu_s": 0.02149900699999996
+   },
+   {
+    "workload": "fileio",
+    "trial": 3,
+    "trace_run": "T22/fileio-w1r3",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 0.8031094149991986,
+    "throughput_jobs_s": 14.941924195985143,
+    "mean_queue_wait_ms": 367.44945491651987,
+    "process_cpu_s": 0.021577230000000003
+   },
+   {
+    "workload": "fileio",
+    "trial": 1,
+    "trace_run": "T22/fileio-w4r1",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.3401514630004385,
+    "throughput_jobs_s": 35.27840184531127,
+    "mean_queue_wait_ms": 113.20922516703529,
+    "process_cpu_s": 0.02636207300000004
+   },
+   {
+    "workload": "fileio",
+    "trial": 2,
+    "trace_run": "T22/fileio-w4r2",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.34457758299868146,
+    "throughput_jobs_s": 34.825248629264195,
+    "mean_queue_wait_ms": 112.0693594992493,
+    "process_cpu_s": 0.024678628999999952
+   },
+   {
+    "workload": "fileio",
+    "trial": 3,
+    "trace_run": "T22/fileio-w4r3",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.3550178839996079,
+    "throughput_jobs_s": 33.80111408701105,
+    "mean_queue_wait_ms": 118.64025633394704,
+    "process_cpu_s": 0.026406138000000023
+   }
+  ],
+  "summary": [
+   {
+    "workload": "cpu",
+    "workers": 1,
+    "trials": 3,
+    "elapsed_s": 0.012955628999407054,
+    "throughput_jobs_s": 926.2383169932706,
+    "mean_queue_wait_ms": 6.123024166906059,
+    "process_cpu_s": 0.013210694000000023
+   },
+   {
+    "workload": "cpu",
+    "workers": 4,
+    "trials": 3,
+    "elapsed_s": 0.01868640100110497,
+    "throughput_jobs_s": 642.1782342833386,
+    "mean_queue_wait_ms": 8.500837000913938,
+    "process_cpu_s": 0.01871323199999997
+   },
+   {
+    "workload": "fileio",
+    "workers": 1,
+    "trials": 3,
+    "elapsed_s": 0.7986357280005905,
+    "throughput_jobs_s": 15.025623797275356,
+    "mean_queue_wait_ms": 366.57445600061084,
+    "process_cpu_s": 0.021577230000000003
+   },
+   {
+    "workload": "fileio",
+    "workers": 4,
+    "trials": 3,
+    "elapsed_s": 0.34457758299868146,
+    "throughput_jobs_s": 34.825248629264195,
+    "mean_queue_wait_ms": 113.20922516703529,
+    "process_cpu_s": 0.02636207300000004
+   }
+  ]
+ }
+}

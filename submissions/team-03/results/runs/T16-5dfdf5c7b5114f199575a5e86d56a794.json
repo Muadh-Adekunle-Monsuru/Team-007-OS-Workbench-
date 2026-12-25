@@ -1,0 +1,56 @@
+{
+ "test_id": "T16",
+ "execution_id": "T16-5dfdf5c7b5114f199575a5e86d56a794",
+ "title": "Resource budget",
+ "pass": true,
+ "settings": {
+  "workers": 3,
+  "capacity": 100,
+  "policy": "FCFS",
+  "budget": 4
+ },
+ "input": {
+  "hold_units": 3,
+  "then_units": [
+   2,
+   5
+  ],
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 100
+   }
+  }
+ },
+ "expected": "The 2-unit job waits, then runs. The 5-unit job is rejected. Usage stays in 0..4 and returns to 0.",
+ "observed": {
+  "second_job_waited": true,
+  "rejection": "impossible request: needs 5 units, budget is 4",
+  "peak_units": 3,
+  "lowest_units": 0,
+  "final_units": 0,
+  "second_job_started_after_release": true
+ },
+ "checks": [
+  {
+   "check": "the 2-units job waited while 3 were in use",
+   "ok": true
+  },
+  {
+   "check": "it ran after the release",
+   "ok": true
+  },
+  {
+   "check": "the 5-units request was rejected as impossible",
+   "ok": true
+  },
+  {
+   "check": "usage stayed within the budget and returned to 0",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T16-5dfdf5c7b5114f199575a5e86d56a794.jsonl#L1-L30",
+ "started": "2026-12-25T09:17:15.839+00:00",
+ "duration_s": 0.2,
+ "tables": {}
+}

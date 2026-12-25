@@ -1,0 +1,40 @@
+{
+ "test_id": "T19",
+ "execution_id": "T19-7778eab822214f5aa112254c68ea2ce2",
+ "title": "Race condition",
+ "pass": true,
+ "settings": {
+  "workers": 2,
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "threads": 2,
+  "rounds": 100
+ },
+ "expected": "Unlocked run loses updates (below 200). Locked run gives 200.",
+ "observed": {
+  "expected": 200,
+  "unlocked": 100,
+  "lost_updates": 100,
+  "locked": 200
+ },
+ "checks": [
+  {
+   "check": "both runs finished",
+   "ok": true
+  },
+  {
+   "check": "the unlocked run lost updates",
+   "ok": true
+  },
+  {
+   "check": "the locked run gives 200",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T19-7778eab822214f5aa112254c68ea2ce2.jsonl#L1-L59",
+ "started": "2026-12-25T09:17:32.154+00:00",
+ "duration_s": 0.01,
+ "tables": {}
+}

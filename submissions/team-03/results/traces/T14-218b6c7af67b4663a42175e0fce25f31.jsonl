@@ -1,0 +1,24 @@
+{"n": 1, "t_ms": 10013.333, "wall": "2026-12-25T09:17:15.780+00:00", "run": "T14", "event": "TEST_START", "job": null, "worker": null, "detail": {"title": "Child process over a pipe", "execution_id": "T14-218b6c7af67b4663a42175e0fce25f31"}}
+{"n": 2, "t_ms": 10013.537, "wall": "2026-12-25T09:17:15.780+00:00", "run": "T14", "event": "ENGINE_START", "job": null, "worker": null, "detail": {"workers": 3, "capacity": 100, "policy": "FCFS", "budget": null, "dispatch_held": false}}
+{"n": 3, "t_ms": 10013.815, "wall": "2026-12-25T09:17:15.780+00:00", "run": "T14", "event": "WORKER_BLOCK", "job": null, "worker": "W1", "detail": {"tid": 68671, "reason": "queue empty"}}
+{"n": 4, "t_ms": 10014.109, "wall": "2026-12-25T09:17:15.781+00:00", "run": "T14", "event": "WORKER_BLOCK", "job": null, "worker": "W2", "detail": {"tid": 68672, "reason": "queue empty"}}
+{"n": 5, "t_ms": 10014.297, "wall": "2026-12-25T09:17:15.781+00:00", "run": "T14", "event": "WORKER_BLOCK", "job": null, "worker": "W3", "detail": {"tid": 68673, "reason": "queue empty"}}
+{"n": 6, "t_ms": 10014.541, "wall": "2026-12-25T09:17:15.781+00:00", "run": "T14", "event": "JOB_QUEUED", "job": "T14-J1", "worker": null, "detail": {"type": "child", "params": {"a": 7, "b": 5, "exit_code": 0}, "priority": 5, "units": 0, "tag": null, "waiting": 1}}
+{"n": 7, "t_ms": 10014.627, "wall": "2026-12-25T09:17:15.781+00:00", "run": "T14", "event": "WORKER_WAKE", "job": null, "worker": "W2", "detail": {"wakeups": 1, "slept_ms": 0.4, "cpu_ms": 0.042}}
+{"n": 8, "t_ms": 10014.674, "wall": "2026-12-25T09:17:15.781+00:00", "run": "T14", "event": "JOB_RUNNING", "job": "T14-J1", "worker": "W2", "detail": {"priority": 5, "waited_ms": 0.1, "running": 1, "waiting": [], "used": 0}}
+{"n": 9, "t_ms": 10015.294, "wall": "2026-12-25T09:17:15.782+00:00", "run": "T14", "event": "CHILD_SPAWN", "job": "T14-J1", "worker": "W2", "detail": {"parent_pid": 68626, "child_pid": 68674}}
+{"n": 10, "t_ms": 10032.533, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "CHILD_EXIT", "job": "T14-J1", "worker": "W2", "detail": {"parent_pid": 68626, "child_pid": 68674, "exit_code": 0, "reply": 12, "channel": "stdin/stdout pipe"}}
+{"n": 11, "t_ms": 10032.587, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "JOB_COMPLETED", "job": "T14-J1", "worker": "W2", "detail": {"ran_ms": 17.9, "used": 0, "result": {"parent_pid": 68626, "child_pid": 68674, "exit_code": 0, "reply": 12}}}
+{"n": 12, "t_ms": 10032.609, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "WORKER_BLOCK", "job": null, "worker": "W2", "detail": {"tid": 68672, "reason": "queue empty"}}
+{"n": 13, "t_ms": 10032.64, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "STOP_REQUESTED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0}}
+{"n": 14, "t_ms": 10032.755, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "WORKER_WAKE", "job": null, "worker": "W2", "detail": {"wakeups": 1, "slept_ms": 0.1, "cpu_ms": 0.013}}
+{"n": 15, "t_ms": 10032.789, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "WORKER_EXIT", "job": null, "worker": "W2", "detail": {}}
+{"n": 16, "t_ms": 10032.867, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "WORKER_WAKE", "job": null, "worker": "W1", "detail": {"wakeups": 2, "slept_ms": 18.9, "cpu_ms": 0.105}}
+{"n": 17, "t_ms": 10032.973, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "WORKER_EXIT", "job": null, "worker": "W1", "detail": {}}
+{"n": 18, "t_ms": 10033.037, "wall": "2026-12-25T09:17:15.799+00:00", "run": "T14", "event": "WORKER_WAKE", "job": null, "worker": "W3", "detail": {"wakeups": 2, "slept_ms": 18.6, "cpu_ms": 0.114}}
+{"n": 19, "t_ms": 10033.201, "wall": "2026-12-25T09:17:15.800+00:00", "run": "T14", "event": "WORKER_EXIT", "job": null, "worker": "W3", "detail": {}}
+{"n": 20, "t_ms": 10033.443, "wall": "2026-12-25T09:17:15.800+00:00", "run": "T14", "event": "ENGINE_STOPPED", "job": null, "worker": null, "detail": {"waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}}
+{"n": 21, "t_ms": 10033.47, "wall": "2026-12-25T09:17:15.800+00:00", "run": "T14", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "parent and child PIDs differ"}}
+{"n": 22, "t_ms": 10033.492, "wall": "2026-12-25T09:17:15.800+00:00", "run": "T14", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "reply is 12"}}
+{"n": 23, "t_ms": 10033.505, "wall": "2026-12-25T09:17:15.800+00:00", "run": "T14", "event": "CHECK", "job": null, "worker": null, "detail": {"ok": true, "check": "exit code 0 was collected"}}
+{"n": 24, "t_ms": 10033.516, "wall": "2026-12-25T09:17:15.800+00:00", "run": "T14", "event": "TEST_PASS", "job": null, "worker": null, "detail": {}}

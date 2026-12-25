@@ -1,0 +1,218 @@
+{
+ "test_id": "T21",
+ "execution_id": "T21-e599e8ded0164427b203b2ad465b6a6d",
+ "title": "Scaling: 1, 2, 4, 8 workers",
+ "pass": true,
+ "settings": {
+  "workers": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "capacity": 100,
+  "policy": "FCFS"
+ },
+ "input": {
+  "jobs": 12,
+  "job": {
+   "type": "wait",
+   "params": {
+    "ms": 250
+   }
+  },
+  "trials": 3
+ },
+ "expected": "12 raw runs and four median rows. Eight workers give less than 8x.",
+ "observed": {
+  "median_elapsed_s": {
+   "1": 3.0033874889995786,
+   "2": 1.5022673229996144,
+   "4": 0.7523128769989853,
+   "8": 0.5018509689998609
+  },
+  "speedup": {
+   "1": 1.0,
+   "2": 1.999236382911292,
+   "4": 3.9922053454411754,
+   "8": 5.984620284753124
+  },
+  "eight_worker_speedup_between_1_and_8": true,
+  "finding": "Eight workers measured 5.98x speedup. Twelve equal waits need two batches (8, then 4), giving an ideal 12/2 = 6x speedup. Four workers are idle in the second batch."
+ },
+ "checks": [
+  {
+   "check": "12 raw runs, each completed the same 12 jobs",
+   "ok": true
+  },
+  {
+   "check": "one summary row per setting",
+   "ok": true
+  }
+ ],
+ "trace": "results/traces/T21-e599e8ded0164427b203b2ad465b6a6d.jsonl#L1-L707",
+ "started": "2026-12-25T09:17:32.473+00:00",
+ "duration_s": 17.32,
+ "tables": {
+  "runs": [
+   {
+    "trial": 1,
+    "trace_run": "T21/w1r1",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 3.002668621000339,
+    "throughput_jobs_s": 3.996445000981227,
+    "mean_queue_wait_ms": 1376.4833023336298,
+    "process_cpu_s": 0.005744970999999988
+   },
+   {
+    "trial": 2,
+    "trace_run": "T21/w1r2",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 3.0042415150001034,
+    "throughput_jobs_s": 3.9943526311331157,
+    "mean_queue_wait_ms": 1376.9706626676452,
+    "process_cpu_s": 0.007026551999999964
+   },
+   {
+    "trial": 3,
+    "trace_run": "T21/w1r3",
+    "workers": 1,
+    "jobs_completed": 12,
+    "elapsed_s": 3.0033874889995786,
+    "throughput_jobs_s": 3.9954884422846058,
+    "mean_queue_wait_ms": 1376.751579000332,
+    "process_cpu_s": 0.005787129000000002
+   },
+   {
+    "trial": 1,
+    "trace_run": "T21/w2r1",
+    "workers": 2,
+    "jobs_completed": 12,
+    "elapsed_s": 1.501790689999325,
+    "throughput_jobs_s": 7.99046104088273,
+    "mean_queue_wait_ms": 625.9239436661422,
+    "process_cpu_s": 0.00531914
+   },
+   {
+    "trial": 2,
+    "trace_run": "T21/w2r2",
+    "workers": 2,
+    "jobs_completed": 12,
+    "elapsed_s": 1.5022673229996144,
+    "throughput_jobs_s": 7.987925861316947,
+    "mean_queue_wait_ms": 626.2886927503738,
+    "process_cpu_s": 0.005695064999999999
+   },
+   {
+    "trial": 3,
+    "trace_run": "T21/w2r3",
+    "workers": 2,
+    "jobs_completed": 12,
+    "elapsed_s": 1.5022768109993194,
+    "throughput_jobs_s": 7.987875411601116,
+    "mean_queue_wait_ms": 626.0719550831103,
+    "process_cpu_s": 0.004981315999999958
+   },
+   {
+    "trial": 1,
+    "trace_run": "T21/w4r1",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7522914829987712,
+    "throughput_jobs_s": 15.95126393318426,
+    "mean_queue_wait_ms": 251.16866116635114,
+    "process_cpu_s": 0.005290581999999988
+   },
+   {
+    "trial": 2,
+    "trace_run": "T21/w4r2",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7524961750004877,
+    "throughput_jobs_s": 15.946924912930251,
+    "mean_queue_wait_ms": 250.98943375057084,
+    "process_cpu_s": 0.00592514999999999
+   },
+   {
+    "trial": 3,
+    "trace_run": "T21/w4r3",
+    "workers": 4,
+    "jobs_completed": 12,
+    "elapsed_s": 0.7523128769989853,
+    "throughput_jobs_s": 15.950810316937039,
+    "mean_queue_wait_ms": 251.03451741642857,
+    "process_cpu_s": 0.004674665000000022
+   },
+   {
+    "trial": 1,
+    "trace_run": "T21/w8r1",
+    "workers": 8,
+    "jobs_completed": 12,
+    "elapsed_s": 0.5016664830000082,
+    "throughput_jobs_s": 23.920274538252947,
+    "mean_queue_wait_ms": 84.23512900011094,
+    "process_cpu_s": 0.005704421000000015
+   },
+   {
+    "trial": 2,
+    "trace_run": "T21/w8r2",
+    "workers": 8,
+    "jobs_completed": 12,
+    "elapsed_s": 0.5018509689998609,
+    "throughput_jobs_s": 23.91148117919311,
+    "mean_queue_wait_ms": 84.09505091685787,
+    "process_cpu_s": 0.006588181000000026
+   },
+   {
+    "trial": 3,
+    "trace_run": "T21/w8r3",
+    "workers": 8,
+    "jobs_completed": 12,
+    "elapsed_s": 0.5021571420002147,
+    "throughput_jobs_s": 23.8969019781359,
+    "mean_queue_wait_ms": 84.31551625032323,
+    "process_cpu_s": 0.005775340999999989
+   }
+  ],
+  "summary": [
+   {
+    "workers": 1,
+    "trials": 3,
+    "elapsed_s": 3.0033874889995786,
+    "throughput_jobs_s": 3.9954884422846058,
+    "mean_queue_wait_ms": 1376.751579000332,
+    "process_cpu_s": 0.005787129000000002,
+    "speedup": 1.0
+   },
+   {
+    "workers": 2,
+    "trials": 3,
+    "elapsed_s": 1.5022673229996144,
+    "throughput_jobs_s": 7.987925861316947,
+    "mean_queue_wait_ms": 626.0719550831103,
+    "process_cpu_s": 0.00531914,
+    "speedup": 1.999236382911292
+   },
+   {
+    "workers": 4,
+    "trials": 3,
+    "elapsed_s": 0.7523128769989853,
+    "throughput_jobs_s": 15.950810316937039,
+    "mean_queue_wait_ms": 251.03451741642857,
+    "process_cpu_s": 0.005290581999999988,
+    "speedup": 3.9922053454411754
+   },
+   {
+    "workers": 8,
+    "trials": 3,
+    "elapsed_s": 0.5018509689998609,
+    "throughput_jobs_s": 23.91148117919311,
+    "mean_queue_wait_ms": 84.23512900011094,
+    "process_cpu_s": 0.005775340999999989,
+    "speedup": 5.984620284753124
+   }
+  ]
+ }
+}
