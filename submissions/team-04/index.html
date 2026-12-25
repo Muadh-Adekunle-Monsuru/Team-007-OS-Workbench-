@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OS Workbench</title><style>
+:root{color-scheme:light dark;--bg:#f3f5f4;--card:#fff;--ink:#17211d;--mut:#5c6a64;--line:#d8dfdb;--acc:#0b6b57;--accink:#fff;--q:#8a5a00;--qb:#fbecc8;--r:#1552a8;--rb:#d7e6fb;--c:#1a6b35;--cb:#d5f0dc;--f:#a8231c;--fb:#fbdcd9}
+@media(prefers-color-scheme:dark){:root{--bg:#101614;--card:#18211e;--ink:#e6eeea;--mut:#9dada6;--line:#2c3a35;--acc:#4cc3a5;--accink:#06231c;--q:#f3cd7a;--qb:#40320f;--r:#a5c8fa;--rb:#17345c;--c:#9be0ae;--cb:#163d23;--f:#f8aca6;--fb:#4d1b18}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}h2{font-size:15px;margin:0 0 10px}nav{display:flex;gap:4px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);padding:6px 10px;min-width:0}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pri,nav button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#status{margin-left:auto;color:var(--mut)}main{padding:16px 20px;max-width:1500px;margin:auto}[hidden]{display:none!important}
+.live{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}.stack{display:grid;gap:16px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+form{display:grid;gap:9px}form label{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:8px}label.ck{display:flex}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mut{color:var(--mut)}.nums{display:flex;flex-wrap:wrap;gap:6px 26px}.nums b{font-size:22px;font-variant-numeric:tabular-nums;margin-right:5px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;align-items:flex-start}
+.chip,.st{border-radius:5px;padding:3px 8px;font-size:13px;white-space:nowrap}.Queued{background:var(--qb);color:var(--q)}.Running{background:var(--rb);color:var(--r)}.Completed,.PASS{background:var(--cb);color:var(--c)}.Failed,.FAIL{background:var(--fb);color:var(--f)}
+.wk{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:5px}.wk>div{border:1px dashed var(--line);border-radius:5px;padding:3px 8px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wk>.Running{border:1px solid transparent}
+.lane{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;margin-bottom:4px;align-items:center}.track{position:relative;height:24px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar{position:absolute;top:2px;bottom:2px;border-radius:3px;font-size:11px;line-height:20px;padding-left:4px;overflow:hidden;min-width:2px;box-shadow:inset 0 0 0 1px currentColor}
+.scroll{overflow:auto;max-height:300px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:var(--card);color:var(--mut);font-weight:600}td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;overflow-wrap:anywhere}#msg{min-height:22px;color:var(--f)}#msg.ok{color:var(--c)}
+details{border-bottom:1px solid var(--line)}summary{display:grid;grid-template-columns:44px 74px minmax(0,1.1fr) minmax(0,2fr) auto;gap:10px;align-items:center;padding:8px 2px;cursor:pointer;list-style:none}summary::before{display:none}.det{padding:4px 2px 14px 54px;display:grid;gap:8px}.det pre{margin:0;padding:10px;background:var(--bg);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto;font-size:12.5px}a{color:var(--acc)}
+@media(max-width:850px){.live,.flow{grid-template-columns:minmax(0,1fr)}summary{grid-template-columns:44px 74px 1fr auto}summary .inp{display:none}.det{padding-left:0}#status{margin-left:0}}
+</style></head><body>
+<header><h1>OS Workbench</h1><nav><button id="tabL" aria-pressed="true">Live</button><button id="tabT" aria-pressed="false">Test Center</button></nav><span id="status" role="status">Connecting…</span></header>
+<main>
+<div id="L" class="live"><div class="stack">
+<section><h2>Submit a job</h2><form id="job">
+<label>Type<select name="type"><option value="wait">Timed wait</option><option value="cpu">CPU</option><option value="file">File append</option><option value="child">Child process</option></select></label>
+<label data-for="wait">Wait, ms<input name="ms" type="number" value="1500"></label>
+<label data-for="cpu">Increments<input name="increments" type="number" value="10000"></label>
+<label data-for="child">First number<input name="a" type="number" value="7"></label><label data-for="child">Second<input name="b" type="number" value="5"></label>
+<label data-for="child" class="ck"><input name="fail" type="checkbox">Make the helper fail</label>
+<label>Priority<input name="priority" type="number" min="0" value="5" title="Lower number runs first"></label>
+<label>Budget units<input name="units" type="number" min="0" value="0"></label>
+<label>Tag<input name="tag" maxlength="40"></label><label>Copies<input name="n" type="number" min="1" max="30" value="1"></label>
+<label class="ck"><input name="hold" type="checkbox">Hold while running</label>
+<button class="pri">Submit</button><div id="msg" role="status"></div></form></section>
+<section><h2>Settings</h2><form id="cfg">
+<label>Workers<input name="workers" type="number" min="1" max="32" value="3"></label><label>Queue slots<input name="capacity" type="number" min="1" value="20"></label>
+<label>Policy<select name="policy"><option value="fcfs">FCFS</option><option value="priority">Priority</option></select></label><label>Budget<input name="budget" type="number" min="1" value="4"></label>
+<button>Apply and start clean</button></form></section></div>
+<div class="stack"><section><div class="row" style="justify-content:space-between"><div class="nums" id="nums"></div><div class="row"><button id="hold">Hold dispatch</button><button id="gates">Release held jobs</button><button id="stop">Graceful stop</button></div></div></section>
+<div class="flow"><section><h2>Waiting queue <span class="mut">(next first)</span></h2><div id="queue" class="chips"></div></section><section><h2>Workers</h2><div id="workers"></div></section></div>
+<section><h2>Timeline <span class="mut" id="span"></span></h2><div id="time"></div></section>
+<section><h2>Jobs</h2><div class="scroll"><table><thead><tr><th>ID<th>State<th>Type<th>Tag<th>Priority<th>Worker<th>Submitted<th>Started<th>Finished<th>Result or error</thead><tbody id="jobs"></tbody></table></div></section>
+<div class="flow"><section><h2>Event log <span class="mut">(newest first)</span></h2><div class="scroll mono" id="log"></div></section><section><h2>Rejected submissions</h2><div class="scroll"><table><thead><tr><th>ID<th>Time<th>Type<th>Reason</thead><tbody id="rej"></tbody></table></div></section></div>
+</div></div>
+<div id="T" hidden><section><div class="row" style="margin-bottom:10px"><button class="pri" id="all">Run all 25</button><button id="core">Run T01–T18</button><a href="/export.json">Export JSON</a><a href="/export.csv">Export CSV</a><span id="tsum" class="mut"></span></div><div id="tests">Loading…</div></section></div>
+</main><script>
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ms=v=>v==null?"":(v/1000).toFixed(3)+" s",txt=v=>v==null||v===""?"":typeof v=="object"?JSON.stringify(v):String(v);
+let S=null,running,tests=[];
+async function post(u,b={}){const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+function say(t,ok){$("msg").textContent=t;$("msg").className=ok?"ok":""}
+const act=(u,b)=>post(u,b).then(()=>say("")).catch(e=>say(e.message));
+function tab(t){$("L").hidden=t;$("T").hidden=!t;$("tabL").setAttribute("aria-pressed",!t);$("tabT").setAttribute("aria-pressed",t);if(t)loadTests()}
+$("tabL").onclick=()=>tab(false);$("tabT").onclick=()=>tab(true);
+const J=$("job");function fields(){J.querySelectorAll("[data-for]").forEach(e=>e.hidden=e.dataset.for!=J.type.value)}J.type.onchange=fields;fields();
+J.onsubmit=async e=>{e.preventDefault();const f=J.elements,t=f.type.value,num=n=>f[n].value===""?null:Number(f[n].value);
+ const params={wait:()=>({ms:num("ms")}),cpu:()=>({increments:num("increments")}),file:()=>({}),child:()=>({a:num("a"),b:num("b"),fail:f.fail.checked})}[t]();
+ let ok=[],bad="";for(let i=0;i<Math.min(30,num("n")||1);i++)try{ok.push((await post("/api/jobs",{type:t,params,priority:num("priority"),units:num("units"),tag:f.tag.value,hold:f.hold.checked})).id)}catch(e){bad=e.message}
+ say(bad||"Accepted "+(ok.length>1?ok[0]+" to "+ok.at(-1):ok[0]),!bad)};
+$("cfg").onsubmit=e=>{e.preventDefault();const f=e.target.elements;act("/api/config",{workers:+f.workers.value,capacity:+f.capacity.value,policy:f.policy.value,budget:+f.budget.value})};
+$("hold").onclick=()=>act(S.paused?"/api/release":"/api/hold");$("gates").onclick=()=>act("/api/gates");$("stop").onclick=()=>act("/api/stop");
+function draw(){const s=S,c=s.config,busy=s.center.running,by=Object.fromEntries(s.jobs.map(j=>[j.id,j])),name=j=>j.id+(j.tag?" "+j.tag:"");
+ $("status").textContent=(busy?`Running ${busy}${s.center.todo.length?`, ${s.center.todo.length} to go`:""} · `:"")+(s.stopped?"Stopped · ":s.stopping?"Draining · ":s.paused?"Dispatch held · ":"")+`${c.workers} worker${c.workers>1?"s":""}, ${c.capacity} slots, ${c.policy=="fcfs"?"FCFS":"priority"}`;
+ $("nums").innerHTML=[["Waiting",s.waiting],["Running",s.running],["Peak running",s.peak_running],["Completed",s.completed],["Failed",s.failed],["Budget used",`${s.used}/${c.budget}`],["Shared counter",s.counter.toLocaleString("en")]].map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join("");
+ $("hold").textContent=s.paused?"Release dispatch":"Hold dispatch";$("hold").disabled=$("stop").disabled=busy||s.stopping;$("gates").disabled=busy||!s.held_gates.length;
+ J.querySelector("button").disabled=!!busy;$("cfg").querySelector("button").disabled=!!busy||s.waiting+s.running>0;
+ $("queue").innerHTML=s.queue.map(i=>`<span class="chip Queued">${esc(by[i]?name(by[i]):i)} · p${by[i]?.priority??""}</span>`).join("")||'<span class="mut">Empty</span>';
+ $("workers").innerHTML=Object.entries(s.workers).map(([w,i])=>`<div class="wk"><b>${w}</b><div class="${i?"Running":"mut"}">${i?esc(by[i]?name(by[i])+" · "+by[i].type+(s.held_gates.includes(by[i].gate)?" · held":""):i):s.stopped?"Joined":"Sleeping, waiting for work"}</div></div>`).join("");
+ const ran=s.jobs.filter(j=>j.started_ms!=null).slice(-40),end=Math.max(1,...ran.map(j=>j.finished_ms??s.now_ms)),beg=Math.min(end-1,...ran.map(j=>j.started_ms)),w=end-beg;
+ $("span").textContent=ran.length?`${ms(beg)} to ${ms(end)}, last ${ran.length} jobs`:"";
+ $("time").innerHTML=Object.keys(s.workers).map(k=>`<div class="lane"><b>${k}</b><div class="track">${ran.filter(j=>j.worker==k).map(j=>`<div class="bar ${j.state}" title="${esc(name(j))}: ${ms(j.started_ms)} to ${ms(j.finished_ms)}" style="left:${(j.started_ms-beg)/w*100}%;width:${((j.finished_ms??s.now_ms)-j.started_ms)/w*100}%">${esc(j.id)}</div>`).join("")}</div></div>`).join("");
+ $("jobs").innerHTML=s.jobs.slice().reverse().map(j=>`<tr><td class=n>${j.id}<td><span class="st ${j.state}">${j.state}</span><td>${j.type}<td>${esc(j.tag)}<td>${j.priority}<td>${j.worker}<td class=n>${ms(j.submitted_ms)}<td class=n>${ms(j.started_ms)}<td class=n>${ms(j.finished_ms)}<td class=mono>${esc(j.error||txt(j.result))}`).join("")||'<tr><td colspan=10 class=mut>No jobs yet. Submit one on the left.';
+ $("log").innerHTML=s.events.slice().reverse().map(e=>{const {seq,ms:t,utc,event,...d}=e;return `<div>${seq} · ${ms(t)} · <b>${event}</b> ${esc(Object.entries(d).filter(([,v])=>v!==""&&v!=null).map(([k,v])=>k+"="+txt(v)).join(" "))}</div>`}).join("");
+ $("rej").innerHTML=s.rejections.slice().reverse().map(r=>`<tr><td>${r.id}<td class=n>${ms(r.ms)}<td>${esc(r.type)}<td>${esc(r.reason)}`).join("")||"<tr><td colspan=4 class=mut>None";
+ if(running!==busy){running=busy;if(!$("T").hidden)loadTests()}}
+async function loadTests(){tests=await(await fetch("/api/tests")).json();const open=new Set([...document.querySelectorAll("#tests details[open]")].map(d=>d.id));
+ const l=tests.filter(t=>t.last),p=l.filter(t=>t.last.passed).length;$("tsum").textContent=`${p} passed, ${l.length-p} failed, ${25-l.length} not run`;
+ $("tests").innerHTML=tests.map(t=>{const r=t.last,on=S?.center.running==t.id;return `<details id="d${t.id}" ${open.has("d"+t.id)?"open":""}><summary><b>${t.id}</b><span>${on?'<span class="st Running">Running</span>':r?`<span class="st ${r.passed?"PASS":"FAIL"}">${r.passed?"Pass":"Fail"}</span>`:'<span class="mut">Not run</span>'}</span><span>${esc(t.title)}</span><span class="mut inp">${esc(t.input)}</span><button data-run="${t.id}" ${S?.center.running?"disabled":""}>Run</button></summary><div class="det"><div><b>Settings</b> ${esc(t.settings)}</div><div><b>Input</b> ${esc(t.input)}</div><div><b>Expected</b> ${esc(t.expected)}</div>${r?`<div>${r.checks.map(c=>`<div><span class="st ${c.ok?"PASS":"FAIL"}">${c.ok?"Pass":"Fail"}</span> ${esc(c.check)}</div>`).join("")}</div>${tables(r.tables)}<b>Observed</b><pre>${esc(JSON.stringify(r.observed,null,1))}</pre><div class="mut">${esc(r.utc)} · ${r.duration_s} s · <a href="/trace/${t.id}" target="_blank">Open trace (${r.events} events)</a></div>`:""}</div></details>`}).join("")}
+function tables(o){return Object.entries(o||{}).filter(([,r])=>r.length).map(([n,r])=>`<b>${n=="raw"?"Raw runs":n=="summary"?"Medians":"Samples"}</b><div class="scroll"><table><thead><tr>${Object.keys(r[0]).map(k=>`<th>${k.replaceAll("_"," ")}`).join("")}</thead><tbody>${r.map(x=>`<tr>${Object.values(x).map(v=>`<td class=n>${esc(v)}`).join("")}`).join("")}</tbody></table></div>`).join("")}
+const run=ids=>post("/api/tests",{ids}).catch(e=>alert(e.message));
+$("tests").onclick=e=>{const id=e.target.dataset.run;if(id){e.preventDefault();$("d"+id).open=true;run([id])}};$("all").onclick=()=>run([]);$("core").onclick=()=>run(tests.slice(0,18).map(t=>t.id));
+(async()=>{for(let v=-1;;){try{S=await(await fetch("/api/state?v="+v)).json();v=S.version;draw();await new Promise(r=>setTimeout(r,80))}catch(e){$("status").textContent="Server not reachable";v=-1;await new Promise(r=>setTimeout(r,1000))}}})();
+</script></body></html>

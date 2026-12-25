@@ -1,0 +1,15 @@
+{"run": 2, "seq": 1, "ms": 0.084, "utc": "2026-12-25T07:55:23.481+00:00", "event": "engine_started", "workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4, "budget_unit": "units"}
+{"run": 2, "seq": 2, "ms": 0.238, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
+{"run": 2, "seq": 5, "ms": 1.364, "utc": "2026-12-25T07:55:23.481+00:00", "event": "stop_requested", "waiting": 0, "running": 0}
+{"run": 2, "seq": 6, "ms": 1.404, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 0.735, "cpu_ms": 0.043}
+{"run": 2, "seq": 7, "ms": 1.42, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_exit", "worker": "W1"}
+{"run": 2, "seq": 8, "ms": 1.508, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_wake", "worker": "W3", "slept_ms": 0.473, "cpu_ms": 0.046}
+{"run": 2, "seq": 9, "ms": 1.525, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_exit", "worker": "W3"}
+{"run": 2, "seq": 10, "ms": 1.598, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_wake", "worker": "W2", "slept_ms": 0.724, "cpu_ms": 0.054}
+{"run": 2, "seq": 11, "ms": 1.615, "utc": "2026-12-25T07:55:23.481+00:00", "event": "worker_exit", "worker": "W2"}
+{"run": 2, "seq": 12, "ms": 1.675, "utc": "2026-12-25T07:55:23.481+00:00", "event": "engine_stopped", "waiting": 0, "running": 0, "workers_alive": 0, "files_closed": true}
+{"run": 2, "seq": 3, "ms": 0.727, "utc": "2026-12-25T07:55:23.482+00:00", "event": "queued", "job": "J001", "type": "wait", "priority": 5, "units": 0, "tag": "", "waiting": 1}
+{"run": 2, "seq": 4, "ms": 0.794, "utc": "2026-12-25T07:55:23.482+00:00", "event": "worker_wake", "worker": "W1", "slept_ms": 0.552, "cpu_ms": 0.043}
+{"run": 2, "seq": 5, "ms": 0.822, "utc": "2026-12-25T07:55:23.482+00:00", "event": "dispatch", "job": "J001", "worker": "W1", "priority": 5, "tag": "", "policy": "fcfs", "running": 1}
+{"run": 2, "seq": 6, "ms": 251.075, "utc": "2026-12-25T07:55:23.732+00:00", "event": "completed", "job": "J001", "worker": "W1", "tag": "", "result": {"waited_ms": 250}, "error": "", "running": 0}
+{"run": 2, "seq": 7, "ms": 251.215, "utc": "2026-12-25T07:55:23.732+00:00", "event": "worker_wait", "worker": "W1", "on": "Condition.wait(), no timeout"}
