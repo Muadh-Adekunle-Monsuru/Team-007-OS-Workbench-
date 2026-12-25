@@ -177,15 +177,17 @@ function drawBench(root){
   for(const id of["T17","T21"]){const r=res[id];
     parts.push(h("h2",{},id+" ",tests.cases.find(c=>c.id===id)?.title||""," ",h("button",{onclick:()=>runTests([id])},"Run")));
     if(!r){parts.push(h("p",{className:"dim"},"Not run yet."));continue;}
+    if(!r.tables.summary){parts.push(h("p",{className:"bad"},r.checks.filter(k=>!k.ok).map(k=>k.check).join(", ")));continue;}
     const s=r.tables.summary,max=Math.max(...s.map(x=>x.throughput_jobs_s));
     parts.push(h("p",{},r.observed.finding),h("div",{className:"dim"},"Median throughput, jobs/s"),
      ...s.map(x=>h("div",{style:{display:"grid",gridTemplateColumns:"90px 1fr 60px",alignItems:"center",gap:"8px"},"data-tip":`${x.workers} workers\nelapsed ${x.elapsed_s} s\nmean queue wait ${x.mean_queue_wait_ms} ms`},
        x.workers+(x.workers===1?" worker":" workers"),h("div",{className:"hbar",style:{width:100*x.throughput_jobs_s/max+"%"}}),x.throughput_jobs_s.toFixed(1))),
-     h("br"),table(["workers","elapsed s","jobs/s","mean wait ms","speedup"],s.map(x=>[x.workers,x.elapsed_s,x.throughput_jobs_s,x.mean_queue_wait_ms,x.speedup+"x"])),
-     h("details",{},h("summary",{},`${r.tables.runs.length} raw runs`),table(["workers","trial","elapsed s","jobs/s","mean wait ms"],r.tables.runs.map(x=>[x.workers,x.trial,x.elapsed_s,x.throughput_jobs_s,x.mean_queue_wait_ms]))));}
+     h("br"),table(["workers","elapsed s","jobs/s","mean wait ms","speedup"],s.map(x=>[x.workers,x.elapsed_s.toFixed(4),x.throughput_jobs_s.toFixed(3),x.mean_queue_wait_ms.toFixed(2),x.speedup.toFixed(2)+"x"])),
+     h("details",{},h("summary",{},`${r.tables.runs.length} raw runs`),table(["workers","trial","elapsed s","jobs/s","mean wait ms"],r.tables.runs.map(x=>[x.workers,x.trial,x.elapsed_s.toFixed(4),x.throughput_jobs_s.toFixed(3),x.mean_queue_wait_ms.toFixed(2)]))));}
   const io=res.T22;parts.push(h("h2",{},"T22 CPU against file I/O ",h("button",{onclick:()=>runTests(["T22"])},"Run")));
-  if(io)parts.push(table(["workload","workers","elapsed ms","process CPU ms"],io.tables.summary.map(x=>[x.workload,x.workers,(x.elapsed_s*1000).toFixed(1),(x.process_cpu_s*1000).toFixed(1)])),
-    h("p",{},`Speedup from 1 to 4 workers: CPU ${io.observed.speedup_1_to_4_workers.cpu}x, file I/O ${io.observed.speedup_1_to_4_workers.fileio}x.`),
+  if(io&&!io.tables.summary)parts.push(h("p",{className:"bad"},io.checks.filter(k=>!k.ok).map(k=>k.check).join(", ")));
+  else if(io)parts.push(table(["workload","workers","elapsed ms","process CPU ms"],io.tables.summary.map(x=>[x.workload,x.workers,(x.elapsed_s*1000).toFixed(1),(x.process_cpu_s*1000).toFixed(1)])),
+    h("p",{},`Speedup from 1 to 4 workers: CPU ${io.observed.speedup_1_to_4_workers.cpu.toFixed(2)}x, file I/O ${io.observed.speedup_1_to_4_workers.fileio.toFixed(2)}x.`),
     h("details",{},h("summary",{},"12 raw runs"),table(["workload","workers","trial","elapsed ms","CPU ms"],io.tables.runs.map(x=>[x.workload,x.workers,x.trial,(x.elapsed_s*1000).toFixed(1),(x.process_cpu_s*1000).toFixed(1)]))));
   const mon=res.T25;parts.push(h("h2",{},"T25 Resource monitor ",h("button",{onclick:()=>runTests(["T25"])},"Run")));
   if(mon){const rows=mon.tables.samples;

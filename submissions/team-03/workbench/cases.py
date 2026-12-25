@@ -428,24 +428,33 @@ def t23(c):
 
 def timed_run(c, label, workers, jobs):
     """Preload jobs, release dispatch, measure until the last completion."""
+    if len(jobs) != 12:
+        raise ValueError(f"{label}: expected 12 jobs, got {len(jobs)}")
     with c.engine(label, workers=workers, hold_dispatch=True) as e:
         accepted = [submit(e, job) for job in jobs]
-        cpu = time.process_time()
+        cpu_start = time.process_time()
         start = e.release_dispatch()
-        e.wait_done()
-        cpu = time.process_time() - cpu
+        drained = e.wait_done()
+        cpu = time.process_time() - cpu_start
+        completed = sum(j.state == COMPLETED for j in accepted)
+        if not drained or completed != len(jobs):
+            raise RuntimeError(f"{e.run}: incomplete trial ({completed}/12 completed, drained={drained})")
     elapsed = (max(j.finished for j in accepted) - start) / 1000
-    return {"workers": workers, "jobs_completed": sum(j.state == COMPLETED for j in accepted),
-            "elapsed_s": round(elapsed, 4), "throughput_jobs_s": round(len(jobs) / elapsed, 3),
-            "mean_queue_wait_ms": round(statistics.mean(j.started - start for j in accepted), 2),
-            "process_cpu_s": round(cpu, 4)}
+    if elapsed <= 0 or cpu < 0 or any(j.started < start or j.finished < j.started for j in accepted):
+        raise ValueError(f"{e.run}: invalid benchmark timestamps")
+    return {"workers": workers, "jobs_completed": completed,
+            "elapsed_s": elapsed, "throughput_jobs_s": completed / elapsed,
+            "mean_queue_wait_ms": statistics.mean(j.started - start for j in accepted),
+            "process_cpu_s": cpu}
 
 
 METRICS = ("elapsed_s", "throughput_jobs_s", "mean_queue_wait_ms", "process_cpu_s")
 
 
 def medians(rows):
-    return {m: round(statistics.median(r[m] for r in rows), 4) for m in METRICS}
+    if len(rows) != 3 or any(r["jobs_completed"] != 12 for r in rows):
+        raise ValueError("expected three complete trials of 12 jobs each")
+    return {m: statistics.median(r[m] for r in rows) for m in METRICS}
 
 
 def benchmark(c):
@@ -461,10 +470,11 @@ def benchmark(c):
         summary.append({"workers": w, "trials": len(rows), **medians(rows)})
     base = summary[0]["elapsed_s"]
     for row in summary:
-        row["speedup"] = round(base / row["elapsed_s"], 2)
+        row["speedup"] = base / row["elapsed_s"]
     c.tables = {"runs": runs, "summary": summary}
-    c.check(f"{len(runs)} raw runs, each completed the same {len(jobs)} jobs",
-            all(r["jobs_completed"] == len(jobs) for r in runs))
+    expected_runs = 9 if c.case["id"] == "T17" else 12
+    c.check(f"{expected_runs} raw runs, each completed the same 12 jobs",
+            len(runs) == expected_runs and all(r["jobs_completed"] == 12 for r in runs))
     c.check("one summary row per setting", len(summary) == len(c.settings["workers"]))
     return summary
 
@@ -472,10 +482,10 @@ def benchmark(c):
 def t17(c):
     s = benchmark(c)
     c.observed = {"median_elapsed_s": {r["workers"]: r["elapsed_s"] for r in s},
-                  "finding": f"Going from 1 to 4 workers cut the median elapsed time from "
-                             f"{s[0]['elapsed_s']:.2f} s to {s[-1]['elapsed_s']:.2f} s "
-                             f"({s[-1]['speedup']:.2f}x). The jobs only wait, so their waits overlap."}
-    c.check("more workers finished sooner", s[0]["elapsed_s"] > s[1]["elapsed_s"] > s[2]["elapsed_s"])
+                  "more_workers_finished_sooner": s[0]["elapsed_s"] > s[1]["elapsed_s"] > s[2]["elapsed_s"],
+                  "finding": f"Median elapsed time was {s[0]['elapsed_s']:.2f} s with one worker "
+                             f"and {s[-1]['elapsed_s']:.2f} s with four ({s[-1]['speedup']:.2f}x). "
+                             "Four workers can overlap the waits in three batches of four."}
 
 
 def t21(c):
@@ -483,10 +493,10 @@ def t21(c):
     last = s[-1]
     c.observed = {"median_elapsed_s": {r["workers"]: r["elapsed_s"] for r in s},
                   "speedup": {r["workers"]: r["speedup"] for r in s},
-                  "finding": f"Eight workers give {last['speedup']:.2f}x, not 8x. 12 jobs on 8 workers "
-                             f"need two waves (8, then 4), so the limit is 12/2 = 6x and four workers "
-                             f"are idle in the second wave. Dispatch overhead takes a little more."}
-    c.check("eight workers give less than 8x", 1 < last["speedup"] < 8)
+                  "eight_worker_speedup_between_1_and_8": 1 < last["speedup"] < 8,
+                  "finding": f"Eight workers measured {last['speedup']:.2f}x speedup. "
+                             "Twelve equal waits need two batches (8, then 4), giving an ideal "
+                             "12/2 = 6x speedup. Four workers are idle in the second batch."}
 
 
 def t18(c):
@@ -568,10 +578,10 @@ def t22(c):
     c.tables = {"runs": runs, "summary": summary}
     row = {(r["workload"], r["workers"]): r for r in summary}
     lo, hi = c.settings["workers"]
-    ratio = {k: round(row[k, lo]["elapsed_s"] / row[k, hi]["elapsed_s"], 2) for k in ("cpu", "fileio")}
-    c.observed = {"median_elapsed_ms": {f"{k} w{w}": round(r["elapsed_s"] * 1000, 1)
+    ratio = {k: row[k, lo]["elapsed_s"] / row[k, hi]["elapsed_s"] for k in ("cpu", "fileio")}
+    c.observed = {"median_elapsed_ms": {f"{k} w{w}": r["elapsed_s"] * 1000
                                         for (k, w), r in row.items()},
-                  "median_cpu_ms": {f"{k} w{w}": round(r["process_cpu_s"] * 1000, 1)
+                  "median_cpu_ms": {f"{k} w{w}": r["process_cpu_s"] * 1000
                                     for (k, w), r in row.items()},
                   f"speedup_{lo}_to_{hi}_workers": ratio}
     c.check("12 runs, all jobs completed",
