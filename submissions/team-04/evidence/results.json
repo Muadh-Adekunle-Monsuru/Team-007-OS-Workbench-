@@ -1,0 +1,1669 @@
+[
+ {
+  "id": "T01",
+  "title": "Job lifecycle",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "W(250)",
+  "expected": "Queued, Running, Completed; ordered timestamps",
+  "passed": true,
+  "checks": [
+   {
+    "check": "states are Queued, Running, Completed",
+    "ok": true
+   },
+   {
+    "check": "timestamps ordered",
+    "ok": true
+   },
+   {
+    "check": "ran for at least 249 ms",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "id": "J001",
+   "history": [
+    [
+     "Queued",
+     0.719
+    ],
+    [
+     "Running",
+     0.815
+    ],
+    [
+     "Completed",
+     251.013
+    ]
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:23+00:00",
+  "duration_s": 0.25,
+  "trace": "traces/T01.jsonl",
+  "events": 15
+ },
+ {
+  "id": "T02",
+  "title": "Input validation",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "W(-1), then W(100)",
+  "expected": "Negative rejected with reason; valid job completes",
+  "passed": true,
+  "checks": [
+   {
+    "check": "negative value rejected with a reason",
+    "ok": true
+   },
+   {
+    "check": "rejection stored separately",
+    "ok": true
+   },
+   {
+    "check": "only the valid job was accepted and completed",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "rejection": "ms must be an integer from 0 to 60000, got -1",
+   "accepted": [
+    "J001"
+   ],
+   "state": "Completed"
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:23+00:00",
+  "duration_s": 0.1,
+  "trace": "traces/T02.jsonl",
+  "events": 12
+ },
+ {
+  "id": "T03",
+  "title": "Unique IDs",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "20 x W(50)",
+  "expected": "20 distinct IDs, one terminal record each",
+  "passed": true,
+  "checks": [
+   {
+    "check": "20 distinct IDs",
+    "ok": true
+   },
+   {
+    "check": "one terminal record per ID",
+    "ok": true
+   },
+   {
+    "check": "all completed",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "distinct_ids": 20,
+   "terminal_records": 20
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:23+00:00",
+  "duration_s": 1.01,
+  "trace": "traces/T03.jsonl",
+  "events": 68
+ },
+ {
+  "id": "T04",
+  "title": "One worker is serial",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "6 x W(300)",
+  "expected": "Peak running 1, no overlap",
+  "passed": true,
+  "checks": [
+   {
+    "check": "all six finish",
+    "ok": true
+   },
+   {
+    "check": "peak running is 1",
+    "ok": true
+   },
+   {
+    "check": "no overlapping intervals",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "peak_running": 1,
+   "overlapping_pairs": 0
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:24+00:00",
+  "duration_s": 1.81,
+  "trace": "traces/T04.jsonl",
+  "events": 26
+ },
+ {
+  "id": "T05",
+  "title": "Three workers overlap",
+  "settings": "3 workers, 20 slots, FCFS",
+  "input": "6 x W(300)",
+  "expected": "Peak running reaches 3, never more",
+  "passed": true,
+  "checks": [
+   {
+    "check": "all six finish",
+    "ok": true
+   },
+   {
+    "check": "peak is exactly 3",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "peak_running": 3,
+   "running_at_each_dispatch": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   "workers": [
+    "W1",
+    "W2",
+    "W3"
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:26+00:00",
+  "duration_s": 0.61,
+  "trace": "traces/T05.jsonl",
+  "events": 32
+ },
+ {
+  "id": "T06",
+  "title": "Queue full",
+  "settings": "1 worker, 2 slots, FCFS",
+  "input": "Hold 1 running W(100); submit 3 more",
+  "expected": "Two queue, third rejected as queue full; three accepted jobs finish",
+  "passed": true,
+  "checks": [
+   {
+    "check": "one running and two queued",
+    "ok": true
+   },
+   {
+    "check": "third rejected with queue-full reason",
+    "ok": true
+   },
+   {
+    "check": "three accepted jobs finish",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "states_while_held": [
+    "Running",
+    "Queued",
+    "Queued"
+   ],
+   "rejection": "queue full (capacity 2)",
+   "completed": 3
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:27+00:00",
+  "duration_s": 0.31,
+  "trace": "traces/T06.jsonl",
+  "events": 24
+ },
+ {
+  "id": "T07",
+  "title": "Blocking wait when idle",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "Idle 3 s, then W(100)",
+  "expected": "Worker sleeps in one wait, wakes on arrival, no polling",
+  "passed": true,
+  "checks": [
+   {
+    "check": "one blocking wait and no wake-ups while idle",
+    "ok": true
+   },
+   {
+    "check": "slept about 3 s in a single call",
+    "ok": true
+   },
+   {
+    "check": "used under 50 ms CPU while idle",
+    "ok": true
+   },
+   {
+    "check": "woke after the job arrived and completed it",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "wait_calls_in_3s": 1,
+   "wakeups_in_3s": 0,
+   "slept_ms": 3000.985,
+   "worker_cpu_ms_while_idle": 0.118,
+   "arrival_to_start_ms": 0.309
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:27+00:00",
+  "duration_s": 3.1,
+  "trace": "traces/T07.jsonl",
+  "events": 11
+ },
+ {
+  "id": "T08",
+  "title": "Two concurrent clients",
+  "settings": "1 worker, 100 slots, FCFS",
+  "input": "2 clients x 50 tagged W(10)",
+  "expected": "100 tags match 100 completions, none lost or run twice",
+  "passed": true,
+  "checks": [
+   {
+    "check": "every tag completed exactly once",
+    "ok": true
+   },
+   {
+    "check": "every tag dispatched exactly once",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "sent": 100,
+   "dispatched": 100,
+   "completed": 100,
+   "distinct_completed": 100,
+   "rejected": 0
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:30+00:00",
+  "duration_s": 1.07,
+  "trace": "traces/T08.jsonl",
+  "events": 308
+ },
+ {
+  "id": "T09",
+  "title": "FCFS order",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "Hold dispatch; A, B, C at priority 3, 1, 2; release",
+  "expected": "Dispatch order A, B, C",
+  "passed": true,
+  "checks": [
+   {
+    "check": "nothing started while held",
+    "ok": true
+   },
+   {
+    "check": "order is A, B, C",
+    "ok": true
+   },
+   {
+    "check": "all completed",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "dispatch_log": [
+    {
+     "tag": "A",
+     "priority": 3
+    },
+    {
+     "tag": "B",
+     "priority": 1
+    },
+    {
+     "tag": "C",
+     "priority": 2
+    }
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:31+00:00",
+  "duration_s": 0.3,
+  "trace": "traces/T09.jsonl",
+  "events": 19
+ },
+ {
+  "id": "T10",
+  "title": "Priority order",
+  "settings": "1 worker, 20 slots, priority",
+  "input": "Hold A (3); B, C, D at 2, 1, 1; release A",
+  "expected": "A finishes first, then C, D, B",
+  "passed": true,
+  "checks": [
+   {
+    "check": "A finishes first (not interrupted)",
+    "ok": true
+   },
+   {
+    "check": "then C, D, B",
+    "ok": true
+   },
+   {
+    "check": "all completed",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "dispatch_log": [
+    {
+     "tag": "A",
+     "priority": 3
+    },
+    {
+     "tag": "C",
+     "priority": 1
+    },
+    {
+     "tag": "D",
+     "priority": 1
+    },
+    {
+     "tag": "B",
+     "priority": 2
+    }
+   ],
+   "finish_order": [
+    "A",
+    "C",
+    "D",
+    "B"
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:32+00:00",
+  "duration_s": 0.41,
+  "trace": "traces/T10.jsonl",
+  "events": 22
+ },
+ {
+  "id": "T11",
+  "title": "Shared counter",
+  "settings": "3 workers, 100 slots, FCFS",
+  "input": "10 CPU jobs x 10,000 increments, 3 runs",
+  "expected": "100,000 in every run",
+  "passed": true,
+  "checks": [
+   {
+    "check": "starts at zero each time",
+    "ok": true
+   },
+   {
+    "check": "final value 100,000 in all runs",
+    "ok": true
+   },
+   {
+    "check": "at least two workers took part",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "runs": [
+    {
+     "run": 1,
+     "start": 0,
+     "final": 100000,
+     "completed": 10,
+     "workers": [
+      "W1",
+      "W2",
+      "W3"
+     ]
+    },
+    {
+     "run": 2,
+     "start": 0,
+     "final": 100000,
+     "completed": 10,
+     "workers": [
+      "W1",
+      "W2",
+      "W3"
+     ]
+    },
+    {
+     "run": 3,
+     "start": 0,
+     "final": 100000,
+     "completed": 10,
+     "workers": [
+      "W1",
+      "W3"
+     ]
+    }
+   ],
+   "protected_by": "Engine.counter_lock (threading.Lock) in jobs.run_cpu"
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:32+00:00",
+  "duration_s": 0.16,
+  "trace": "traces/T11.jsonl",
+  "events": 146
+ },
+ {
+  "id": "T12",
+  "title": "Concurrent file append",
+  "settings": "3 workers, 100 slots, FCFS",
+  "input": "30 file jobs appending one JSON line",
+  "expected": "Exactly 30 valid lines matching the IDs",
+  "passed": true,
+  "checks": [
+   {
+    "check": "30 valid lines, no mixed ones",
+    "ok": true
+   },
+   {
+    "check": "IDs match exactly",
+    "ok": true
+   },
+   {
+    "check": "at least two workers took part",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "valid_lines": 30,
+   "bad_lines": 0,
+   "workers": [
+    "W1",
+    "W2",
+    "W3"
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:32+00:00",
+  "duration_s": 0.0,
+  "trace": "traces/T12.jsonl",
+  "events": 110
+ },
+ {
+  "id": "T13",
+  "title": "Lock ordering",
+  "settings": "3 workers, 100 slots, FCFS",
+  "input": "Two jobs: A then B, B then A; hold 50 ms; 10 rounds",
+  "expected": "Same global order; each round under 5 s",
+  "passed": true,
+  "checks": [
+   {
+    "check": "both jobs finish in all 10 rounds within 5 s",
+    "ok": true
+   },
+   {
+    "check": "every job acquired A then B",
+    "ok": true
+   },
+   {
+    "check": "every acquisition was released",
+    "ok": true
+   },
+   {
+    "check": "two workers in each round",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "rounds": 10,
+   "round_ms": [
+    101.1,
+    102.5,
+    102.6,
+    102.5,
+    103.0,
+    103.5,
+    103.2,
+    102.7,
+    102.6,
+    102.7
+   ],
+   "acquisitions": 40,
+   "releases": 40
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:32+00:00",
+  "duration_s": 1.03,
+  "trace": "traces/T13.jsonl",
+  "events": 212
+ },
+ {
+  "id": "T14",
+  "title": "Child process over IPC",
+  "settings": "3 workers, 100 slots, FCFS",
+  "input": "Send 7 and 5 to the helper",
+  "expected": "Different PIDs, reply 12, exit code 0",
+  "passed": true,
+  "checks": [
+   {
+    "check": "reply 12 and exit code 0 collected",
+    "ok": true
+   },
+   {
+    "check": "parent and child PIDs differ",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "parent_pid": 158402,
+   "child_pid": 158438,
+   "exit_code": 0,
+   "sum": 12,
+   "ipc": "stdin/stdout pipes",
+   "error": ""
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:33+00:00",
+  "duration_s": 0.06,
+  "trace": "traces/T14.jsonl",
+  "events": 19
+ },
+ {
+  "id": "T15",
+  "title": "Helper failure and recovery",
+  "settings": "3 workers, 100 slots, FCFS",
+  "input": "Helper exits with 2; then 7 + 5",
+  "expected": "Only the first fails; next returns 12, same engine",
+  "passed": true,
+  "checks": [
+   {
+    "check": "first job failed with exit code 2",
+    "ok": true
+   },
+   {
+    "check": "its resources were released",
+    "ok": true
+   },
+   {
+    "check": "next job returns 12 without a restart",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "first": {
+    "state": "Failed",
+    "exit_code": 2,
+    "error": "helper exited with code 2"
+   },
+   "units_in_use_after_failure": 0,
+   "second": {
+    "parent_pid": 158402,
+    "child_pid": 158443,
+    "exit_code": 0,
+    "sum": 12
+   },
+   "engine_starts": 1
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:33+00:00",
+  "duration_s": 0.04,
+  "trace": "traces/T15.jsonl",
+  "events": 38
+ },
+ {
+  "id": "T16",
+  "title": "Resource budget",
+  "settings": "3 workers, 100 slots, FCFS, budget 4 units",
+  "input": "Hold 3 units; submit 2 and 5; release",
+  "expected": "2 waits then runs; 5 rejected; usage 0 to 4, ends at 0",
+  "passed": true,
+  "checks": [
+   {
+    "check": "2-unit job waited, then ran after release",
+    "ok": true
+   },
+   {
+    "check": "5-unit job rejected as impossible",
+    "ok": true
+   },
+   {
+    "check": "usage stayed in 0..4 and returned to 0",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "2u_while_held": "Queued",
+   "5u_rejection": "impossible: needs 5, budget is 4",
+   "usage_sequence": [
+    0,
+    3,
+    0,
+    2,
+    0
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:34+00:00",
+  "duration_s": 0.5,
+  "trace": "traces/T16.jsonl",
+  "events": 37
+ },
+ {
+  "id": "T17",
+  "title": "Worker benchmark",
+  "settings": "1, 2, 4 workers, 100 slots, FCFS",
+  "input": "12 x W(250), 3 runs each",
+  "expected": "Nine raw runs, three median rows",
+  "passed": true,
+  "checks": [
+   {
+    "check": "9 raw runs, 3 summary rows",
+    "ok": true
+   },
+   {
+    "check": "every run completed the same 12 jobs",
+    "ok": true
+   },
+   {
+    "check": "no run beats the ideal time",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "summary": [
+    {
+     "workers": 1,
+     "runs": 3,
+     "elapsed_s": 3.0067,
+     "throughput_jobs_s": 3.991,
+     "mean_wait_ms": 1377.89,
+     "speedup": 1.0
+    },
+    {
+     "workers": 2,
+     "runs": 3,
+     "elapsed_s": 1.5035,
+     "throughput_jobs_s": 7.981,
+     "mean_wait_ms": 626.75,
+     "speedup": 2.0
+    },
+    {
+     "workers": 4,
+     "runs": 3,
+     "elapsed_s": 0.7533,
+     "throughput_jobs_s": 15.93,
+     "mean_wait_ms": 251.33,
+     "speedup": 3.99
+    }
+   ],
+   "explanation": "Median elapsed fell from 3.0067 s (1 worker) to 0.7533 s (4 workers): 12 waits need 12 waves with 1 worker but only 3 with 4. The jobs sleep, so this shows overlapping waits, not CPU speedup."
+  },
+  "tables": {
+   "raw": [
+    {
+     "workers": 1,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 3.0059,
+     "throughput_jobs_s": 3.992,
+     "mean_wait_ms": 1377.88
+    },
+    {
+     "workers": 1,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 3.0069,
+     "throughput_jobs_s": 3.991,
+     "mean_wait_ms": 1378.24
+    },
+    {
+     "workers": 1,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 3.0067,
+     "throughput_jobs_s": 3.991,
+     "mean_wait_ms": 1377.89
+    },
+    {
+     "workers": 2,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 1.5031,
+     "throughput_jobs_s": 7.984,
+     "mean_wait_ms": 626.38
+    },
+    {
+     "workers": 2,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 1.5035,
+     "throughput_jobs_s": 7.981,
+     "mean_wait_ms": 626.75
+    },
+    {
+     "workers": 2,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 1.5045,
+     "throughput_jobs_s": 7.976,
+     "mean_wait_ms": 626.88
+    },
+    {
+     "workers": 4,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 0.7533,
+     "throughput_jobs_s": 15.93,
+     "mean_wait_ms": 251.31
+    },
+    {
+     "workers": 4,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 0.7527,
+     "throughput_jobs_s": 15.942,
+     "mean_wait_ms": 251.33
+    },
+    {
+     "workers": 4,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 0.7534,
+     "throughput_jobs_s": 15.928,
+     "mean_wait_ms": 251.37
+    }
+   ],
+   "summary": [
+    {
+     "workers": 1,
+     "runs": 3,
+     "elapsed_s": 3.0067,
+     "throughput_jobs_s": 3.991,
+     "mean_wait_ms": 1377.89,
+     "speedup": 1.0
+    },
+    {
+     "workers": 2,
+     "runs": 3,
+     "elapsed_s": 1.5035,
+     "throughput_jobs_s": 7.981,
+     "mean_wait_ms": 626.75,
+     "speedup": 2.0
+    },
+    {
+     "workers": 4,
+     "runs": 3,
+     "elapsed_s": 0.7533,
+     "throughput_jobs_s": 15.93,
+     "mean_wait_ms": 251.33,
+     "speedup": 3.99
+    }
+   ]
+  },
+  "error": "",
+  "utc": "2026-12-25T07:55:34+00:00",
+  "duration_s": 15.83,
+  "trace": "traces/T17.jsonl",
+  "events": 472
+ },
+ {
+  "id": "T18",
+  "title": "Graceful shutdown",
+  "settings": "1 worker, 20 slots, FCFS",
+  "input": "Hold 1, queue 2, stop, submit another, release",
+  "expected": "New job rejected; three drain; workers joined, files closed",
+  "passed": true,
+  "checks": [
+   {
+    "check": "new job rejected",
+    "ok": true
+   },
+   {
+    "check": "three accepted jobs drained",
+    "ok": true
+   },
+   {
+    "check": "workers joined and files closed",
+    "ok": true
+   },
+   {
+    "check": "final log shows zero waiting and running",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "rejection": "service is stopping",
+   "completed": 3,
+   "final_log": {
+    "seq": 18,
+    "ms": 304.363,
+    "utc": "2026-12-25T07:55:50.679+00:00",
+    "event": "engine_stopped",
+    "waiting": 0,
+    "running": 0,
+    "workers_alive": 0,
+    "files_closed": true
+   }
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:50+00:00",
+  "duration_s": 0.3,
+  "trace": "traces/T18.jsonl",
+  "events": 28
+ },
+ {
+  "id": "T19",
+  "title": "Race condition",
+  "settings": "Isolated: 2 threads, private counter",
+  "input": "100 increments each, without then with a lock",
+  "expected": "Unlocked loses updates; locked gives 200",
+  "passed": true,
+  "checks": [
+   {
+    "check": "unlocked run lost updates",
+    "ok": true
+   },
+   {
+    "check": "locked run gives 200",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "unlocked": {
+    "locked": false,
+    "expected": 200,
+    "final": 100,
+    "lost_updates": 100
+   },
+   "locked": {
+    "locked": true,
+    "expected": 200,
+    "final": 200,
+    "lost_updates": 0
+   }
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:50+00:00",
+  "duration_s": 0.01,
+  "trace": "traces/T19.jsonl",
+  "events": 10
+ },
+ {
+  "id": "T20",
+  "title": "Deadlock",
+  "settings": "Isolated: 2 threads, private locks, 200 ms timeout",
+  "input": "Opposite orders, then a common order",
+  "expected": "Timeout breaks circular wait; common order finishes",
+  "passed": true,
+  "checks": [
+   {
+    "check": "circular wait observed",
+    "ok": true
+   },
+   {
+    "check": "a timeout of about 200 ms broke it",
+    "ok": true
+   },
+   {
+    "check": "both finish under a common order",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "opposite_order": {
+    "threads": {
+     "T1": {
+      "order": "AB",
+      "finished": false,
+      "waited_ms": 200.4
+     },
+     "T2": {
+      "order": "BA",
+      "finished": false,
+      "waited_ms": 201.0
+     }
+    },
+    "timeouts": 2,
+    "elapsed_ms": 201.8
+   },
+   "circular_wait": [
+    [
+     "B",
+     "A"
+    ],
+    [
+     "A",
+     "B"
+    ]
+   ],
+   "common_order": {
+    "threads": {
+     "T2": {
+      "order": "AB",
+      "finished": true,
+      "waited_ms": 0.0
+     },
+     "T1": {
+      "order": "AB",
+      "finished": true,
+      "waited_ms": 0.0
+     }
+    },
+    "timeouts": 0,
+    "elapsed_ms": 42.8
+   }
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:55:50+00:00",
+  "duration_s": 0.25,
+  "trace": "traces/T20.jsonl",
+  "events": 22
+ },
+ {
+  "id": "T21",
+  "title": "Scaling to 8 workers",
+  "settings": "1, 2, 4, 8 workers, 100 slots, FCFS",
+  "input": "12 x W(250), 3 runs each",
+  "expected": "Twelve raw runs, four median rows",
+  "passed": true,
+  "checks": [
+   {
+    "check": "12 raw runs, 4 summary rows",
+    "ok": true
+   },
+   {
+    "check": "every run completed the same 12 jobs",
+    "ok": true
+   },
+   {
+    "check": "no run beats the ideal time",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "summary": [
+    {
+     "workers": 1,
+     "runs": 3,
+     "elapsed_s": 3.0087,
+     "throughput_jobs_s": 3.988,
+     "mean_wait_ms": 1378.93,
+     "speedup": 1.0
+    },
+    {
+     "workers": 2,
+     "runs": 3,
+     "elapsed_s": 1.5044,
+     "throughput_jobs_s": 7.977,
+     "mean_wait_ms": 626.95,
+     "speedup": 2.0
+    },
+    {
+     "workers": 4,
+     "runs": 3,
+     "elapsed_s": 0.7528,
+     "throughput_jobs_s": 15.94,
+     "mean_wait_ms": 251.28,
+     "speedup": 4.0
+    },
+    {
+     "workers": 8,
+     "runs": 3,
+     "elapsed_s": 0.5023,
+     "throughput_jobs_s": 23.892,
+     "mean_wait_ms": 84.61,
+     "speedup": 5.99
+    }
+   ],
+   "explanation": "Measured speedup with 8 workers: 5.99x. 12 jobs do not divide by 8: they need 2 waves (8 then 4), so half the pool idles in wave two and the ideal is 12/2 = 6x. Dispatch overhead lowers it further."
+  },
+  "tables": {
+   "raw": [
+    {
+     "workers": 1,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 3.0087,
+     "throughput_jobs_s": 3.988,
+     "mean_wait_ms": 1378.93
+    },
+    {
+     "workers": 1,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 3.0073,
+     "throughput_jobs_s": 3.99,
+     "mean_wait_ms": 1378.68
+    },
+    {
+     "workers": 1,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 3.0093,
+     "throughput_jobs_s": 3.988,
+     "mean_wait_ms": 1379.45
+    },
+    {
+     "workers": 2,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 1.5044,
+     "throughput_jobs_s": 7.977,
+     "mean_wait_ms": 626.95
+    },
+    {
+     "workers": 2,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 1.5044,
+     "throughput_jobs_s": 7.976,
+     "mean_wait_ms": 627.27
+    },
+    {
+     "workers": 2,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 1.5035,
+     "throughput_jobs_s": 7.981,
+     "mean_wait_ms": 626.78
+    },
+    {
+     "workers": 4,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 0.7528,
+     "throughput_jobs_s": 15.94,
+     "mean_wait_ms": 251.28
+    },
+    {
+     "workers": 4,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 0.7529,
+     "throughput_jobs_s": 15.939,
+     "mean_wait_ms": 251.37
+    },
+    {
+     "workers": 4,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 0.7526,
+     "throughput_jobs_s": 15.944,
+     "mean_wait_ms": 251.28
+    },
+    {
+     "workers": 8,
+     "run": 1,
+     "completed": 12,
+     "elapsed_s": 0.5024,
+     "throughput_jobs_s": 23.883,
+     "mean_wait_ms": 84.94
+    },
+    {
+     "workers": 8,
+     "run": 2,
+     "completed": 12,
+     "elapsed_s": 0.5018,
+     "throughput_jobs_s": 23.912,
+     "mean_wait_ms": 84.41
+    },
+    {
+     "workers": 8,
+     "run": 3,
+     "completed": 12,
+     "elapsed_s": 0.5023,
+     "throughput_jobs_s": 23.892,
+     "mean_wait_ms": 84.61
+    }
+   ],
+   "summary": [
+    {
+     "workers": 1,
+     "runs": 3,
+     "elapsed_s": 3.0087,
+     "throughput_jobs_s": 3.988,
+     "mean_wait_ms": 1378.93,
+     "speedup": 1.0
+    },
+    {
+     "workers": 2,
+     "runs": 3,
+     "elapsed_s": 1.5044,
+     "throughput_jobs_s": 7.977,
+     "mean_wait_ms": 626.95,
+     "speedup": 2.0
+    },
+    {
+     "workers": 4,
+     "runs": 3,
+     "elapsed_s": 0.7528,
+     "throughput_jobs_s": 15.94,
+     "mean_wait_ms": 251.28,
+     "speedup": 4.0
+    },
+    {
+     "workers": 8,
+     "runs": 3,
+     "elapsed_s": 0.5023,
+     "throughput_jobs_s": 23.892,
+     "mean_wait_ms": 84.61,
+     "speedup": 5.99
+    }
+   ]
+  },
+  "error": "",
+  "utc": "2026-12-25T07:55:50+00:00",
+  "duration_s": 17.37,
+  "trace": "traces/T21.jsonl",
+  "events": 703
+ },
+ {
+  "id": "T22",
+  "title": "CPU vs file I/O",
+  "settings": "1 and 4 workers, 100 slots, FCFS",
+  "input": "12 jobs: 10,000 locked increments, or 12 write/sync/read cycles of 4 KiB; 3 trials",
+  "expected": "Elapsed and process CPU time for both",
+  "passed": true,
+  "checks": [
+   {
+    "check": "12 trials, all jobs completed",
+    "ok": true
+   },
+   {
+    "check": "elapsed and CPU time recorded",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "summary": [
+    {
+     "workload": "cpu",
+     "workers": 1,
+     "runs": 3,
+     "elapsed_ms": 19.97,
+     "process_cpu_ms": 19.9
+    },
+    {
+     "workload": "cpu",
+     "workers": 4,
+     "runs": 3,
+     "elapsed_ms": 17.88,
+     "process_cpu_ms": 17.85
+    },
+    {
+     "workload": "file",
+     "workers": 1,
+     "runs": 3,
+     "elapsed_ms": 383.3,
+     "process_cpu_ms": 23.08
+    },
+    {
+     "workload": "file",
+     "workers": 4,
+     "runs": 3,
+     "elapsed_ms": 160.67,
+     "process_cpu_ms": 30.55
+    }
+   ],
+   "note": "CPU jobs share one lock (and Python's GIL), so extra workers cannot run increments in parallel. File jobs release the GIL while the device syncs."
+  },
+  "tables": {
+   "raw": [
+    {
+     "workload": "cpu",
+     "workers": 1,
+     "run": 1,
+     "completed": 12,
+     "elapsed_ms": 26.08,
+     "process_cpu_ms": 26.06
+    },
+    {
+     "workload": "cpu",
+     "workers": 1,
+     "run": 2,
+     "completed": 12,
+     "elapsed_ms": 19.97,
+     "process_cpu_ms": 19.9
+    },
+    {
+     "workload": "cpu",
+     "workers": 1,
+     "run": 3,
+     "completed": 12,
+     "elapsed_ms": 18.57,
+     "process_cpu_ms": 18.51
+    },
+    {
+     "workload": "cpu",
+     "workers": 4,
+     "run": 1,
+     "completed": 12,
+     "elapsed_ms": 17.81,
+     "process_cpu_ms": 17.8
+    },
+    {
+     "workload": "cpu",
+     "workers": 4,
+     "run": 2,
+     "completed": 12,
+     "elapsed_ms": 18.09,
+     "process_cpu_ms": 18.05
+    },
+    {
+     "workload": "cpu",
+     "workers": 4,
+     "run": 3,
+     "completed": 12,
+     "elapsed_ms": 17.88,
+     "process_cpu_ms": 17.85
+    },
+    {
+     "workload": "file",
+     "workers": 1,
+     "run": 1,
+     "completed": 12,
+     "elapsed_ms": 379.41,
+     "process_cpu_ms": 20.77
+    },
+    {
+     "workload": "file",
+     "workers": 1,
+     "run": 2,
+     "completed": 12,
+     "elapsed_ms": 384.22,
+     "process_cpu_ms": 23.08
+    },
+    {
+     "workload": "file",
+     "workers": 1,
+     "run": 3,
+     "completed": 12,
+     "elapsed_ms": 383.3,
+     "process_cpu_ms": 27.82
+    },
+    {
+     "workload": "file",
+     "workers": 4,
+     "run": 1,
+     "completed": 12,
+     "elapsed_ms": 165.72,
+     "process_cpu_ms": 29.44
+    },
+    {
+     "workload": "file",
+     "workers": 4,
+     "run": 2,
+     "completed": 12,
+     "elapsed_ms": 157.4,
+     "process_cpu_ms": 30.55
+    },
+    {
+     "workload": "file",
+     "workers": 4,
+     "run": 3,
+     "completed": 12,
+     "elapsed_ms": 160.67,
+     "process_cpu_ms": 32.04
+    }
+   ],
+   "summary": [
+    {
+     "workload": "cpu",
+     "workers": 1,
+     "runs": 3,
+     "elapsed_ms": 19.97,
+     "process_cpu_ms": 19.9
+    },
+    {
+     "workload": "cpu",
+     "workers": 4,
+     "runs": 3,
+     "elapsed_ms": 17.88,
+     "process_cpu_ms": 17.85
+    },
+    {
+     "workload": "file",
+     "workers": 1,
+     "runs": 3,
+     "elapsed_ms": 383.3,
+     "process_cpu_ms": 23.08
+    },
+    {
+     "workload": "file",
+     "workers": 4,
+     "runs": 3,
+     "elapsed_ms": 160.67,
+     "process_cpu_ms": 30.55
+    }
+   ]
+  },
+  "error": "",
+  "utc": "2026-12-25T07:56:08+00:00",
+  "duration_s": 1.76,
+  "trace": "traces/T22.jsonl",
+  "events": 650
+ },
+ {
+  "id": "T23",
+  "title": "Memory budget",
+  "settings": "3 workers, simulated budget 8 MiB",
+  "input": "Hold 6; submit 4 and 9; release",
+  "expected": "4 waits then completes; 9 rejected; usage returns to 0",
+  "passed": true,
+  "checks": [
+   {
+    "check": "4 MiB job waited, then completed",
+    "ok": true
+   },
+   {
+    "check": "9 MiB request rejected",
+    "ok": true
+   },
+   {
+    "check": "usage within 8 MiB and back to zero",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "4_MiB_while_held": "Queued",
+   "9_MiB_rejection": "impossible: needs 9, budget is 8",
+   "usage_sequence_MiB": [
+    0,
+    6,
+    0,
+    4,
+    0
+   ]
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:56:10+00:00",
+  "duration_s": 0.35,
+  "trace": "traces/T23.jsonl",
+  "events": 35
+ },
+ {
+  "id": "T24",
+  "title": "Fault injection",
+  "settings": "3 workers, 100 slots, FCFS, 1 unit per job",
+  "input": "Success, error, success, twice",
+  "expected": "Four sums of 12, two exits with code 2, usage 0",
+  "passed": true,
+  "checks": [
+   {
+    "check": "four sums of 12",
+    "ok": true
+   },
+   {
+    "check": "exactly the two faulty jobs failed with code 2",
+    "ok": true
+   },
+   {
+    "check": "resource usage returned to zero",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "jobs": [
+    {
+     "id": "J001",
+     "state": "Completed",
+     "parent_pid": 158402,
+     "child_pid": 158562,
+     "exit_code": 0,
+     "sum": 12
+    },
+    {
+     "id": "J002",
+     "state": "Failed",
+     "parent_pid": 158402,
+     "child_pid": 158561,
+     "exit_code": 2
+    },
+    {
+     "id": "J003",
+     "state": "Completed",
+     "parent_pid": 158402,
+     "child_pid": 158563,
+     "exit_code": 0,
+     "sum": 12
+    },
+    {
+     "id": "J004",
+     "state": "Completed",
+     "parent_pid": 158402,
+     "child_pid": 158564,
+     "exit_code": 0,
+     "sum": 12
+    },
+    {
+     "id": "J005",
+     "state": "Failed",
+     "parent_pid": 158402,
+     "child_pid": 158565,
+     "exit_code": 2
+    },
+    {
+     "id": "J006",
+     "state": "Completed",
+     "parent_pid": 158402,
+     "child_pid": 158566,
+     "exit_code": 0,
+     "sum": 12
+    }
+   ],
+   "used_at_end": 0
+  },
+  "tables": {},
+  "error": "",
+  "utc": "2026-12-25T07:56:10+00:00",
+  "duration_s": 0.06,
+  "trace": "traces/T24.jsonl",
+  "events": 64
+ },
+ {
+  "id": "T25",
+  "title": "Resource monitor",
+  "settings": "3 workers, 100 slots, FCFS",
+  "input": "90 CPU jobs x 10,000 increments",
+  "expected": "CPU % and RSS before, during, after, with timestamps",
+  "passed": true,
+  "checks": [
+   {
+    "check": "90 jobs completed, counter 900,000",
+    "ok": true
+   },
+   {
+    "check": "samples exist in all three phases",
+    "ok": true
+   }
+  ],
+  "observed": {
+   "finished": true,
+   "completed": 90,
+   "counter": 900000,
+   "elapsed_ms": 183.1,
+   "mean_cpu_percent_during": 99.9,
+   "peak_rss_mib": 20.01,
+   "phases": {
+    "before": {
+     "samples": 10,
+     "mean_cpu_percent": 2.0,
+     "max_rss_mib": 20.0
+    },
+    "during": {
+     "samples": 5,
+     "mean_cpu_percent": 100.2,
+     "max_rss_mib": 20.01
+    },
+    "after": {
+     "samples": 9,
+     "mean_cpu_percent": 1.0,
+     "max_rss_mib": 20.01
+    }
+   },
+   "note": "100 % means one full core"
+  },
+  "tables": {
+   "samples": [
+    {
+     "ms": 51.681,
+     "phase": "before",
+     "cpu_percent": 0.4,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 102.189,
+     "phase": "before",
+     "cpu_percent": 0.5,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 153.012,
+     "phase": "before",
+     "cpu_percent": 0.7,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 203.797,
+     "phase": "before",
+     "cpu_percent": 1.2,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 254.767,
+     "phase": "before",
+     "cpu_percent": 1.0,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 305.729,
+     "phase": "before",
+     "cpu_percent": 1.2,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 356.827,
+     "phase": "before",
+     "cpu_percent": 1.2,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 408.053,
+     "phase": "before",
+     "cpu_percent": 1.3,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 458.839,
+     "phase": "before",
+     "cpu_percent": 1.3,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 506.293,
+     "phase": "before",
+     "cpu_percent": 10.9,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 512.436,
+     "phase": "during",
+     "cpu_percent": 103.0,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 564.847,
+     "phase": "during",
+     "cpu_percent": 100.3,
+     "rss_mib": 20.0
+    },
+    {
+     "ms": 627.118,
+     "phase": "during",
+     "cpu_percent": 99.4,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 683.845,
+     "phase": "during",
+     "cpu_percent": 99.9,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 689.764,
+     "phase": "during",
+     "cpu_percent": 98.2,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 739.912,
+     "phase": "after",
+     "cpu_percent": 0.2,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 790.265,
+     "phase": "after",
+     "cpu_percent": 0.5,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 841.065,
+     "phase": "after",
+     "cpu_percent": 0.6,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 892.126,
+     "phase": "after",
+     "cpu_percent": 1.2,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 943.249,
+     "phase": "after",
+     "cpu_percent": 1.2,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 994.045,
+     "phase": "after",
+     "cpu_percent": 1.3,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 1044.839,
+     "phase": "after",
+     "cpu_percent": 1.2,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 1095.786,
+     "phase": "after",
+     "cpu_percent": 1.3,
+     "rss_mib": 20.01
+    },
+    {
+     "ms": 1146.836,
+     "phase": "after",
+     "cpu_percent": 1.4,
+     "rss_mib": 20.01
+    }
+   ]
+  },
+  "error": "",
+  "utc": "2026-12-25T07:56:10+00:00",
+  "duration_s": 1.19,
+  "trace": "traces/T25.jsonl",
+  "events": 314
+ }
+]
