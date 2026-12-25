@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Workbench</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <defs><linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4e2f2"/><stop offset="1" stop-color="#7d7b99"/></linearGradient></defs>
+  <symbol id="i-live" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="3.75"/><path d="M13.75 2.75h7.5v7.5h-7.5zM2.75 13.75h7.5v7.5h-7.5z"/><circle cx="17.5" cy="17.5" r="3.75"/></symbol>
+  <symbol id="i-tests" viewBox="0 0 24 24"><path d="M8 4H4.5v17h15V4H16M8 2.75h8v3.5H8zM8.5 13.5l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-bench" viewBox="0 0 24 24"><path d="M2.5 3.5h19M4.5 3.5V16h15V3.5M12 16v3M8.5 21.5 12 19l3.5 2.5M8 11.5l2.5-2.5 2.5 2 3-3.5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M10 8h11m-3.5-3.5L21 8l-3.5 3.5M14 16H3m3.5-3.5L3 16l3.5 3.5"/></symbol>
+  <symbol id="i-lab" viewBox="0 0 24 24"><path d="M8.5 2.75h7M10 2.75v6.5L4 19.5v1.75h16V19.5l-6-10.25v-6.5M7.5 14.5h9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.25 12 3l9 7.25V21H3z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 6.5V12h4.5"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><path d="M3.5 4.5h17v4h-17zM3.5 10.5h17M3.5 14.5h17M3.5 18.5h17"/></symbol>
+  <symbol id="i-worker" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9.75 9.75h4.5v4.5h-4.5zM9 6V2.75M15 6V2.75M9 21.25V18M15 21.25V18M6 9H2.75M6 15H2.75M21.25 9H18M21.25 15H18"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="m7.75 12.25 3 3 5.5-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2.75h9L19 8v13.25H5zM14 2.75V8h5M8.5 12.5h7M8.5 16.5h7"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.75"/><circle cx="18" cy="12" r="2.75"/><circle cx="6" cy="18.5" r="2.75"/><path d="M6 8.25v7.5M6 12h9.25"/></symbol>
+  <symbol id="i-locks" viewBox="0 0 24 24"><path d="M4.5 10.5h15v10.75h-15zM8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v3"/></symbol>
+  <symbol id="i-fileio" viewBox="0 0 24 24"><path d="M3.5 13.5h17v7.75h-17zM7 17.5h.01M10.5 17.5h.01M8.5 3v7m-3-3 3 3 3-3M15.5 10V3m-3 3 3-3 3 3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+  <symbol id="i-hold" viewBox="0 0 24 24"><path d="M8 4.5v15M16 4.5v15"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4v16L20 12z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><path d="M5.5 5.5h13v13h-13z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20.5h16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M2.75 5h6.5l2 2.5h10v12H2.75zM12 10.5v5.5m-2.75-2.75L12 16l2.75-2.75"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="side" aria-label="Main menu">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="url(#mark)"><path d="M11.5 1h5v13h-5z"/><path d="m3.2 6.9 3.6-3.5 8.6 8.9-3.6 3.5z"/><path d="m21.2 3.4 3.6 3.5-8.6 8.9-3.6-3.5z"/><path d="M1.8 23.6 14 11.8h12.2v5H15.9L5.4 27.2z"/></g></svg>
+      <div class="brand-text"><strong>OS Workbench</strong><span>Concurrent job platform</span></div>
+      <button id="side-toggle" class="square" type="button" aria-label="Collapse menu"><svg class="icon"><use href="#i-back"/></svg></button>
+    </div>
+    <div class="hello"><p id="hello-title">No tests<br>run yet</p><span id="hello-note">Last run: never</span></div>
+    <nav id="tabs" aria-label="Views">
+      <span class="nav-label">Overview</span>
+      <button data-view="live"><svg class="icon"><use href="#i-live"/></svg><span>Live dashboard</span></button>
+      <span class="nav-label">Tests</span>
+      <button data-view="tests"><svg class="icon"><use href="#i-tests"/></svg><span>Test Center</span><b id="tests-badge" class="badge" hidden></b></button>
+      <button data-view="bench"><svg class="icon"><use href="#i-bench"/></svg><span>Benchmarks</span></button>
+      <button data-view="compare"><svg class="icon"><use href="#i-compare"/></svg><span>Compare runs</span></button>
+      <span class="nav-label">Individual</span>
+      <button data-view="lab"><svg class="icon"><use href="#i-lab"/></svg><span>E26 lab</span></button>
+    </nav>
+    <label class="theme"><span>Theme</span>
+      <select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+  </aside>
+
+  <div class="body">
+    <header class="top">
+      <button id="home" class="bare" type="button" aria-label="Go to the live dashboard"><svg class="icon"><use href="#i-home"/></svg></button>
+      <p class="crumbs"><span id="crumb-group">Overview</span><i>/</i><b id="crumb-page">Live dashboard</b></p>
+      <label id="search-box" class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search…" aria-label="Search"></label>
+    </header>
+    <div id="ticker" class="ticker" aria-label="Run and server figures"></div>
+    <p id="offline" class="offline" hidden>Not connected to the server. It may have been stopped. Reconnecting…</p>
+
+    <main>
+      <section id="live" class="view">
+        <div class="head">
+          <div><p id="run-status" class="status-line"></p><h1>Live Job<br>Updates</h1></div>
+          <div id="run-head" class="row"></div>
+        </div>
+        <div id="verdict"></div>
+        <div class="live-grid">
+          <div class="stage">
+            <div class="cards">
+              <article class="card tone-orange">
+                <div class="card-top"><span class="tile"><svg class="icon"><use href="#i-queue"/></svg></span><div><p id="queue-policy"></p><h2>Queue</h2></div></div>
+                <p class="label">Waiting</p><p id="queue-number" class="big"></p><p id="queue-pills" class="pills"></p>
+                <div id="queue" class="list"></div><div id="queue-spark" class="spark"></div>
+              </article>
+              <article class="card tone-blue">
+                <div class="card-top"><span class="tile"><svg class="icon"><use href="#i-worker"/></svg></span><div><p>Thread pool</p><h2>Workers</h2></div></div>
+                <p class="label">Running</p><p id="workers-number" class="big"></p><p id="workers-pills" class="pills"></p>
+                <div id="workers" class="list"></div><div id="workers-spark" class="spark"></div>
+              </article>
+              <article class="card tone-teal">
+                <div class="card-top"><span class="tile"><svg class="icon"><use href="#i-done"/></svg></span><div><p>Results</p><h2>Finished</h2></div></div>
+                <p class="label">Jobs</p><p id="done-number" class="big"></p><p id="done-pills" class="pills"></p>
+                <div id="done" class="list"></div><div id="done-spark" class="spark"></div>
+              </article>
+            </div>
+            <section class="block"><div class="block-head"><h2>Timeline</h2><div id="legend" class="legend"></div></div><div class="panel"><div id="timeline"></div></div></section>
+            <section class="block"><div class="block-head"><h2>Job history</h2><span id="history-count" class="quiet"></span></div><div id="history" class="table-box"></div></section>
+            <section class="block"><div class="block-head"><h2>Rejected requests</h2><span id="rejected-count" class="quiet"></span></div><div id="rejected" class="table-box"></div></section>
+            <section class="block"><div class="block-head"><h2>Event log</h2><span id="log-count" class="quiet"></span></div><div id="log" class="table-box dense"></div></section>
+          </div>
+
+          <aside class="controls" aria-label="Controls">
+            <form id="job-form" class="panel">
+              <h2>Submit a job</h2>
+              <label>Type
+                <select name="type">
+                  <option value="wait">Timed wait</option>
+                  <option value="cpu">CPU (shared counter)</option>
+                  <option value="file">File (append a record)</option>
+                  <option value="child">Child process (sum)</option>
+                  <option value="locks">Two locks (A and B)</option>
+                  <option value="fileio">File I/O (write, sync, read)</option>
+                </select>
+              </label>
+              <div id="params" class="pair"></div>
+              <div class="pair">
+                <label>Priority <input name="priority" type="number" min="0" max="99" value="5"></label>
+                <label>Budget units <input name="units" type="number" min="0" value="0"></label>
+                <label>Label <input name="tag" maxlength="40" placeholder="optional"></label>
+                <label>Copies <input name="copies" type="number" min="1" max="100" value="1"></label>
+              </div>
+              <label class="check"><input name="hold" type="checkbox"> Hold on the worker until released</label>
+              <button class="primary wide">Submit</button>
+              <button type="button" id="batch" class="wide" title="Six waits, A to F, with mixed priorities. Dispatch is held until all are queued.">Submit sample batch</button>
+            </form>
+
+            <form id="settings-form" class="panel">
+              <h2>Run settings</h2>
+              <div class="pair">
+                <label>Workers <input name="workers" type="number" min="1" max="32"></label>
+                <label>Waiting slots <input name="capacity" type="number" min="1" max="1000"></label>
+                <label>Scheduling <select name="policy"><option value="fcfs">FCFS</option><option value="priority">Priority</option></select></label>
+                <label>Budget <input name="budget" type="number" min="1"></label>
+              </div>
+              <button class="wide">Start a new run</button>
+              <p id="settings-note" class="quiet"></p>
+            </form>
+
+            <form id="quick-test" class="panel">
+              <h2>Run a published test here</h2>
+              <select name="test" aria-label="Test"></select>
+              <button class="wide">Run test</button>
+            </form>
+          </aside>
+        </div>
+      </section>
+
+      <section id="tests" class="view" hidden>
+        <div class="head">
+          <div><p id="tests-status" class="status-line"></p><h1>Test Center</h1></div>
+          <div class="row">
+            <a class="button" href="/api/export.csv" download><svg class="icon"><use href="#i-down"/></svg>Export CSV</a>
+            <a class="button" href="/api/export.json" download><svg class="icon"><use href="#i-down"/></svg>Export JSON</a>
+            <button id="evidence" title="Writes results, benchmark tables and traces to the evidence folder"><svg class="icon"><use href="#i-save"/></svg>Save evidence folder</button>
+          </div>
+        </div>
+        <div class="block-head">
+          <div><h2 id="tests-summary"></h2></div>
+          <div class="row"><div id="segments" class="segments" role="group" aria-label="Show tests">
+            <button data-group="T01-T25" aria-pressed="true">All</button><button data-group="T01-T10" aria-pressed="false">T01–T10</button><button data-group="T11-T18" aria-pressed="false">T11–T18</button><button data-group="T19-T25" aria-pressed="false">T19–T25</button></div>
+            <button id="run-all" class="primary">Run all 25 tests</button></div>
+        </div>
+        <div id="test-list" class="test-table"></div>
+      </section>
+
+      <section id="bench" class="view" hidden>
+        <div class="head"><div><p class="status-line">Median of three runs per setting</p><h1>Benchmarks</h1></div></div>
+        <div id="bench-list"></div>
+      </section>
+
+      <section id="compare" class="view" hidden>
+        <div class="head"><div><p class="status-line">Runs since the server started, and saved test runs</p><h1>Compare Runs</h1></div>
+          <div class="row"><select id="run-a" aria-label="First run"></select><select id="run-b" aria-label="Second run"></select>
+            <button id="compare-policies" class="primary">Compare T09 with T10</button></div></div>
+        <div id="comparison"></div>
+      </section>
+
+      <section id="lab" class="view" hidden>
+        <div class="head"><div><p class="status-line">One factor, two measurements, a different test for each member</p><h1>E26 Lab</h1></div></div>
+        <div class="lab"><form id="lab-form" class="panel"></form><div id="lab-result"><section class="panel waiting"><span class="tile"><svg class="icon"><use href="#i-lab"/></svg></span><h2>No measurement yet</h2><p class="prose">Write your prediction first, then press Measure. Both values, a chart and the trace locations appear here, with a note you can download and finish yourself.</p></section></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="trace-dialog"><div class="block-head"><h2 id="trace-title"></h2><div class="row">
+  <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="trace-filter" type="search" placeholder="Job, worker or event" aria-label="Filter the trace"></label>
+  <button id="trace-close">Close</button></div></div>
+  <div id="trace-body" class="table-box dense"></div></dialog>
+<div id="tooltip" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

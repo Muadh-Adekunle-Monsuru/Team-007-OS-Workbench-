@@ -1,0 +1,14 @@
+{"seq": 1, "t_ms": 0.044, "run_id": "T02-0003", "test_id": "T02", "event": "engine.started", "job_id": null, "worker_id": null, "data": {"workers": 1, "capacity": 20, "policy": "fcfs", "budget": 4, "budget_unit": "units"}}
+{"seq": 2, "t_ms": 0.38, "run_id": "T02-0003", "test_id": "T02", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 3, "t_ms": 0.478, "run_id": "T02-0003", "test_id": "T02", "event": "job.rejected", "job_id": null, "worker_id": null, "data": {"rejection_id": "T02-0003-X001", "code": "invalid", "reason": "ms must be between 0 and 60000, got -1", "type": "wait", "tag": "bad", "params": {"ms": -1}}}
+{"seq": 4, "t_ms": 0.542, "run_id": "T02-0003", "test_id": "T02", "event": "job.queued", "job_id": "T02-0003-J001", "worker_id": null, "data": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": "good", "hold": false, "waiting": 1}}
+{"seq": 5, "t_ms": 0.596, "run_id": "T02-0003", "test_id": "T02", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 6, "t_ms": 0.612, "run_id": "T02-0003", "test_id": "T02", "event": "job.running", "job_id": "T02-0003-J001", "worker_id": "W1", "data": {"tag": "good", "priority": 5, "waiting": 0, "running": 1}}
+{"seq": 7, "t_ms": 100.9, "run_id": "T02-0003", "test_id": "T02", "event": "job.completed", "job_id": "T02-0003-J001", "worker_id": "W1", "data": {"tag": "good", "result": {"waited_ms": 100}, "error": null, "waiting": 0, "running": 0}}
+{"seq": 8, "t_ms": 100.93, "run_id": "T02-0003", "test_id": "T02", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 9, "t_ms": 100.994, "run_id": "T02-0003", "test_id": "T02", "event": "engine.draining", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0}}
+{"seq": 10, "t_ms": 101.101, "run_id": "T02-0003", "test_id": "T02", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 11, "t_ms": 101.106, "run_id": "T02-0003", "test_id": "T02", "event": "worker.finished", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 12, "t_ms": 101.775, "run_id": "T02-0003", "test_id": "T02", "event": "worker.joined", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 13, "t_ms": 101.846, "run_id": "T02-0003", "test_id": "T02", "event": "files.closed", "job_id": null, "worker_id": null, "data": {"closed": 0}}
+{"seq": 14, "t_ms": 101.875, "run_id": "T02-0003", "test_id": "T02", "event": "engine.stopped", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0, "budget_used": 0}}

@@ -1,0 +1,21 @@
+{"seq": 1, "t_ms": 0.054, "run_id": "T18-0029", "test_id": "T18", "event": "engine.started", "job_id": null, "worker_id": null, "data": {"workers": 1, "capacity": 100, "policy": "fcfs", "budget": 4, "budget_unit": "units"}}
+{"seq": 2, "t_ms": 0.469, "run_id": "T18-0029", "test_id": "T18", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 3, "t_ms": 0.591, "run_id": "T18-0029", "test_id": "T18", "event": "job.queued", "job_id": "T18-0029-J001", "worker_id": null, "data": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": "A", "hold": true, "waiting": 1}}
+{"seq": 4, "t_ms": 0.645, "run_id": "T18-0029", "test_id": "T18", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 5, "t_ms": 0.665, "run_id": "T18-0029", "test_id": "T18", "event": "job.running", "job_id": "T18-0029-J001", "worker_id": "W1", "data": {"tag": "A", "priority": 5, "waiting": 0, "running": 1}}
+{"seq": 6, "t_ms": 0.677, "run_id": "T18-0029", "test_id": "T18", "event": "job.held", "job_id": "T18-0029-J001", "worker_id": "W1", "data": {}}
+{"seq": 7, "t_ms": 0.736, "run_id": "T18-0029", "test_id": "T18", "event": "job.queued", "job_id": "T18-0029-J002", "worker_id": null, "data": {"type": "wait", "params": {"ms": 100}, "priority": 5, "units": 0, "tag": "B", "hold": false, "waiting": 1}}
+{"seq": 8, "t_ms": 0.767, "run_id": "T18-0029", "test_id": "T18", "event": "job.queued", "job_id": "T18-0029-J003", "worker_id": null, "data": {"type": "file", "params": {"text": "OK"}, "priority": 5, "units": 0, "tag": "C", "hold": false, "waiting": 2}}
+{"seq": 9, "t_ms": 0.788, "run_id": "T18-0029", "test_id": "T18", "event": "engine.draining", "job_id": null, "worker_id": null, "data": {"waiting": 2, "running": 1}}
+{"seq": 10, "t_ms": 1.024, "run_id": "T18-0029", "test_id": "T18", "event": "job.rejected", "job_id": null, "worker_id": null, "data": {"rejection_id": "T18-0029-X001", "code": "stopping", "reason": "the service is stopping and accepts no new jobs", "type": "wait", "tag": "D", "params": {"ms": 100}}}
+{"seq": 11, "t_ms": 1.067, "run_id": "T18-0029", "test_id": "T18", "event": "job.released", "job_id": "T18-0029-J001", "worker_id": "W1", "data": {}}
+{"seq": 12, "t_ms": 101.477, "run_id": "T18-0029", "test_id": "T18", "event": "job.completed", "job_id": "T18-0029-J001", "worker_id": "W1", "data": {"tag": "A", "result": {"waited_ms": 100}, "error": null, "waiting": 2, "running": 0}}
+{"seq": 13, "t_ms": 101.544, "run_id": "T18-0029", "test_id": "T18", "event": "job.running", "job_id": "T18-0029-J002", "worker_id": "W1", "data": {"tag": "B", "priority": 5, "waiting": 1, "running": 1}}
+{"seq": 14, "t_ms": 201.831, "run_id": "T18-0029", "test_id": "T18", "event": "job.completed", "job_id": "T18-0029-J002", "worker_id": "W1", "data": {"tag": "B", "result": {"waited_ms": 100}, "error": null, "waiting": 1, "running": 0}}
+{"seq": 15, "t_ms": 201.861, "run_id": "T18-0029", "test_id": "T18", "event": "job.running", "job_id": "T18-0029-J003", "worker_id": "W1", "data": {"tag": "C", "priority": 5, "waiting": 0, "running": 1}}
+{"seq": 16, "t_ms": 202.304, "run_id": "T18-0029", "test_id": "T18", "event": "file.appended", "job_id": "T18-0029-J003", "worker_id": "W1", "data": {"file": "records.jsonl"}}
+{"seq": 17, "t_ms": 202.359, "run_id": "T18-0029", "test_id": "T18", "event": "job.completed", "job_id": "T18-0029-J003", "worker_id": "W1", "data": {"tag": "C", "result": {"file": "records.jsonl"}, "error": null, "waiting": 0, "running": 0}}
+{"seq": 18, "t_ms": 202.374, "run_id": "T18-0029", "test_id": "T18", "event": "worker.finished", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 19, "t_ms": 202.558, "run_id": "T18-0029", "test_id": "T18", "event": "worker.joined", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 20, "t_ms": 202.668, "run_id": "T18-0029", "test_id": "T18", "event": "files.closed", "job_id": null, "worker_id": null, "data": {"closed": 1}}
+{"seq": 21, "t_ms": 202.679, "run_id": "T18-0029", "test_id": "T18", "event": "engine.stopped", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0, "budget_used": 0}}

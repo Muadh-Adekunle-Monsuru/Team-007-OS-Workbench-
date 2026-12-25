@@ -1,0 +1,15 @@
+{"seq": 1, "t_ms": 0.032, "run_id": "T20-0033", "test_id": "T20", "event": "experiment.started", "job_id": null, "worker_id": null, "data": {"order": {"T1": "AB", "T2": "AB"}, "common_order": true}}
+{"seq": 2, "t_ms": 0.784, "run_id": "T20-0033", "test_id": "T20", "event": "lock.requested", "job_id": null, "worker_id": "T2", "data": {"resource": "A"}}
+{"seq": 3, "t_ms": 0.8, "run_id": "T20-0033", "test_id": "T20", "event": "lock.acquired", "job_id": null, "worker_id": "T2", "data": {"resource": "A"}}
+{"seq": 4, "t_ms": 0.807, "run_id": "T20-0033", "test_id": "T20", "event": "lock.requested", "job_id": null, "worker_id": "T2", "data": {"resource": "B", "holding": "A"}}
+{"seq": 5, "t_ms": 0.824, "run_id": "T20-0033", "test_id": "T20", "event": "lock.acquired", "job_id": null, "worker_id": "T2", "data": {"resource": "B"}}
+{"seq": 6, "t_ms": 0.884, "run_id": "T20-0033", "test_id": "T20", "event": "lock.requested", "job_id": null, "worker_id": "T1", "data": {"resource": "A"}}
+{"seq": 7, "t_ms": 62.763, "run_id": "T20-0033", "test_id": "T20", "event": "lock.released", "job_id": null, "worker_id": "T2", "data": {"resource": "B"}}
+{"seq": 8, "t_ms": 62.833, "run_id": "T20-0033", "test_id": "T20", "event": "lock.released", "job_id": null, "worker_id": "T2", "data": {"resource": "A"}}
+{"seq": 9, "t_ms": 62.868, "run_id": "T20-0033", "test_id": "T20", "event": "experiment.job_ended", "job_id": null, "worker_id": "T2", "data": {"outcome": "finished"}}
+{"seq": 10, "t_ms": 62.956, "run_id": "T20-0033", "test_id": "T20", "event": "lock.acquired", "job_id": null, "worker_id": "T1", "data": {"resource": "A"}}
+{"seq": 11, "t_ms": 62.988, "run_id": "T20-0033", "test_id": "T20", "event": "lock.requested", "job_id": null, "worker_id": "T1", "data": {"resource": "B", "holding": "A"}}
+{"seq": 12, "t_ms": 63.011, "run_id": "T20-0033", "test_id": "T20", "event": "lock.acquired", "job_id": null, "worker_id": "T1", "data": {"resource": "B"}}
+{"seq": 13, "t_ms": 126.62, "run_id": "T20-0033", "test_id": "T20", "event": "lock.released", "job_id": null, "worker_id": "T1", "data": {"resource": "B"}}
+{"seq": 14, "t_ms": 126.66, "run_id": "T20-0033", "test_id": "T20", "event": "lock.released", "job_id": null, "worker_id": "T1", "data": {"resource": "A"}}
+{"seq": 15, "t_ms": 126.671, "run_id": "T20-0033", "test_id": "T20", "event": "experiment.job_ended", "job_id": null, "worker_id": "T1", "data": {"outcome": "finished"}}

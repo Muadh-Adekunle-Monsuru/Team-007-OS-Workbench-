@@ -1,0 +1,66 @@
+{"seq": 1, "t_ms": 0.084, "run_id": "T22-0053", "test_id": "T22", "event": "engine.started", "job_id": null, "worker_id": null, "data": {"workers": 4, "capacity": 20, "policy": "fcfs", "budget": 4, "budget_unit": "units"}}
+{"seq": 2, "t_ms": 0.617, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 3, "t_ms": 1.063, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 4, "t_ms": 1.776, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 5, "t_ms": 2.221, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W4", "data": {}}
+{"seq": 6, "t_ms": 2.339, "run_id": "T22-0053", "test_id": "T22", "event": "gate.closed", "job_id": null, "worker_id": null, "data": {"waiting": 0}}
+{"seq": 7, "t_ms": 2.46, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J001", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 1}}
+{"seq": 8, "t_ms": 2.531, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J002", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 2}}
+{"seq": 9, "t_ms": 2.586, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J003", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 3}}
+{"seq": 10, "t_ms": 2.638, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J004", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 4}}
+{"seq": 11, "t_ms": 2.686, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J005", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 5}}
+{"seq": 12, "t_ms": 2.736, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J006", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 6}}
+{"seq": 13, "t_ms": 2.793, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J007", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 7}}
+{"seq": 14, "t_ms": 2.841, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J008", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 8}}
+{"seq": 15, "t_ms": 2.889, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J009", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 9}}
+{"seq": 16, "t_ms": 2.93, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J010", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 10}}
+{"seq": 17, "t_ms": 2.974, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J011", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 11}}
+{"seq": 18, "t_ms": 3.027, "run_id": "T22-0053", "test_id": "T22", "event": "job.queued", "job_id": "T22-0053-J012", "worker_id": null, "data": {"type": "fileio", "params": {"cycles": 12, "size": 4096}, "priority": 5, "units": 0, "tag": null, "hold": false, "waiting": 12}}
+{"seq": 19, "t_ms": 3.047, "run_id": "T22-0053", "test_id": "T22", "event": "gate.opened", "job_id": null, "worker_id": null, "data": {"waiting": 12}}
+{"seq": 20, "t_ms": 3.157, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W4", "data": {}}
+{"seq": 21, "t_ms": 3.2, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J001", "worker_id": "W4", "data": {"tag": null, "priority": 5, "waiting": 11, "running": 1}}
+{"seq": 22, "t_ms": 3.435, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 23, "t_ms": 3.471, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J002", "worker_id": "W3", "data": {"tag": null, "priority": 5, "waiting": 10, "running": 2}}
+{"seq": 24, "t_ms": 3.687, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 25, "t_ms": 3.738, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J003", "worker_id": "W2", "data": {"tag": null, "priority": 5, "waiting": 9, "running": 3}}
+{"seq": 26, "t_ms": 4.004, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 27, "t_ms": 4.045, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J004", "worker_id": "W1", "data": {"tag": null, "priority": 5, "waiting": 8, "running": 4}}
+{"seq": 28, "t_ms": 238.185, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J001", "worker_id": "W4", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 8, "running": 3}}
+{"seq": 29, "t_ms": 238.27, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J005", "worker_id": "W4", "data": {"tag": null, "priority": 5, "waiting": 7, "running": 4}}
+{"seq": 30, "t_ms": 240.26, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J002", "worker_id": "W3", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 7, "running": 3}}
+{"seq": 31, "t_ms": 240.315, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J006", "worker_id": "W3", "data": {"tag": null, "priority": 5, "waiting": 6, "running": 4}}
+{"seq": 32, "t_ms": 242.619, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J004", "worker_id": "W1", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 6, "running": 3}}
+{"seq": 33, "t_ms": 242.645, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J007", "worker_id": "W1", "data": {"tag": null, "priority": 5, "waiting": 5, "running": 4}}
+{"seq": 34, "t_ms": 249.24, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J003", "worker_id": "W2", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 5, "running": 3}}
+{"seq": 35, "t_ms": 249.312, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J008", "worker_id": "W2", "data": {"tag": null, "priority": 5, "waiting": 4, "running": 4}}
+{"seq": 36, "t_ms": 441.27, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J005", "worker_id": "W4", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 4, "running": 3}}
+{"seq": 37, "t_ms": 441.346, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J009", "worker_id": "W4", "data": {"tag": null, "priority": 5, "waiting": 3, "running": 4}}
+{"seq": 38, "t_ms": 443.806, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J007", "worker_id": "W1", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 3, "running": 3}}
+{"seq": 39, "t_ms": 443.882, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J010", "worker_id": "W1", "data": {"tag": null, "priority": 5, "waiting": 2, "running": 4}}
+{"seq": 40, "t_ms": 467.327, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J006", "worker_id": "W3", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 2, "running": 3}}
+{"seq": 41, "t_ms": 467.387, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J011", "worker_id": "W3", "data": {"tag": null, "priority": 5, "waiting": 1, "running": 4}}
+{"seq": 42, "t_ms": 470.293, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J008", "worker_id": "W2", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 1, "running": 3}}
+{"seq": 43, "t_ms": 470.327, "run_id": "T22-0053", "test_id": "T22", "event": "job.running", "job_id": "T22-0053-J012", "worker_id": "W2", "data": {"tag": null, "priority": 5, "waiting": 0, "running": 4}}
+{"seq": 44, "t_ms": 650.663, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J009", "worker_id": "W4", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 0, "running": 3}}
+{"seq": 45, "t_ms": 650.734, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W4", "data": {}}
+{"seq": 46, "t_ms": 665.673, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J010", "worker_id": "W1", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 0, "running": 2}}
+{"seq": 47, "t_ms": 665.73, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 48, "t_ms": 711.79, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J012", "worker_id": "W2", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 0, "running": 1}}
+{"seq": 49, "t_ms": 711.831, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 50, "t_ms": 734.867, "run_id": "T22-0053", "test_id": "T22", "event": "job.completed", "job_id": "T22-0053-J011", "worker_id": "W3", "data": {"tag": null, "result": {"cycles": 12, "bytes_per_cycle": 4096}, "error": null, "waiting": 0, "running": 0}}
+{"seq": 51, "t_ms": 734.919, "run_id": "T22-0053", "test_id": "T22", "event": "worker.waiting", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 52, "t_ms": 735.535, "run_id": "T22-0053", "test_id": "T22", "event": "engine.draining", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0}}
+{"seq": 53, "t_ms": 735.892, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W4", "data": {}}
+{"seq": 54, "t_ms": 735.934, "run_id": "T22-0053", "test_id": "T22", "event": "worker.finished", "job_id": null, "worker_id": "W4", "data": {}}
+{"seq": 55, "t_ms": 736.05, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 56, "t_ms": 736.079, "run_id": "T22-0053", "test_id": "T22", "event": "worker.finished", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 57, "t_ms": 736.192, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 58, "t_ms": 736.229, "run_id": "T22-0053", "test_id": "T22", "event": "worker.finished", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 59, "t_ms": 736.386, "run_id": "T22-0053", "test_id": "T22", "event": "worker.woke", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 60, "t_ms": 736.424, "run_id": "T22-0053", "test_id": "T22", "event": "worker.finished", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 61, "t_ms": 736.649, "run_id": "T22-0053", "test_id": "T22", "event": "worker.joined", "job_id": null, "worker_id": "W1", "data": {}}
+{"seq": 62, "t_ms": 736.682, "run_id": "T22-0053", "test_id": "T22", "event": "worker.joined", "job_id": null, "worker_id": "W2", "data": {}}
+{"seq": 63, "t_ms": 736.703, "run_id": "T22-0053", "test_id": "T22", "event": "worker.joined", "job_id": null, "worker_id": "W3", "data": {}}
+{"seq": 64, "t_ms": 736.723, "run_id": "T22-0053", "test_id": "T22", "event": "worker.joined", "job_id": null, "worker_id": "W4", "data": {}}
+{"seq": 65, "t_ms": 736.742, "run_id": "T22-0053", "test_id": "T22", "event": "files.closed", "job_id": null, "worker_id": null, "data": {"closed": 0}}
+{"seq": 66, "t_ms": 736.762, "run_id": "T22-0053", "test_id": "T22", "event": "engine.stopped", "job_id": null, "worker_id": null, "data": {"waiting": 0, "running": 0, "budget_used": 0}}
