@@ -6,7 +6,7 @@ from pathlib import Path
 import threading
 from urllib.parse import urlsplit
 
-from cases import CASES, run_case
+from cases import CASES, GUIDED, run_case
 from engine import Pool, integer
 
 STATIC = Path(__file__).with_name("static")
@@ -23,22 +23,44 @@ class Workbench:
         self.closing = False
         self.resetting = False
         self.session = self.pool.run
+        self.checkpoint = None
+
+    def pause_case(self, pool):
+        # Wait without the workbench lock so another request can resume or cancel.
+        with self.lock:
+            if self.closing or self.resetting:
+                pool.cancel()
+                pool.check_cancelled()
+            self.checkpoint = threading.Event()
+            resume = self.checkpoint
+            pool.log("Demo ready", case=self.current)
+        resume.wait()
+        with self.lock:
+            self.checkpoint = None
+        pool.check_cancelled()
 
     def publish(self, pool):
         with self.lock:
-            if self.resetting:
+            if self.resetting or self.closing:
                 pool.cancel()
                 pool.check_cancelled()
             self.pool = pool
 
-    def test(self, numbers):
+    def test(self, numbers, guided=False):
+        def publish(pool):
+            pool.guided = guided
+            self.publish(pool)
+
         try:
             for n in numbers:
                 with self.lock:
                     if self.closing or self.resetting:
                         break
                     self.current = n
-                result = run_case(n, self.publish)
+                if guided:
+                    result = run_case(n, publish, self.pause_case)
+                else:
+                    result = run_case(n, publish)
                 with self.lock:
                     if self.resetting:
                         result.update(status="CANCELLED", error="Stopped by user")
@@ -57,7 +79,8 @@ class Workbench:
                 latest[result["test"]] = dict(index=index, status=result["status"])
             return dict(pool=self.pool.snapshot(), current=self.current, results=latest,
                         history=[(r["test"], r["status"]) for r in self.results],
-                        defaults=self.saved, session=self.session, resetting=self.resetting)
+                        defaults=self.saved, session=self.session, resetting=self.resetting,
+                        guided_cases=GUIDED, ready=bool(self.checkpoint and not self.checkpoint.is_set()))
 
     def cancel_and_reset(self, session):
         with self.lock:
@@ -66,6 +89,8 @@ class Workbench:
             self.resetting = True
             pool, task = self.pool, self.task
             pool.cancel()
+            if self.checkpoint:
+                self.checkpoint.set()
         # A test can publish its final result while we wait. Never join under self.lock.
         try:
             if task:
@@ -86,6 +111,12 @@ class Workbench:
         if action == "cancel":
             return self.cancel_and_reset(data.get("session"))
         with self.lock:
+            if action == "continue":
+                if (self.resetting or self.closing or data.get("run") != self.pool.run
+                        or not self.checkpoint or self.checkpoint.is_set()):
+                    raise ValueError("No matching demo is waiting")
+                self.checkpoint.set()
+                return {}
             if self.current or self.closing or self.resetting:
                 raise ValueError("Test Center is busy")
             pool = self.pool
@@ -141,10 +172,14 @@ class Workbench:
                 self.session = replacement.run
             elif action == "test":
                 n = integer(data.get("number"), 0, 25, "Case")
+                last = integer(data.get("last", n), n, 25, "Last case")
+                guided = data.get("guided", False)
+                if type(guided) is not bool or (guided and (n not in GUIDED or last != n)):
+                    raise ValueError("Choose one supported demo")
                 pool.stop()
-                numbers = [n] if n else list(range(1, 26))
+                numbers = list(range(n, last+1)) if n else list(range(1, 26))
                 self.current = numbers[0]
-                self.task = threading.Thread(target=self.test, args=(numbers,))
+                self.task = threading.Thread(target=self.test, args=(numbers, guided))
                 self.task.start()
             else:
                 raise ValueError("Unknown action")
@@ -153,6 +188,10 @@ class Workbench:
     def shutdown(self):
         with self.lock:
             self.closing = True
+            if self.current and self.pool.guided:
+                self.pool.cancel()
+            if self.checkpoint:
+                self.checkpoint.set()
         if self.task:
             self.task.join()
         self.pool.stop()

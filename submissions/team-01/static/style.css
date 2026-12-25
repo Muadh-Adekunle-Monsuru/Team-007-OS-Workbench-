@@ -159,3 +159,26 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f6f8; padding:
 #counterProof, #historyCounter { margin:0 0 18px; background:#e1f4f0; color:#07574c; border-radius:7px; padding:11px; font:600 14px/1.6 Menlo,monospace }
 .CANCELLED,.Cancelled { color:#923710; background:#fff0dd }
 @media(max-width:840px) { #cancelRun { margin-left:auto } }
+.shortcuts { padding:12px 18px; margin-bottom:16px }
+.shortcuts .hint { margin:2px 0 0 }
+.shortcuts button,#prepare { color:#005a51; border-color:#a9cec8; background:#edf9f6 }
+.shortcuts button:hover,#prepare:hover { background:#d8f1eb }
+.testGroups { margin:14px 0 }
+.testGroups .hint { margin:0 }
+#caseHelp,.checkpoint { padding:12px 15px; background:#e6f5f2; color:#174d47; border-radius:8px; font-size:14px }
+#detail #caseHelp { margin:15px 0 }
+.checkpoint { margin-top:14px; border:1px solid #88c2b6 }
+#holdInfo { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:8px }
+#traceInfo { font-size:13px; color:var(--muted); margin:8px 0 }
+#detail .verdict { font-weight:700; font-size:15px }
+#detail .verdict.PASS { color:var(--teal) }
+#detail .verdict.FAIL { color:#ac3328 }
+.scheduleProof { border-block:1px solid var(--line); padding:0 0 14px; margin:12px 0; line-height:2.2 }
+#detail .scheduleProof h4 { margin:10px 0 4px }
+#detail .scroll { margin:5px 0 12px; max-height:360px }
+#observed details { margin:16px 0 }
+#observed summary { cursor:pointer }
+@media(max-width:840px) { .shortcuts .buttons,#groups { gap:6px } #cases { max-height:166px } }
+
+#observed > a { float:right; font-size:12px; padding:5px 9px; color:var(--teal) }
+#observed .verdict { min-height:30px }

@@ -56,6 +56,7 @@ class Pool:
         self.held = set()
         self.cancelled = threading.Event()
         self.gates = {}
+        self.guided = False
         self.children = {}
         self.state = "Open"
         self.queue = []
@@ -221,8 +222,10 @@ class Pool:
             try:
                 if gate is not None:
                     self.log("Held", id=jid)
-                    if gate.wait(timeout=10) is False:
+                    if gate.wait(timeout=None if self.guided else 10) is False:
                         raise TimeoutError("Test gate expired")
+                    if isinstance(gate, threading.Event) and not self.cancelled.is_set():
+                        self.log("Gate released", id=jid, worker=worker)
                 self.check_cancelled()
                 result = self.execute(job)
             except Exception as exc:
@@ -392,7 +395,10 @@ class Pool:
                 metrics = dict(mean_wait_ms=wait / len(done), elapsed_s=elapsed,
                                jobs_s=len(done) / elapsed if elapsed > 0 else 0)
             return dict(run=self.run, metrics=metrics, budget_wait=self.budget_wait, settings=self.settings, state=self.state, paused=self.paused,
-                        manual=self.manual, held=sorted(self.held), step_slots=self.step_slots,
+                        manual=self.manual, held=sorted(self.held | {
+                            jid for jid, gate in self.gates.items()
+                            if isinstance(gate, threading.Event) and not gate.is_set()
+                        }), step_slots=self.step_slots,
                         now=self.now(), used=self.used, peak=self.peak, counter=self.counter,
                         queue=[job["id"] for job, _ in self.queue], active=dict(self.active),
                         rejected=len(self.rejections), rejections=self.rejections.copy(),

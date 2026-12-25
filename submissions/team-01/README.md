@@ -57,9 +57,25 @@ The Running count measures occupied workers, including held jobs. The trace dist
 
 ## Test Center
 
-Choose a test and click Run, or use Run all 25. The test inputs and expected outcomes are in cases.py. Tests use the same Pool implementation as manual jobs, with internal gates for repeatable timing. T08 uses two concurrent producer threads as clients of the submission method. T19 and the first phase of T20 use isolated thread pairs. The normal queue and resource locks retain their usual behavior.
+Use the Workbook demos buttons on the live dashboard or open Test Center. Choose any case and click its Run button. You can also run T01 to T10, T11 to T18, T19 to T25 or all 25 in order. Each case uses its own settings. Finish manual jobs and export their trace first. Select a completed case to inspect the observations, choose an attempt and switch between trial traces. Export the selected attempt or use Export all JSON for the whole session.
 
-A single T18 leaves the pool stopped. A sequence starts a fresh pool for the next case. Each test starts after all manual work is finished. Testing replaces the manual trace. Use Export run first. Test Center keeps every attempt, including failures, and shows the latest result per case. Select an earlier attempt from the run menu. Export all JSON saves every attempt in this session.
+### Showing FCFS and priority
+
+FCFS chooses the earliest waiting job whenever a worker becomes free. With three available workers, three jobs can start almost together. T09 and T10 use one worker, 20 waiting slots and 100 ms waits so you can compare the dispatch log with the order of arrival.
+
+1. Open [T09](http://127.0.0.1:8504/#T09) and click **Prepare demo**. A (P3), B (P1) and C (P2) wait in arrival order. Click **Release dispatch**. Check Actual dispatch order and the start and finish times. A starts first because it arrived first. B and C follow.
+2. Open [T10](http://127.0.0.1:8504/#T10) and click **Prepare demo**. A (P3) already holds the worker. B (P2), C (P1) and D (P1) arrive in that order. Click **Release A**. A finishes before C starts. C precedes D because their priorities tie and C arrived earlier. B goes last.
+3. Click Run T09 or Run T10 for the automatic version. Both use the same scheduler and assertions. The guided version waits for your click, so its timestamps include your presentation time.
+
+Prepare demo also holds T06, T16, T18 and T23 at the point where the queue, admission decision or shutdown can be inspected. Release the worker to finish, or use Stop & reset to cancel. The automatic group buttons need no manual releases.
+
+### Reading the evidence
+
+T11 shows the initial and final counter for three trials. Choose a trace to see the ten contributions. T12 shows the parsed file. T13 shows lock acquisition and release for each round. T14, T15 and T24 show process IDs, replies and exit codes. T16, T18 and T23 show admission or shutdown events. T17 and T21 show raw timings and medians. T19 and T20 isolate the race and circular wait. T22 compares CPU and file timings. T25 records process CPU and memory samples.
+
+The test inputs and expected outcomes are in cases.py. Tests use the same Pool implementation as manual jobs, with internal gates for repeatable timing. T08 uses two concurrent producer threads as clients of the submission method. T19 and the first phase of T20 use isolated thread pairs. The normal queue and resource locks retain their usual behavior.
+
+A group ending with T18 or a single T18 leaves the pool stopped. A sequence starts a fresh pool for the next case. Each test starts after all manual work is finished. Testing replaces the manual trace. Use Export run first. Test Center keeps every attempt, including failures, and shows the latest result per case. Select an earlier attempt from the run menu. Export all JSON saves every attempt in this session.
 
 Each exported test has an ID, settings, input, expected outcome, observed data, status, error and trace references. Match each reference to the run field in traces. Each trace contains jobs, rejections, settings and timestamped events. T17 and T21 include raw and median tables. T22 has raw timings per workload. T25 reports process CPU percentage over sampling intervals and RSS in MiB. The sample time is relative to pool creation.
 

@@ -19,8 +19,8 @@ CASES = [
     ("Queue limit", "Hold one, submit three W(100), capacity 2", "Two waiting, one full rejection"),
     ("Idle blocking", "Idle 3 s, submit W(100)", "Block, wake and serve"),
     ("Concurrent clients", "2 clients × 50 tagged W(10)", "100 distinct tags, each completed once"),
-    ("FCFS dispatch", "Preload A3 B1 C2", "A B C"),
-    ("Priority dispatch", "Hold A3, queue B2 C1 D1", "A finishes before C D B"),
+    ("FCFS dispatch", "One worker, 20 slots. Pause dispatch and submit A (P3), B (P1), C (P2). Each waits 100 ms.", "A, B, C. The oldest arrival starts first, even when B has higher priority."),
+    ("Priority dispatch", "One worker, 20 slots. Hold A (P3) on the worker. Submit B (P2), C (P1), D (P1). Each waits 100 ms.", "A finishes first. C and D tie, so earlier arrival C goes first. B starts last."),
     ("Shared counter", "3 runs × 10 jobs × 10,000 increments", "100,000 each under counter_lock"),
     ("Shared file", "30 JSON lines with ID and OK", "30 valid records match accepted IDs"),
     ("Lock order", "AB vs BA, hold 50 ms, 10 rounds", "Acquire AB, release BA, both finish within 5 s"),
@@ -69,7 +69,7 @@ def batch(pool, n, kind="wait", **args):
     return verify(pool, n)
 
 
-def queue_case(number, start, obs):
+def queue_case(number, start, obs, checkpoint):
     workers = 3 if number == 5 else 1
     capacity = {6: 2, 8: 100}.get(number, 20)
     pool = start(workers, capacity, policy="Priority" if number == 10 else "FCFS",
@@ -96,6 +96,7 @@ def queue_case(number, start, obs):
         for tag, priority in zip("BCD", [2, 1, 1]):
             pool.submit(tag=tag, priority=priority)
         obs.update(waiting=len(pool.queue), rejected=pool.rejections)
+        checkpoint(pool)
         gate.set()
         if number == 6:
             verify(pool, 3)
@@ -132,6 +133,7 @@ def queue_case(number, start, obs):
     elif number == 9:
         for tag, priority in zip("ABC", [3, 1, 2]):
             pool.submit(tag=tag, priority=priority)
+        checkpoint(pool)
         pool.release()
         verify(pool, 3)
         obs["dispatch"] = [e["tag"] for e in events(pool, "Running")]
@@ -142,6 +144,7 @@ def shared(number, start, obs):
     obs["trials"] = []
     for _ in range({11: 3, 12: 1, 13: 10}[number]):
         pool = start()
+        initial = pool.counter
         gate = Barrier(2, timeout=3)
         count = {11: 10, 12: 30, 13: 2}[number]
         for i in range(count):
@@ -158,7 +161,8 @@ def shared(number, start, obs):
         obs["trials"].append(row)
         check(len(workers) >= 2, "Need two workers")
         if number == 11:
-            row.update(counter=pool.counter, protection="counter_lock per increment")
+            row.update(initial=initial, jobs=len(jobs), counter=pool.counter, protection="counter_lock per increment")
+            check(initial == 0, "Counter not reset")
             check(all(j["increments"] == 10000 for j in jobs), "Incomplete CPU job")
             check(pool.counter == sum(j["increments"] for j in jobs) == 100000, "Lost updates")
         elif number == 12:
@@ -194,7 +198,7 @@ def children(number, pool, obs):
     check(all(e["used"] == 0 for e in events(pool, "Released")), "Helper leaked resources")
 
 
-def admission(number, start, obs):
+def admission(number, start, obs, checkpoint):
     factor = 1 if number == 16 else 2
     limit = 4 * factor
     pool = start(budget=limit)
@@ -204,6 +208,7 @@ def admission(number, start, obs):
     pool.submit(units=2 * factor)
     pool.wait_for(lambda: events(pool, "Budget wait"))
     pool.submit(units=limit + 1)
+    checkpoint(pool)
     gate.set()
     first, second = verify(pool, 2)
     check(second["start"] >= first["finish"], "Started without a complete reservation")
@@ -213,7 +218,7 @@ def admission(number, start, obs):
           and "budget" in pool.rejections[0]["reason"], "Admission failure")
 
 
-def shutdown(pool, obs):
+def shutdown(pool, obs, checkpoint):
     gate = Event()
     pool.submit(gate=gate)
     pool.wait_for(lambda: events(pool, "Held"))
@@ -221,10 +226,12 @@ def shutdown(pool, obs):
     pool.submit()
     pool.close_admissions()
     pool.submit()
+    checkpoint(pool)
     gate.set()
     pool.stop()
     verify(pool, 3)
-    obs.update(final=pool.events[-1], rejected=pool.rejections, completed=len(pool.jobs))
+    obs.update(final=pool.events[-1], rejected=pool.rejections, completed=len(pool.jobs),
+               files_closed=not pool.folder.exists())
     check([r["reason"] for r in pool.rejections] == ["Admissions closed"]
           and all(not t.is_alive() for t in pool.threads) and not pool.folder.exists(),
           "Shutdown incomplete")
@@ -363,7 +370,10 @@ def monitor(pool, obs):
     check(pool.counter == 900000 and len(obs["samples"]) >= 3, "Missing workload sample")
 
 
-def run_case(number, publish=lambda pool: None):
+GUIDED = (6, 9, 10, 16, 18, 23)
+
+
+def run_case(number, publish=lambda pool: None, checkpoint=lambda pool: None):
     title, inputs, expected = CASES[number-1]
     obs = {}
     traces = []
@@ -386,17 +396,17 @@ def run_case(number, publish=lambda pool: None):
     error = None
     try:
         if number <= 10:
-            queue_case(number, start, obs)
+            queue_case(number, start, obs, checkpoint)
         elif number <= 13:
             shared(number, start, obs)
         elif number in (14, 15, 24):
             children(number, start(), obs)
         elif number in (16, 23):
-            admission(number, start, obs)
+            admission(number, start, obs, checkpoint)
         elif number in (17, 21):
             benchmark(number, start, obs)
         elif number == 18:
-            shutdown(start(1), obs)
+            shutdown(start(1), obs, checkpoint)
         elif number == 19:
             lost_update(start(2), obs)
         elif number == 20:
@@ -406,6 +416,8 @@ def run_case(number, publish=lambda pool: None):
         elif number == 25:
             monitor(start(paused=True), obs)
     except Exception as exc:
+        if pool and pool.guided:
+            pool.cancel()
         error = f"{type(exc).__name__}: {exc}"
     finally:
         finish()

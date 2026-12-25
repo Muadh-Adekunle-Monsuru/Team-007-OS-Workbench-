@@ -159,7 +159,7 @@ function renderWorkers(p, jobs) {
   const cards = counts.map(({completed,failed},i) => {
     const j = jobs.get(p.active[i+1]);
     const held = j && p.held?.includes(j.id);
-    const release = held ? '<button class="release" data-job="' + safe(j.id) + '">Release ' +
+    const release = held && p.manual ? '<button class="release" data-job="' + safe(j.id) + '">Release ' +
       safe(j.tag || "#" + j.seq) + '</button>' : "";
     const label = j ? (held ? "Held · " : "Running · ") + safe(j.tag || "#" + j.seq) + " · P" + j.priority :
       p.state === "Stopped" ? "Stopped" : "Idle";
@@ -394,21 +394,76 @@ async function resetPool() {
   } catch (error) { notify(error.message); }
 }
 
+const demoHelp = {
+  6: "Hold the worker and inspect the two waiting jobs and the full-queue rejection.",
+  9: "Prepare demo queues A, B and C on one worker. Click Release dispatch, then compare the arrival and start columns. Run T09 releases automatically.",
+  10: "Prepare demo holds A and queues the other three jobs. Click Release A, then check that A finishes before C starts.",
+  11: "Compare all three counters. Select a trial to see each job's measured increments and the worker that performed them.",
+  12: "Compare the parsed file records with the job IDs. Each ID must appear once with the text OK.",
+  13: "Select any of the ten rounds. Both jobs must acquire A then B and release B then A.",
+  14: "Compare the two process IDs, the response from the pipe and the child exit code.",
+  15: "Check the first exit code and the next reply. Both jobs use the same parent process.",
+  16: "Prepare demo to inspect reserved units, the waiting request and the rejected request before release.",
+  17: "Compare the three medians, then inspect the nine raw runs. Timing starts at dispatch release.",
+  18: "Prepare demo to see closed admissions and two queued jobs. Release the worker to finish shutdown. Present this case last.",
+  19: "Compare the two counter values. The trace shows how both threads can overwrite the same increment.",
+  20: "Find the timeout after the threads take opposite locks. Then inspect the two jobs using the same lock order.",
+  21: "Compare the four median rows. Eight workers still need two waves to complete twelve waits.",
+  22: "Compare elapsed seconds with process CPU seconds for both workloads at one and four workers.",
+  23: "Prepare demo to inspect the simulated memory budget. Compare the waiting request with the impossible request.",
+  24: "Check all six child replies in order. Each failed helper must release its resources before the next request.",
+  25: "Compare timestamped process CPU and resident memory samples before, during and after the 90 jobs."
+};
+
+function renderCheckpoint() {
+  $("checkpoint").hidden = !state.ready;
+  if (!state.ready) return;
+  const p = state.pool;
+  const name = j => safe(j.tag || "Job " + j.seq) + " · P" + j.priority +
+    (j.units ? " · " + j.units + (state.current === 23 ? " MiB" : " units") : "");
+  const jobs = new Map(p.jobs.map(j => [j.id,j]));
+  const queue = p.queue.map(id => '<span class="chip Waiting">' + name(jobs.get(id)) + '</span>');
+  const held = p.held.map(id => '<span class="chip Running">' + name(jobs.get(id)) + '</span>');
+  const rejected = p.rejections.map(r => '<span class="chip Rejected">' +
+    (r.units ? r.units + (state.current === 23 ? " MiB · " : " units · ") : "") + safe(r.reason) + '</span>');
+  $("pauseTitle").textContent = code(state.current) + " · " + catalog[state.current-1][0] +
+    " · " + p.settings.workers + (p.settings.workers === 1 ? " worker" : " workers") +
+    (p.used ? " · Budget " + p.used + "/" + p.settings.budget : "");
+  $("continue").textContent = state.current === 9 ? "Release dispatch" :
+    state.current === 10 ? "Release A" : "Release worker";
+  $("holdInfo").innerHTML = (held.length ? "Held " + held.join(" ") : "Dispatch paused") +
+    ' &nbsp; Waiting ' + queue.join(" → ") + (rejected.length ? ' &nbsp; Rejected ' + rejected.join(" ") : "");
+}
+
 function renderTests() {
   const history = state.history;
   const passed = Object.values(state.results).filter(r => r.status === "PASS").length;
   const failures = history.filter(row => row[1] === "FAIL").length;
   $("summary").textContent = passed + " / 25 passing · " + failures + " failed attempts";
   $("running").textContent = state.current ? "Running " + code(state.current) + " · " + catalog[state.current-1][0] : "Ready";
-  $("all").disabled = $("single").disabled = Boolean(cancelling || state.resetting || state.current || loadingBatch);
+  const active = state.pool.queue.length || Object.keys(state.pool.active).length || state.pool.state === "Draining";
+  const busy = Boolean(cancelling || state.resetting || state.current || loadingBatch || active);
+  $("groups").hidden = !state.guided_cases;
+  $("prepare").hidden = !state.guided_cases?.includes(selected);
+  $("testHint").textContent = state.current ? (state.ready ? "Waiting for your release above." : "Running " + code(state.current)) :
+    active ? "Finish manual jobs or use Stop & reset before testing." : "Tests use fresh pools. Export manual work first.";
+  for (const button of document.querySelectorAll("#single, #all, #prepare, #groups button")) button.disabled = busy;
+  if (state.ready) $("running").textContent = code(state.current) + " · Waiting for release";
   const list = catalog.map(([name],i) => {
     const id = code(i+1);
     const status = state.current === i+1 ? "RUN" : state.results[id]?.status || "";
     return '<button class="case ' + (selected === i+1 ? "selected" : "") + '" data-n="' + (i+1) +
       '"><small>' + id + "</small>" + safe(name) + '<span class="' + status + '">' + status + "</span></button>";
   }).join("");
-  if ($("cases").innerHTML !== list) $("cases").innerHTML = list;
-  const version = selected + "/" + (state.results[code(selected)]?.index ?? "none");
+  if ($("cases").innerHTML !== list) {
+    const changed = $("cases").querySelector(".selected")?.dataset.n !== String(selected);
+    $("cases").innerHTML = list;
+    if (changed) {
+      const current = $("cases").querySelector(".selected");
+      $("cases").scrollTop += current.getBoundingClientRect().top - $("cases").getBoundingClientRect().top - 80;
+    }
+  }
+  const version = selected + "/" + (state.results[code(selected)]?.index ?? "none") + "/" + (selected === state.current);
   if (detailVersion === version) return;
   detailVersion = version;
   const [title, input, expected] = catalog[selected-1];
@@ -416,11 +471,60 @@ function renderTests() {
   $("input").textContent = input;
   $("expected").textContent = expected;
   $("single").textContent = "Run " + code(selected);
+  $("caseHelp").hidden = !demoHelp[selected];
+  $("caseHelp").textContent = demoHelp[selected] || "";
+  if (selected === state.current) {
+    responseVersion++;
+    $("attempt").hidden = true;
+    $("observed").textContent = "This run is in progress. Results will appear here when it finishes.";
+    return;
+  }
   const attempts = history.map(([id,status],i) => id === code(selected)
     ? new Option("Run " + (i+1) + " · " + status, i) : null).filter(Boolean).reverse();
   $("attempt").replaceChildren(...attempts);
   $("attempt").hidden = !attempts.length;
   loadResult();
+}
+
+function evidenceTable(title, rows, keys, labels) {
+  return "<h4>" + safe(title) + '</h4><div class="scroll">' + table(rows,keys,labels) + "</div>";
+}
+
+function schedulingEvidence(trace) {
+  const jobs = new Map(trace.jobs.map(j => [j.id,j]));
+  const starts = trace.events.filter(e => e.event === "Running").map((e,i) =>
+    ({...jobs.get(e.id), order:i+1, start:e.ms}));
+  const chips = rows => rows.map(jobChip).join(" → ");
+  return '<div class="scheduleProof"><h4>Arrival order</h4>' + chips(trace.jobs) +
+    '<h4>Actual dispatch order</h4>' + chips(starts) + '</div>' +
+    evidenceTable("Dispatch log",starts,["order","tag","priority","seq","worker","start","finish"],
+      ["Start #","Job","Priority","Arrival #","Worker","Start ms","Finish ms"]);
+}
+
+function trialEvidence(id, trace) {
+  const jobs = trace.jobs;
+  if (id === "T11") {
+    return evidenceTable("Shared counter by job",jobs,["seq","worker","increments","shared_at_finish"],
+      ["Job","Worker","Increments","Counter at last increment"]);
+  }
+  if (id === "T12") {
+    const records = trace.events.find(e => e.event === "Parsed file")?.records || [];
+    const accepted = new Set(jobs.map(j => j.id));
+    return evidenceTable("Parsed file", records.map(r => ({...r,accepted:accepted.has(r.id)})),
+      ["id","text","accepted"],["Record ID","Text","ID accepted"]);
+  }
+  if (id === "T13" || id === "T20") {
+    const locks = trace.events.filter(e => ["First lock","Timeout","Acquired","Unlock"].includes(e.event));
+    return evidenceTable("Lock events",locks.map(e => {
+      const job = jobs.find(j => j.id === e.id);
+      return {...e,order:e.order || job?.params.order,worker:job?.worker,resource:e.resource || e.held};
+    }),["ms","order","worker","event","resource"],["ms","Requested","Worker","Action","Lock"]);
+  }
+  if (["T16","T18","T23"].includes(id)) {
+    const events = trace.events.filter(e => ["Reserved","Released","Budget wait","Rejected","Admissions closed","Stopped"].includes(e.event));
+    return evidenceTable("Resource and admission events",events,["ms","event","used","requested","reason","joined"]);
+  }
+  return "";
 }
 
 async function loadResult() {
@@ -431,23 +535,40 @@ async function loadResult() {
     const result = await request("/result/" + $("attempt").value);
     if (responseVersion !== version) return;
     const obs = result.observed;
-    let content = result.error ? '<p class="FAIL">' + safe(result.error) + "</p>" : "";
+    let content = '<p class="verdict ' + safe(result.status) + '">' + safe(result.status) + " · " +
+      safe(result.test) + (result.error ? " · " + safe(result.error) : "") + "</p>";
+    if (["T09","T10"].includes(result.test) && result.traces.length) {
+      content += schedulingEvidence(result.traces[0]);
+    }
     if (obs.interpretation) content += "<p>" + safe(obs.interpretation) + "</p>";
     for (const [key,rows] of Object.entries(obs)) {
+      if (key === "dispatch" || key === "interpretation") continue;
       if (Array.isArray(rows) && rows.length && typeof rows[0] === "object") {
-        content += "<h4>" + safe(key) + '</h4><div class="scroll">' + table(rows,Object.keys(rows[0])) + "</div>";
-      } else if (key !== "interpretation") {
-        content += "<p><b>" + safe(key) + "</b> " + safe(pretty(rows)) + "</p>";
+        const keys = Object.keys(rows[0]);
+        if (keys.includes("run")) keys.push(...keys.splice(keys.indexOf("run"),1));
+        content += evidenceTable(key,rows,keys,keys.map(k => k.replaceAll("_"," ")));
+      } else if (key === "final" || key === "job") {
+        content += evidenceTable(key,[rows],Object.keys(rows));
+      } else {
+        const value = Array.isArray(rows) ? rows.join(" → ") : pretty(rows);
+        content += "<p><b>" + safe(key.replaceAll("_"," ")) + "</b> " + safe(value) + "</p>";
       }
     }
-    $("observed").innerHTML = content + '<h4>Trace by run</h4><select aria-label="Trace" id="traceSelect"></select><div id="traceInfo"></div><div id="log" class="scroll"></div><details><summary>Complete result</summary><pre></pre></details>';
+    $("observed").innerHTML = content + '<h4>Trace by run</h4><select aria-label="Trace" id="traceSelect"></select><div id="traceInfo"></div><div id="trialEvidence"></div><h4>Complete event log</h4><div id="log" class="scroll"></div><details><summary>Complete result</summary><pre></pre></details>';
     $("observed").querySelector("pre").textContent = JSON.stringify(result,null,2);
+    const download = document.createElement("a");
+    download.href = "/result/" + $("attempt").value;
+    download.download = result.test + "-attempt-" + (Number($("attempt").value)+1) + ".json";
+    download.textContent = "Export " + result.test + " JSON ↓";
+    $("observed").prepend(download);
     const select = $("traceSelect");
     result.traces.forEach((t,i) => select.add(new Option((i+1) + " · " + t.run, i)));
     select.onchange = () => {
       const t = result.traces[select.value];
       if (!t) return;
-      $("traceInfo").textContent = t.settings.policy + " · " + t.settings.workers + " workers · " + t.settings.capacity + " slots · Peak " + t.peak;
+      $("traceInfo").textContent = t.settings.policy + " · " + t.settings.workers +
+        (t.settings.workers === 1 ? " worker" : " workers") + " · " + t.settings.capacity + " slots · Peak " + t.peak;
+      $("trialEvidence").innerHTML = trialEvidence(result.test,t);
       $("log").innerHTML = eventTable(t.events);
     };
     select.onchange();
@@ -462,7 +583,9 @@ async function refresh() {
     const snapshot = await request("/state");
     if (stamp !== serial) return;
     state = snapshot;
-    $("legacy").hidden = Boolean(state.session);
+    renderCheckpoint();
+    $("legacy").hidden = Boolean(state.guided_cases);
+    if (!state.guided_cases) $("legacy").textContent = "Older server · Restart for guided demos";
     $("cancelRun").hidden = !state.session;
     $("cancelRun").disabled = cancelling || state.resetting;
     $("cancelRun").textContent = cancelling || state.resetting ? "Stopping…" : "Stop & reset";
@@ -531,8 +654,39 @@ $("cases").onclick = e => {
   if (button) { selected = Number(button.dataset.n); renderTests(); }
 };
 $("attempt").onchange = loadResult;
-$("single").onclick = () => send("test",{number:selected,run:state.pool.run});
-$("all").onclick = () => send("test",{number:0,run:state.pool.run});
+function openCase(number) {
+  selected = number;
+  tab(true);
+  if (state && catalog) {
+    renderTests();
+    $("cases").querySelector(".selected")?.scrollIntoView({block:"nearest"});
+    window.scrollTo(0,0);
+  }
+}
+for (const button of document.querySelectorAll("[data-open]")) {
+  button.onclick = () => openCase(Number(button.dataset.open));
+}
+$("continue").onclick = async () => {
+  selected = state.current;
+  const run = state.pool.run;
+  tab(true);
+  await send("continue", {run});
+  window.scrollTo(0,0);
+};
+function runTests(number, options = {}) {
+  return send("test",{number,run:state.pool.run,...options});
+}
+$("single").onclick = () => runTests(selected);
+$("prepare").onclick = async () => {
+  if (await runTests(selected, {guided:true})) window.scrollTo(0,0);
+};
+$("all").onclick = () => runTests(0);
+for (const button of document.querySelectorAll("#groups button")) {
+  button.onclick = () => {
+    openCase(Number(button.dataset.first));
+    runTests(selected, {last:Number(button.dataset.last)});
+  };
+}
 document.querySelectorAll("[data-view]").forEach(button => button.onclick = () => {
   view = button.dataset.view;
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("selected", b === button));
@@ -542,4 +696,10 @@ async function poll() {
   await refresh();
   setTimeout(poll, state?.current || state?.pool.jobs.some(j => !j.finish) ? 160 : 750);
 }
+function caseFromLink() {
+  const match = /^#T(0[1-9]|1[0-9]|2[0-5])$/i.exec(location.hash);
+  if (match) openCase(Number(match[1]));
+}
+window.addEventListener("hashchange", caseFromLink);
+caseFromLink();
 poll();

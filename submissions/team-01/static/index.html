@@ -17,6 +17,10 @@
   <button id="cancelRun" hidden title="Cancel unfinished jobs and tests, then start a clean pool">Stop &amp; reset</button>
 </div></header>
 <main class="container">
+<div class="panel checkpoint" id="checkpoint" hidden>
+  <div class="line"><strong id="pauseTitle"></strong><button id="continue" class="primary">Release</button></div>
+  <div id="holdInfo"></div>
+</div>
 <section id="live">
   <div class="heading">
     <div><h2>Worker pool</h2></div>
@@ -38,6 +42,13 @@
     </fieldset>
     <div class="line"><span id="rule"></span><a id="previous" hidden download="previous-run.json">Export previous run ↓</a></div>
   </form>
+  <div class="panel line shortcuts">
+    <div><strong>Workbook demos</strong><div class="hint">Use one worker to see dispatch order. Several workers can start jobs together.</div></div>
+    <div class="buttons">
+      <button data-open="9">T09 · FCFS</button><button data-open="10">T10 · Priority</button>
+      <button data-open="11">T11 to T18</button><button data-open="19">T19 to T25</button>
+    </div>
+  </div>
   <div class="layout">
     <div class="panel" id="submission">
       <form id="demoForm">
@@ -99,12 +110,20 @@
 <section id="tests" hidden>
   <div class="heading"><div><small>VERIFICATION</small><h2>Test Center</h2></div><div class="buttons"><a href="/export" download>Export all JSON ↓</a><button id="all" class="primary">Run all 25</button></div></div>
   <div class="line panel progress"><strong id="summary"></strong><span id="running"></span><button id="watch">View live dashboard</button></div>
-  <p>Each test starts a fresh pool. Export manual runs before testing. Results stay available for this server session.</p>
+  <div class="line testGroups">
+    <div class="buttons" id="groups">
+      <button data-first="1" data-last="10">Run T01 to T10</button>
+      <button data-first="11" data-last="18">Run T11 to T18</button>
+      <button data-first="19" data-last="25">Run T19 to T25</button>
+    </div>
+    <span id="testHint" class="hint"></span>
+  </div>
   <div class="testLayout">
     <aside class="panel" id="cases"></aside>
     <div class="panel" id="detail">
-      <div class="line"><h3 id="title"></h3><button class="primary" id="single">Run case</button></div>
+      <div class="line"><h3 id="title"></h3><div class="buttons"><button id="prepare" hidden>Prepare demo</button><button class="primary" id="single">Run case</button></div></div>
       <h4>Input</h4><p id="input"></p><h4>Expected</h4><p id="expected"></p>
+      <p id="caseHelp"></p>
       <div class="line"><h4>Observed</h4><select aria-label="Attempt" id="attempt"></select></div>
       <div id="observed"></div>
     </div>
