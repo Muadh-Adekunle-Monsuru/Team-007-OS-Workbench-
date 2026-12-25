@@ -1,0 +1,38 @@
+# Private: these go only in the private ZIP, never on public GitHub
+e26/
+private/
+*.pdf
+*.doc
+*.docx
+*.zip
+
+# Course files that belong to the teacher
+brief.html
+OS Workbench*.html
+
+# Claude and editor settings
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python: made again on each computer
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Written by the app while it runs (the final results are in evidence/)
+data/
+*.log
+
+# macOS
+.DS_Store
