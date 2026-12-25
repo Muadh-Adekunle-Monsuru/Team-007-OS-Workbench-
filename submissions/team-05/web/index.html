@@ -173,8 +173,37 @@
       <!-- History and Rejections -->
       <div class="card">
         <div class="card-head">
+          <h2>Live Job Execution Timeline (Gantt)</h2>
+          <span class="muted">Amber = queue wait · Teal = completed · Red = failed · Click any job below to inspect</span>
+        </div>
+        <div id="live-gantt" class="visual-box empty-hint">Submit a job to see the worker timeline.</div>
+      </div>
+
+      <div id="job-inspector" class="card hidden">
+        <div class="card-head">
+          <h2 id="job-inspector-title">Job Visual Inspector</h2>
+          <div class="btn-row">
+            <button id="btn-copy-job-json" class="btn sm outline">Copy JSON</button>
+            <button id="btn-close-job" class="btn sm outline">Close</button>
+          </div>
+        </div>
+        <div id="job-inspector-visual"></div>
+        <div class="split-inspect">
+          <div>
+            <h3>Job Event Flow</h3>
+            <div id="job-inspector-events" class="ev-timeline"></div>
+          </div>
+          <div>
+            <h3>Raw Job JSON</h3>
+            <pre id="job-inspector-json" class="json-pre compact"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
           <h2>Job History</h2>
-          <span class="muted">Ordered by submission; newest at top</span>
+          <span class="muted">Click any row to open the visual job inspector + JSON</span>
         </div>
         <div class="table-wrap">
           <table>
@@ -190,6 +219,7 @@
                 <th>Wait (ms)</th>
                 <th>Exec (ms)</th>
                 <th>Result / Error</th>
+                <th>Inspect</th>
               </tr>
             </thead>
             <tbody id="jobs-tbody"></tbody>
@@ -259,12 +289,24 @@
       <div id="trace-panel" class="card hidden">
         <div class="card-head">
           <h2 id="trace-title">Test Evidence</h2>
-          <button id="btn-close-trace" class="btn outline">Close</button>
+          <div class="btn-row">
+            <button id="btn-copy-trace-json" class="btn sm outline">Copy JSON</button>
+            <button id="btn-close-trace" class="btn sm outline">Close</button>
+          </div>
         </div>
         <div id="trace-meta" class="trace-meta"></div>
+        <div id="trace-visuals" class="visual-stack"></div>
         <div id="trace-tables"></div>
-        <h3>Raw Trace JSON</h3>
-        <pre id="trace-json" class="json-pre"></pre>
+        <div class="split-inspect">
+          <div>
+            <h3>Visual Event Timeline</h3>
+            <div id="trace-events" class="ev-timeline"></div>
+          </div>
+          <div>
+            <h3>Raw Trace JSON</h3>
+            <pre id="trace-json" class="json-pre"></pre>
+          </div>
+        </div>
       </div>
     </section>
 
