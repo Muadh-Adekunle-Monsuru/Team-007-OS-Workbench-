@@ -163,7 +163,25 @@ The inputs are fixed in the `tests/` folder. No extra files are needed.
 | T24 | Success, failure, success; repeated twice | Four sums and two exits with code 2 |
 | T25 | 90 jobs of 10,000 increments, 3 workers | CPU and memory before, during and after |
 
-## 10. If something goes wrong
+## 10. Individual experiment options (E26)
+
+Open **Experiments**, choose a value and click **Measure E26**. Then choose the second value and measure again. Change only one factor.
+
+| Case | Values | Compare |
+|---|---|---|
+| T19 | `unsafe`, `safe` | Final counter |
+| T20 | `unsafe`, `safe` | Number of timeouts |
+| T20 | `200/200 ms`, `200/250 ms` | Trials where both threads gave up, out of 20 |
+| T21 | 1, 2, 4 or 8 workers | Median jobs per second |
+| T22 | `cpu`, `io` | CPU time |
+| T22 | `lock every increment`, `lock once per job` | Median CPU time of 15 trials, 4 workers |
+| T23 | 3, 4, 5 or 6 units | Queue wait of the second job |
+| T24 | 1, 2 or 3 repetitions | Child failures |
+| T25 | 1, 2, 3 or 4 workers | Peak CPU use |
+
+To check one value of every case automatically, run `node tests/smoke.js` with the server idle. It replaces the current session.
+
+## 11. If something goes wrong
 
 - **The page does not open:** check that the server terminal is still open and that the port is the same.
 - **"Local server unavailable":** the port is probably busy. Start with `PORT=3100`.

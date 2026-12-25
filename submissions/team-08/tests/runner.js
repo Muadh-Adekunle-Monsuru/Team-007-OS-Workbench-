@@ -58,9 +58,9 @@ const expected = [
 ]
 const factors = {
   19: ['unsafe', 'safe'],
-  20: ['unsafe', 'safe'],
+  20: ['unsafe', 'safe', '200/200 ms', '200/250 ms'],
   21: [1, 2, 4, 8],
-  22: ['cpu', 'io'],
+  22: ['cpu', 'io', 'lock every increment', 'lock once per job'],
   23: [3, 4, 5, 6],
   24: [1, 2, 3],
   25: [1, 2, 3, 4],

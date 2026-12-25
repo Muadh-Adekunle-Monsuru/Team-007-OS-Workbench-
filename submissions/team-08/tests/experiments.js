@@ -31,6 +31,36 @@ module.exports = async ({ n, fresh, check, out, variant }) => {
     )
     return
   }
+  // E26: 20 forced deadlocks. Only the second job's timeout changes.
+  if (n === 20 && /^\d+\/\d+ ms$/.test(variant)) {
+    const ms = variant.match(/\d+/g).map(Number),
+      trials = 20
+    let bothGaveUp = 0,
+      cycles = 0
+    for (let i = 0; i < trials; i++) {
+      const r = await fresh({ workers: 2 })
+      ;['AB', 'BA'].forEach((order, k) =>
+        r.submit(
+          {
+            type: 'locks',
+            p: { order, unsafe: true, parties: 2, timeout: ms[k] },
+          },
+          true,
+        ),
+      )
+      r.resume()
+      await r.drain()
+      if (r.events.some((e) => e.event === 'timeout')) cycles++
+      if (r.jobs.every((j) => j.result === 'timeout')) bothGaveUp++
+    }
+    check('Timeout in every trial', cycles === trials, cycles + ' of ' + trials)
+    check(
+      'Trials where both gave up',
+      true,
+      bothGaveUp + ' of ' + trials + ' (' + (100 * bothGaveUp) / trials + '%)',
+    )
+    return
+  }
   for (const safe of variant ? [variant === 'safe'] : [false, true]) {
     const r = await fresh({ workers: 2 })
     for (const order of ['AB', 'BA'])

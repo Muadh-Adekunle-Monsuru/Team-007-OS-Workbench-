@@ -30,6 +30,18 @@ module.exports = ({ id, type, p, dir, shared: s, gate }, log) => {
       }
     case 'cpu':
     case 'race':
+      // E26: count privately, then publish the total under one lock.
+      if (type === 'cpu' && p.lockOnce) {
+        let local = 0
+        for (let i = 0; i < p.n; i++) local++
+        if (!lock(s, 2)) throw Error('Counter lock timeout')
+        try {
+          Atomics.store(s, 0, Atomics.load(s, 0) + local)
+        } finally {
+          release(s, 2)
+        }
+        return p.n
+      }
       for (let i = 0; i < p.n; i++) {
         if (type === 'race' && !p.protected) {
           const old = Atomics.load(s, 0)
@@ -53,8 +65,8 @@ module.exports = ({ id, type, p, dir, shared: s, gate }, log) => {
         for (const name of order) {
           const i = name === 'A' ? 3 : 4
           log('request', { name, requested: p.order })
-          if (!lock(s, i, p.unsafe ? 200 : 4000)) {
-            log('timeout', { name })
+          if (!lock(s, i, p.unsafe ? p.timeout || 200 : 4000)) {
+            log('timeout', { name, ms: p.timeout || 200 })
             return 'timeout'
           }
           held.push(name)

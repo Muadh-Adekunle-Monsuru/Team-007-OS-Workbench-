@@ -4,6 +4,45 @@ const median = (xs) => [...xs].sort((a, b) => a - b)[1]
 module.exports = async ({ n, fresh, check, out, variant }) => {
   out.raw = []
   out.medians = []
+  // E26: same 12 jobs, 4 workers and total. Only the lock frequency changes.
+  if (n === 22 && String(variant).startsWith('lock ')) {
+    const rows = []
+    for (let trial = 1; trial <= 15; trial++) {
+      const r = await fresh({ workers: 4, capacity: 100 })
+      for (let i = 0; i < 12; i++)
+        r.submit(
+          {
+            type: 'cpu',
+            p: { n: 10000, lockOnce: variant === 'lock once per job' },
+          },
+          true,
+        )
+      const cpu = process.cpuUsage()
+      r.resume()
+      await r.drain()
+      const usage = process.cpuUsage(cpu),
+        elapsed =
+          (Math.max(...r.jobs.map((j) => j.finished)) - r.released) / 1000
+      const row = {
+        type: variant,
+        workers: 4,
+        trial,
+        elapsed,
+        throughput: 12 / elapsed,
+        meanWait: r.jobs.reduce((s, j) => s + j.started - r.released, 0) / 12,
+        cpuMs: (usage.system + usage.user) / 1000,
+        trace: r.id,
+      }
+      rows.push(row)
+      out.raw.push(row)
+      if (r.shared[0] !== 120000) check('Total is 120000', false, r.shared[0])
+    }
+    const mid = (k) => rows.map((r) => r[k]).sort((a, b) => a - b)[7]
+    check('Total is 120000 in every trial', out.pass, rows.length + ' trials')
+    check('Median CPU time', true, mid('cpuMs').toFixed(1) + ' ms')
+    check('Median elapsed', true, (mid('elapsed') * 1000).toFixed(1) + ' ms')
+    return
+  }
   for (const type of n === 22
     ? variant
       ? [variant]
