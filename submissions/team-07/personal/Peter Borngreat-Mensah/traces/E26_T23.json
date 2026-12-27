@@ -1,0 +1,24 @@
+{
+  "test_id": "T23",
+  "settings": {
+    "worker_count": 1,
+    "capacity": 100,
+    "policy": "FCFS"
+  },
+  "input": {
+    "budget_mib": 8
+  },
+  "expected": "4 MiB waits then runs; 9 MiB rejected; usage returns to 0",
+  "observed": {
+    "rejected_reason": "IMPOSSIBLE",
+    "final_usage": {
+      "total": 8,
+      "used": 0,
+      "free": 8
+    },
+    "completed": 2
+  },
+  "pass": true,
+  "trace_ref": "events 1225-1238",
+  "wall_s": 0.163
+}

@@ -1,4 +1,4 @@
-# OS Workbench — Technical Report (Team 07)
+# OS Workbench - Technical Report (Team 07)
 
 ## 1. Architecture
 
@@ -37,7 +37,7 @@ queue, worker cards, history and Test Center all reflect actual execution.
 
 - **One `threading.Condition`** guards the queue, gates, running count and
   worker states. Worker threads call `cond.wait()` while idle and are woken by
-  `notify()` on enqueue or gate change — a true blocking wait with **no polling
+  `notify()` on enqueue or gate change - a true blocking wait with **no polling
   loop** (verified in T07 by capturing worker stack traces showing
   `Condition.wait`).
 - **Shared counter (T11, T22, T25):** a `threading.Lock` around the increment
@@ -52,7 +52,7 @@ queue, worker cards, history and Test Center all reflect actual execution.
 - **File appender (T12):** a lock-protected, per-line flush guarantees exactly
   30 clean JSON records with no missing, duplicated or mixed lines.
 - **Child IPC (T14, T15, T24):** `subprocess` with stdin/stdout pipes; the
-  parent records child PID, reply and exit status, and collects the exit code
+  parent records child PID, reply and exit status and collects the exit code
   via `communicate()`. A failed child (exit 2) does not restart the service.
 - **Graceful stop (T18):** `request_stop()` rejects new work and signals workers
   to drain; `await_shutdown()` joins them and closes files, leaving zero
@@ -77,7 +77,7 @@ OS thread limits dominate. This workload demonstrates overlapping waits and
 **cannot establish CPU speedup**.
 
 For T22, CPU jobs (10,000 locked increments) are lock- and GIL-bound, so they
-do not speed up with more workers, while file-I/O jobs overlap on I/O waits —
+do not speed up with more workers, while file-I/O jobs overlap on I/O waits -
 illustrating the difference between CPU-bound and I/O-bound concurrency.
 
 ## 4. One limitation
@@ -93,7 +93,7 @@ for this wait-heavy workload the GIL is not a practical bottleneck.
 
 AI tools (OpenCode) were used to scaffold the FastAPI backend, the dashboard,
 and the Test Center. Every generated component was verified independently:
-- The full test suite was run via `python -m tools.run_tests --all` — **25/25
+- The full test suite was run via `python -m tools.run_tests --all` - **25/25
   passing**, with the T17 benchmark checked against the published sanity check.
 - Worker blocking was verified by capturing live thread stacks (T07).
 - The dashboard was exercised end-to-end in a browser (job submission, live

@@ -1,0 +1,130 @@
+{
+  "test_id": "T22",
+  "settings": {
+    "worker_count": 4,
+    "capacity": 100,
+    "policy": "FCFS"
+  },
+  "input": {
+    "jobs": 12
+  },
+  "expected": "elapsed and process CPU time for CPU vs file I/O",
+  "observed": {
+    "raw_runs": [
+      {
+        "mode": "cpu",
+        "workers": 1,
+        "trial": 1,
+        "elapsed_s": 0.09060320002026856,
+        "process_cpu_s": 0.078125
+      },
+      {
+        "mode": "cpu",
+        "workers": 1,
+        "trial": 2,
+        "elapsed_s": 0.12259329995140433,
+        "process_cpu_s": 0.109375
+      },
+      {
+        "mode": "cpu",
+        "workers": 1,
+        "trial": 3,
+        "elapsed_s": 0.09169069991912693,
+        "process_cpu_s": 0.078125
+      },
+      {
+        "mode": "cpu",
+        "workers": 4,
+        "trial": 1,
+        "elapsed_s": 0.07202749990392476,
+        "process_cpu_s": 0.0625
+      },
+      {
+        "mode": "cpu",
+        "workers": 4,
+        "trial": 2,
+        "elapsed_s": 0.10567149997223169,
+        "process_cpu_s": 0.078125
+      },
+      {
+        "mode": "cpu",
+        "workers": 4,
+        "trial": 3,
+        "elapsed_s": 0.1061860000481829,
+        "process_cpu_s": 0.078125
+      },
+      {
+        "mode": "file",
+        "workers": 1,
+        "trial": 1,
+        "elapsed_s": 0.020906200050376356,
+        "process_cpu_s": 0.0
+      },
+      {
+        "mode": "file",
+        "workers": 1,
+        "trial": 2,
+        "elapsed_s": 0.020719499909318984,
+        "process_cpu_s": 0.0
+      },
+      {
+        "mode": "file",
+        "workers": 1,
+        "trial": 3,
+        "elapsed_s": 0.02031870000064373,
+        "process_cpu_s": 0.0
+      },
+      {
+        "mode": "file",
+        "workers": 4,
+        "trial": 1,
+        "elapsed_s": 0.020768900052644312,
+        "process_cpu_s": 0.0
+      },
+      {
+        "mode": "file",
+        "workers": 4,
+        "trial": 2,
+        "elapsed_s": 0.02074379997793585,
+        "process_cpu_s": 0.0
+      },
+      {
+        "mode": "file",
+        "workers": 4,
+        "trial": 3,
+        "elapsed_s": 0.02136299991980195,
+        "process_cpu_s": 0.0
+      }
+    ],
+    "summary": [
+      {
+        "mode": "cpu",
+        "workers": 1,
+        "median_elapsed_s": 0.09169069991912693,
+        "median_cpu_s": 0.078125
+      },
+      {
+        "mode": "cpu",
+        "workers": 4,
+        "median_elapsed_s": 0.10567149997223169,
+        "median_cpu_s": 0.078125
+      },
+      {
+        "mode": "file",
+        "workers": 1,
+        "median_elapsed_s": 0.020719499909318984,
+        "median_cpu_s": 0.0
+      },
+      {
+        "mode": "file",
+        "workers": 4,
+        "median_elapsed_s": 0.020768900052644312,
+        "median_cpu_s": 0.0
+      }
+    ],
+    "note": "CPU jobs are lock-bound; file jobs are I/O-bound; GIL limits true parallel CPU"
+  },
+  "pass": true,
+  "trace_ref": "events 613-1224",
+  "wall_s": 0.739
+}

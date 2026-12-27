@@ -1,0 +1,21 @@
+{
+  "test_id": "T24",
+  "settings": {
+    "worker_count": 3,
+    "capacity": 100,
+    "policy": "FCFS"
+  },
+  "input": {
+    "pattern": "S,E,S,S,E,S"
+  },
+  "expected": "four sums of 12, two exits with code 2",
+  "observed": {
+    "sums_of_12": 4,
+    "exits_code_2": 2,
+    "completed": 4,
+    "failed": 2
+  },
+  "pass": true,
+  "trace_ref": "events 1239-1263",
+  "wall_s": 0.494
+}

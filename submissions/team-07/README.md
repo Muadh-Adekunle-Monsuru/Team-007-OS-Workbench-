@@ -1,11 +1,11 @@
-# OS Workbench — Team 07: Muadh Adekunle Monsur, Chidubem Izuchukwu, Peter Borngreat-Mensah, Edidiong Ini Akpabio
+# OS Workbench - Team 07: Muadh Adekunle Monsur, Chidubem Izuchukwu, Peter Borngreat-Mensah, Edidiong Ini Akpabio
 
-Concurrent Job Processing Platform for **CCIP504 — Operating Systems & System
+Concurrent Job Processing Platform for **CCIP504 - Operating Systems & System
 Programming** (Kadir Has University). A service that accepts more work than it
 can run at once: a bounded queue, a configurable blocking worker pool, FCFS and
 non-preemptive priority dispatch, four job types plus resource/memory budget
-jobs, a complete job history and event log, a live browser dashboard, and an
-automated Test Center covering all 25 published tests (T01–T25) with CSV/JSON
+jobs, a complete job history and event log, a live browser dashboard and an
+automated Test Center covering all 25 published tests (T01-T25) with CSV/JSON
 export.
 
 > **Sanitisation note:** this public package uses role labels and team handles.
@@ -58,8 +58,8 @@ app/            FastAPI backend (engine, queue, workers, gates, resources, execu
                 event log, test center, export, SSE API)
 static/         Dashboard (submission form, live queue, worker cards, history,
                 event log, Test Center) + Flow tab (animated job pipeline,
-                per-job-type "what happens", FCFS-vs-Priority comparison) — no build step
-helper/         helper.py — fixed child-process program (stdin/stdout pipe protocol)
+                per-job-type "what happens", FCFS-vs-Priority comparison) - no build step
+helper/         helper.py - fixed child-process program (stdin/stdout pipe protocol)
 tools/          run_tests.py (CLI), smoke.py (core sanity check)
 evidence/       Exported test results (CSV/JSON), benchmark data
 report.md       Technical report
@@ -95,10 +95,10 @@ separately with a reason (`INVALID_PARAMS`, `QUEUE_FULL`, `IMPOSSIBLE`,
 
 | Role                 | Scope                                                           | Tests owned                 | Time |
 | -------------------- | --------------------------------------------------------------- | --------------------------- | ---- |
-| Scheduling lead      | Queue, policies, worker pool, gates, graceful shutdown          | T01–T10, T18                | ~6 h |
-| Resources & IPC lead | Shared counter, file appender, A/B locks, child helper, budgets | T11–T17                     | ~6 h |
+| Scheduling lead      | Queue, policies, worker pool, gates, graceful shutdown          | T01-T10, T18                | ~6 h |
+| Resources & IPC lead | Shared counter, file appender, A/B locks, child helper, budgets | T11-T17                     | ~6 h |
 | Dashboard lead       | Frontend, SSE event stream, Test Center UI, exports             | T08 concurrency, live views | ~6 h |
-| Experiments lead     | Experiments, metrics, benchmarks, technical report              | T19–T25                     | ~6 h |
+| Experiments lead     | Experiments, metrics, benchmarks, technical report              | T19-T25                     | ~6 h |
 
 _(Adjust the time column to actuals before submission.)_
 

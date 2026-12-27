@@ -12,8 +12,7 @@ evidence_smoke/
 evidence/events.jsonl
 evidence/file_jobs.jsonl
 
-# Individual notes with names -> private ZIP only, keep out of the public repo
-personal/
+# Individual E26 notes, PDF reports and traces are tracked (public repo + private ZIP)
 
 # OS / editor
 .DS_Store

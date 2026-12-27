@@ -1,0 +1,8 @@
+{
+  "test_id": "T24-control-all-success",
+  "pattern": "S,S,S,S,S,S",
+  "sums_of_12": 6,
+  "exits_code_2": 0,
+  "completed": 6,
+  "failed": 0
+}

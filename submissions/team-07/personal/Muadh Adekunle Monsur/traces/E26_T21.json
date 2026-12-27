@@ -1,0 +1,119 @@
+{
+  "test_id": "T21",
+  "settings": {
+    "worker_count": 8,
+    "capacity": 100,
+    "policy": "FCFS"
+  },
+  "input": {
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "expected": "12 raw runs, 4 median rows",
+  "observed": {
+    "raw_runs": [
+      {
+        "workers": 1,
+        "run": 1,
+        "elapsed_s": 3.0433818000601605,
+        "throughput": 3.9429821127808506
+      },
+      {
+        "workers": 1,
+        "run": 2,
+        "elapsed_s": 3.02516389999073,
+        "throughput": 3.9667272242792437
+      },
+      {
+        "workers": 1,
+        "run": 3,
+        "elapsed_s": 3.014949999982491,
+        "throughput": 3.980165508572178
+      },
+      {
+        "workers": 2,
+        "run": 1,
+        "elapsed_s": 1.5210728000383824,
+        "throughput": 7.88916874964643
+      },
+      {
+        "workers": 2,
+        "run": 2,
+        "elapsed_s": 1.5238376000197604,
+        "throughput": 7.874854905696243
+      },
+      {
+        "workers": 2,
+        "run": 3,
+        "elapsed_s": 1.5286620000842959,
+        "throughput": 7.850002158317716
+      },
+      {
+        "workers": 4,
+        "run": 1,
+        "elapsed_s": 0.7531861000461504,
+        "throughput": 15.932317390436065
+      },
+      {
+        "workers": 4,
+        "run": 2,
+        "elapsed_s": 0.7559310999931768,
+        "throughput": 15.874462633047266
+      },
+      {
+        "workers": 4,
+        "run": 3,
+        "elapsed_s": 0.7531298999674618,
+        "throughput": 15.933506292232519
+      },
+      {
+        "workers": 8,
+        "run": 1,
+        "elapsed_s": 0.5167683999752626,
+        "throughput": 23.2212341168199
+      },
+      {
+        "workers": 8,
+        "run": 2,
+        "elapsed_s": 0.5107747999718413,
+        "throughput": 23.49371973844746
+      },
+      {
+        "workers": 8,
+        "run": 3,
+        "elapsed_s": 0.5100447000004351,
+        "throughput": 23.52734966168605
+      }
+    ],
+    "summary": [
+      {
+        "workers": 1,
+        "median_elapsed_s": 3.02516389999073,
+        "median_throughput": 3.9667272242792437
+      },
+      {
+        "workers": 2,
+        "median_elapsed_s": 1.5238376000197604,
+        "median_throughput": 7.874854905696243
+      },
+      {
+        "workers": 4,
+        "median_elapsed_s": 0.7531861000461504,
+        "median_throughput": 15.932317390436065
+      },
+      {
+        "workers": 8,
+        "median_elapsed_s": 0.5107747999718413,
+        "median_throughput": 23.49371973844746
+      }
+    ],
+    "explanation": "eight workers may yield less than 8x: thread scheduling overhead, OS thread limits, measurement noise; waits overlap so no CPU speedup claim"
+  },
+  "pass": true,
+  "trace_ref": "events 1-612",
+  "wall_s": 17.547
+}
