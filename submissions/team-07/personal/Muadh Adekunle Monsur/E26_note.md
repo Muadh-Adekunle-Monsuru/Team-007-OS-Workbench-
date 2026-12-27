@@ -1,6 +1,6 @@
 # E26 - Individual Experiment Note
 
-**Student:** Muadh Adekunle Monsur
+**Full Name:** Muadh Adekunle Monsur
 **Case:** T21 - Scaling  *(one of T19-T25; different from the other members)*
 **Factor varied (one):** worker count - **4 vs 8** workers
 **Measurements (two):** median elapsed time and median throughput

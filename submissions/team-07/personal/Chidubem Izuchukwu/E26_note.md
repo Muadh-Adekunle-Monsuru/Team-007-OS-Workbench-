@@ -1,6 +1,6 @@
 # E26 - Individual Experiment Note
 
-**Student:** Chidubem Izuchukwu
+**Full Name:** Chidubem Izuchukwu
 **Case:** T22 - CPU vs file I/O  *(one of T19-T25; different from the other members)*
 **Factor varied (one):** workload type - **CPU-bound vs file-I/O-bound** (workers held at 4)
 **Measurements (two):** median elapsed time and median process CPU time

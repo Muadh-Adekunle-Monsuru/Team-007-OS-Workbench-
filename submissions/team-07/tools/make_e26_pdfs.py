@@ -54,6 +54,36 @@ hr { border: none; border-top: 1px solid #d0d7de; margin: 18px 0; }
         border-top: 1px solid #d0d7de; padding-top: 8px; }
 """
 
+# Plain academic style for selected students: Times New Roman 12pt, black text on
+# white, no coloured backgrounds or text, regular hyphens instead of em dashes.
+PLAIN_STUDENTS = {"Peter Borngreat-Mensah"}
+
+PLAIN_CSS = """
+@page { size: A4; margin: 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Times New Roman", Times, serif; color: #000;
+       font-size: 12pt; line-height: 1.5; margin: 0; }
+.band { border: 1px solid #000; padding: 14px 18px; margin-bottom: 18px; }
+.band .course { font-size: 12pt; color: #000; }
+.band h1 { font-size: 14pt; margin: 4px 0; color: #000; }
+.band .who { font-size: 12pt; color: #000; }
+.band .who b { color: #000; }
+h2 { font-size: 12pt; color: #000; border-bottom: 1px solid #000;
+     padding-bottom: 3px; margin: 18px 0 8px; }
+h3 { font-size: 12pt; color: #000; margin: 14px 0 6px; }
+p { margin: 8px 0; }
+strong { color: #000; }
+ul { margin: 8px 0; padding-left: 22px; }
+li { margin: 4px 0; }
+code { font-family: "Times New Roman", Times, serif; font-size: 12pt; color: #000; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 12pt; }
+th { border: 1px solid #000; color: #000; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #000; color: #000; padding: 5px 8px; }
+hr { border: none; border-top: 1px solid #000; margin: 14px 0; }
+.foot { margin-top: 20px; font-size: 12pt; color: #000;
+        border-top: 1px solid #000; padding-top: 6px; }
+"""
+
 
 def find_browsers() -> str:
     for c in EDGE_CANDIDATES:
@@ -63,7 +93,7 @@ def find_browsers() -> str:
 
 
 def parse_header(note: str) -> tuple[str, str]:
-    student = re.search(r"\*\*Student:\*\*\s*(.+)", note)
+    student = re.search(r"\*\*(?:Full Name|Student):\*\*\s*(.+)", note)
     case = re.search(r"\*\*Case:\*\*\s*(.+)", note)
     return (student.group(1).strip() if student else "Student",
             case.group(1).strip() if case else "")
@@ -71,20 +101,22 @@ def parse_header(note: str) -> tuple[str, str]:
 
 def build_html(name: str, note: str) -> str:
     student, case = parse_header(note)
+    plain = name in PLAIN_STUDENTS
+    css = PLAIN_CSS if plain else CSS
     body = markdown.markdown(note, extensions=["tables", "sane_lists"])
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>{student} — E26 Report</title>
-<style>{CSS}</style></head>
+<html lang="en"><head><meta charset="utf-8"><title>{student} - E26 Report</title>
+<style>{css}</style></head>
 <body>
   <div class="band">
-    <div class="course">CCIP504 · Operating Systems &amp; System Programming · Kadir Has University</div>
-    <h1>E26 — Individual Experiment Report</h1>
-    <div class="who"><b>{student}</b> &nbsp;·&nbsp; Team 07 — OS Workbench &nbsp;·&nbsp; {case}</div>
+    <div class="course">CCIP504 - Operating Systems &amp; System Programming - Kadir Has University</div>
+    <h1>E26 - Individual Experiment Report</h1>
+    <div class="who">Individual work by <b>Full Name: {student}</b> &nbsp;·&nbsp; {case}</div>
   </div>
   {body}
-  <div class="foot">Team 07 · OS Workbench (Concurrent Job Processing Platform) ·
-  Individual work: one factor varied, two measurements with units, supporting traces
-  in <code>personal/{name}/traces/</code>. Verified against the running engine.</div>
+  <div class="foot">Individual work: one factor varied, two measurements with units,
+  supporting traces in <code>personal/{name}/traces/</code>. Verified against the
+  running engine.</div>
 </body></html>"""
 
 

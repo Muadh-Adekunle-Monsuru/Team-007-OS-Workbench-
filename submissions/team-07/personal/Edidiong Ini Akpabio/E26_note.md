@@ -1,6 +1,6 @@
 # E26 - Individual Experiment Note
 
-**Student:** Edidiong Ini Akpabio
+**Full Name:** Edidiong Ini Akpabio
 **Case:** T24 - Fault injection  *(one of T19-T25; different from the other members)*
 **Factor varied (one):** injected child fault - **off (control) vs on** (`force_fail`)
 **Measurements (two):** number of completed sums-of-12 and number of failed jobs exiting with code 2

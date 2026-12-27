@@ -1,6 +1,6 @@
 # E26 - Individual Experiment Note
 
-**Student:** Peter Borngreat-Mensah
+**Full Name:** Peter Borngreat-Mensah
 **Case:** T23 - Memory budget  *(one of T19-T25; different from the other members)*
 **Factor varied (one):** requested memory size - **4 MiB vs 9 MiB** (budget held at 8 MiB, 6 MiB occupied)
 **Measurements (two):** admission outcome and final budget usage
