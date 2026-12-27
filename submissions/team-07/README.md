@@ -1,4 +1,4 @@
-# OS Workbench — Team 07: Muadh Monsoru, Chidubem Izuchukwu, Peter Borngreat-Mensah, Edidiong Akpabio
+# OS Workbench — Team 07: Muadh Adekunle Monsur, Chidubem Izuchukwu, Peter Borngreat-Mensah, Edidiong Ini Akpabio
 
 Concurrent Job Processing Platform for **CCIP504 — Operating Systems & System
 Programming** (Kadir Has University). A service that accepts more work than it
