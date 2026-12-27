@@ -57,10 +57,10 @@ cases are distinct and within T19-T25 and the cited values match the trace data.
 - Branch: `team-07`
 - Submission path: `submissions/team-07/`  (initially added as `submissions/team-07-2/`, then
   consolidated by a teammate who renamed it to `team-07` and added a PDF technical report)
-- Final commit SHA: `dd21f2822413e6dfc25315b9b694a1d520c06`
-  (latest: "upload personal contribution" - E26 case reassignment with reproducible
-  trace / PDF / audit tools, role-synchronised defense scripts and full-name README;
-  previous: teammate merge of course main + Test Center PR #14)
+- Final commit SHA: `1b9da0dd4fc8ee45e036eb19b54b42206c0c2a2f`
+  (latest: "upload personal contribution" - adds the individual E26 notes, PDF
+  reports and traces to the repo, with style-cleaned writeups; earlier same-day
+  commits added the E26 tools and role-synced scripts)
 - Pull request URL: _(open from fork `team-07` → course repo `bbyuksel/CCIP504-OS-Workbench-2026` main; title `[Team 07] OS Workbench`, leave open)_
 - PR title: `[Team 07] OS Workbench`
 - Commit author (sanitized): `Team 07 <team-07@users.noreply.github.com>` - no names/emails in commit metadata.
