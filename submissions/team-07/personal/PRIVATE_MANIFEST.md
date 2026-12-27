@@ -57,9 +57,9 @@ cases are distinct and within T19-T25 and the cited values match the trace data.
 - Branch: `team-07`
 - Submission path: `submissions/team-07/`  (initially added as `submissions/team-07-2/`, then
   consolidated by a teammate who renamed it to `team-07` and added a PDF technical report)
-- Final commit SHA: `1b9da0dd4fc8ee45e036eb19b54b42206c0c2a2f`
-  (latest: "upload personal contribution" - adds the individual E26 notes, PDF
-  reports and traces to the repo, with style-cleaned writeups; earlier same-day
+- Final commit SHA: `9cbd61cb5834ad319f27b5d1bd0f9d71a2900214`
+  (latest: "upload personal contribution" - Full Name labels and individual-work
+  PDF layout; Peter's PDF is plain Times New Roman 12pt black-on-white; earlier
   commits added the E26 tools and role-synced scripts)
 - Pull request URL: _(open from fork `team-07` → course repo `bbyuksel/CCIP504-OS-Workbench-2026` main; title `[Team 07] OS Workbench`, leave open)_
 - PR title: `[Team 07] OS Workbench`
